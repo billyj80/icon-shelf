@@ -2,7 +2,7 @@
 A Docker-first icon library manager for SVG, PNG, ICO and EPS files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
 
 What's new in 0.5.0
-0. PNG support
+1. PNG support
 PNG files can now be uploaded, browsed, previewed, downloaded, renamed, favorited and shared like SVGs. The details panel shows pixel dimensions. Uploads are checked for a valid PNG signature. Icon colour overrides and source editing remain SVG-only.
 
 What was new in 0.4.0
