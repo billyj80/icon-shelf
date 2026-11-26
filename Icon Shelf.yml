@@ -5,7 +5,7 @@ services:
       - PORT=3000
       - ICON_DIR=/icons
       - ICON_SHELF_USERNAME=admin
-      - ICON_SHELF_PASSWORD=tour_paddword_12_characters
+      - ICON_SHELF_PASSWORD=password_12_characters
     image: ghcr.io/billyj80/icon-shelf:latest
     network_mode: bridge
     ports:
