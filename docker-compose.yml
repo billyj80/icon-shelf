@@ -1,0 +1,16 @@
+services:
+  icon-shelf:
+    build: .
+    container_name: icon-shelf-web
+    ports:
+      - "3322:3000"
+    volumes:
+      - ./icons:/icons
+    environment:
+      - PORT=3000
+      - ICON_DIR=/icons
+      # Username shown on the sign-in screen (defaults to "admin").
+      - ICON_SHELF_USERNAME=${ICON_SHELF_USERNAME:-admin}
+      # Set a unique password of at least 12 characters before starting.
+      - ICON_SHELF_PASSWORD=${ICON_SHELF_PASSWORD:?Set ICON_SHELF_PASSWORD in your environment or .env file}
+    restart: unless-stopped
