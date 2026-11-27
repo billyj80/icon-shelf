@@ -1,6 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
-RUN apk add --no-cache ghostscript
+RUN apk add --no-cache ghostscript libjxl-tools
 COPY package*.json ./
 RUN npm install --omit=dev
 COPY server ./server

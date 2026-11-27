@@ -1,0 +1,13 @@
+# Optional HTTPS + HTTP/2 front end for Icon Shelf (see README, "Faster loading with HTTP/2").
+# Browsers only use HTTP/2 over HTTPS, so this serves a locally-issued certificate.
+{
+	# Name used when you browse by IP address and the browser sends no server name.
+	default_sni icon-shelf.local
+	local_certs
+}
+
+:443 {
+	tls internal
+	encode zstd gzip
+	reverse_proxy icon-shelf:3000
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#191919"><title>Icon Shelf — Your icon workspace</title>
 <style>
 :root{color-scheme:light;--bg:#f5f5f5;--surface:#fff;--surface2:#f0f0ef;--text:#191918;--muted:#6f6f69;--line:#e3e3e1;--accent:#0057ff;--accent-soft:#e5eeff;--danger:#d94b58;--shadow:0 10px 30px #202a3b0b}
@@ -64,6 +64,12 @@ dialog .modalhead{flex:0 0 auto;min-height:60px;padding:12px 22px;border-bottom:
 dialog .modalbody{flex:1 1 auto;min-height:0;overflow:auto;padding:22px}
 dialog .modalhead .btn{flex:0 0 auto}
 #dialog .source{min-height:320px}
+/* The ••• window is only as big as its content: no empty space under the buttons. */
+#dialog[open]{width:min(860px,calc(100% - 32px));height:fit-content;max-height:92vh;max-height:92dvh}
+#dialog .modalbody{flex:0 1 auto}
+#dialog .source{min-height:200px}
+#dialog .bigpreview{min-height:0;align-self:start;padding:24px 0}
+@media(max-width:700px){#dialog[open]{width:calc(100% - 18px);height:fit-content;max-height:92vh;max-height:92dvh}#dialog .bigpreview{padding:16px 0}}
 @media(max-width:700px){dialog[open]{height:92vh;width:calc(100% - 18px)}dialog .modalbody,#previewDialog .preview-window-body{padding:14px}}
 /* Settings keeps its original compact size (same style/colours, content-sized height) */
 #settingsDialog[open]{width:max-content;max-width:calc(100% - 28px);height:auto;max-height:70vh;max-height:70dvh}
@@ -106,11 +112,12 @@ dialog .modalhead .btn{flex:0 0 auto}
       <div class="searchwrap"><span class="searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input id="search" type="text" inputmode="search" enterkeyhint="search" placeholder="Search your icon library…" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="shortcut">/</span></div>
       <div class="spacer"></div><button class="btn primary" id="uploadMain">＋ &nbsp; Add icon</button><button class="btn" id="themeBtn" type="button" title="Switch appearance" aria-label="Switch appearance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button><button class="btn" id="settingsBtn" type="button" title="Settings and clipboard" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <div class="toolbar"><div class="cat-group"><span class="toolbar-label">Category</span><div id="categories" style="display:flex;gap:6px;flex-wrap:wrap"></div></div><div class="view-controls"><button class="btn" id="gridBtn" type="button" title="Grid view (G)" aria-label="Grid view">▦</button><button class="btn" id="listBtn" type="button" title="List view (L)" aria-label="List view">☷</button><button class="btn" id="refreshBtn" type="button" title="Refresh library (R)" aria-label="Refresh library">↻</button><button class="btn" id="renameFromTitles" type="button" title="Rename filenames using SVG &lt;title&gt;" aria-label="Rename filenames using SVG titles"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h9M4 12h6M4 16.5h5"/><path d="m13.5 14.5 5.8-5.8a1.8 1.8 0 0 1 2.5 2.5L16 17l-3.5 1z"/><path d="m13.5 14.5 3.5 3.5"/></svg></button><button class="btn title-toggle" id="showTitlesToggle" type="button" role="switch" aria-checked="false" title="Display SVG &lt;title&gt; text instead of filenames"><span>SVG titles</span><span class="switch-track" aria-hidden="true"></span></button><select id="sort" class="sort"><option value="name">Name A–Z</option><option value="recent">Recently added</option></select></div></div>
+    <div class="toolbar"><div class="cat-group"><span class="toolbar-label">Category</span><div id="categories" style="display:flex;gap:6px;flex-wrap:wrap"></div></div><div class="view-controls"><button class="btn" id="selectModeBtn" type="button" title="Select several icons (Shift/Ctrl-click also works)" aria-pressed="false">Select</button><button class="btn" id="gridBtn" type="button" title="Grid view (G)" aria-label="Grid view">▦</button><button class="btn" id="listBtn" type="button" title="List view (L)" aria-label="List view">☷</button><button class="btn" id="refreshBtn" type="button" title="Refresh library (R)" aria-label="Refresh library">↻</button><button class="btn" id="renameFromTitles" type="button" title="Rename filenames using SVG &lt;title&gt;" aria-label="Rename filenames using SVG titles"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h9M4 12h6M4 16.5h5"/><path d="m13.5 14.5 5.8-5.8a1.8 1.8 0 0 1 2.5 2.5L16 17l-3.5 1z"/><path d="m13.5 14.5 3.5 3.5"/></svg></button><button class="btn title-toggle" id="showTitlesToggle" type="button" role="switch" aria-checked="false" aria-label="SVG titles" title="Display SVG &lt;title&gt; text instead of filenames"><span class="title-glyph" aria-hidden="true">Name</span><span class="switch-track" aria-hidden="true"></span></button><select id="collectionFilter" class="sort" aria-label="Filter by collection" title="Filter by collection"></select><select id="sort" class="sort" aria-label="Sort icons"><option value="name">Name A–Z</option><option value="nameDesc">Name Z–A</option><option value="recent">Recently added</option><option value="modified">Recently modified</option><option value="sizeDesc">Size (largest first)</option><option value="format">Format</option><option value="favs">Favourites first</option></select></div><div class="cat-group fmt-group"><span class="toolbar-label">Format</span><div id="formats" style="display:flex;gap:6px;flex-wrap:wrap"></div></div></div>
   </header>
   <section class="content">
     <div class="heading"><div><div class="eyebrow">Your design assets</div><h1 id="title">All icons</h1><div class="sub" id="subtitle">A tidy home for every icon in your projects.</div></div><div class="spacer"></div></div>
     <div class="stats"><div class="stat"><b id="statIcons">0</b> icons</div><div class="stat"><b id="statCollections">0</b> collections</div><div class="stat"><b id="statFavs">0</b> favorites</div></div>
+    <div id="selectBar" class="selectbar" hidden><b id="selCount">0 selected</b><button class="btn" id="selAll" type="button">Select all</button><button class="btn" id="selNone" type="button">Clear</button><span class="spacer"></span><button class="btn primary" id="selMove" type="button">Move to…</button><button class="btn danger" id="selDelete" type="button">Delete</button><button class="btn" id="selCancel" type="button" hidden>Cancel</button><button class="btn" id="selDone" type="button">Exit</button></div>
     <div id="icons" class="grid"></div>
   </section>
 </main>
@@ -119,14 +126,19 @@ dialog .modalhead .btn{flex:0 0 auto}
 <dialog id="dialog"><div class="modalhead"><h2 id="modalTitle"></h2><div class="spacer"></div><button class="btn" id="closeModal">Close</button></div><div class="modalbody" id="detail"></div></dialog>
 <dialog id="previewDialog" aria-labelledby="previewTitle"><div class="modalhead"><h2 id="previewTitle">Icon preview</h2><div class="spacer"></div><button class="btn" id="closePreview" type="button">Close</button></div><div class="preview-window-body"><div class="preview-toolbar"><button class="btn" id="zoomOut" type="button" aria-label="Zoom out">−</button><span class="zoom-level" id="zoomLevel">100%</span><button class="btn" id="zoomIn" type="button" aria-label="Zoom in">＋</button><button class="btn" id="zoomReset" type="button">Reset zoom</button></div><div class="preview-stage" id="previewStage"><img id="previewImage" alt="Enlarged icon preview"><div class="preview-hint">Use the controls or mouse wheel to zoom</div></div></div></dialog>
 <dialog id="pasteDialog"><div class="modalhead"><h2>Paste SVG</h2><div class="spacer"></div><button class="btn" id="pasteSvgCancel" type="button">Cancel</button></div><div class="modalbody"><p class="hint">Click in the box, then press Ctrl/Cmd+V to paste the SVG markup.</p><textarea id="pasteSvgText" class="source" spellcheck="false" aria-label="SVG markup to add" placeholder="&lt;svg …&gt;…&lt;/svg&gt;"></textarea><div class="actions" style="margin:12px 0 0"><button class="btn primary" id="pasteSvgAdd" type="button">Add to library</button></div></div></dialog>
-<dialog id="settingsDialog"><div class="modalhead"><h2>Settings</h2><div class="spacer"></div><button class="btn" id="closeSettings">Close</button></div><div class="modalbody"><h3>Display</h3><div class="setting-row"><div class="setting-text"><b>Compact cards</b><div class="hint">Use smaller icon cards in grid view.</div></div><button class="switch" id="compactCardsToggle" type="button" role="switch" aria-checked="false" aria-label="Compact cards"><span class="switch-knob" aria-hidden="true"></span></button></div><h3 style="margin-top:24px">Clipboard</h3><p class="hint" id="clipIntro">Paste SVG markup copied from another app to add it to your icon library, or copy the currently selected icon as SVG.</p><div class="actions"><button class="btn primary" id="settingsPaste">Paste SVG from clipboard</button><button class="btn" id="settingsCopy">Copy selected SVG</button></div><div class="hint" id="clipboardStatus" role="status" aria-live="polite">Clipboard access is requested only when you press a clipboard button.</div><div class="setting-row" style="margin-top:14px"><div class="setting-text"><b>HTTP clipboard support</b><div class="hint">Lets copy and paste work when Icon Shelf is opened over plain HTTP (for example a LAN address). Pasting opens a box where you press Ctrl/Cmd+V.</div></div><button class="switch" id="httpClipboardToggle" type="button" role="switch" aria-checked="false" aria-label="HTTP clipboard support"><span class="switch-knob" aria-hidden="true"></span></button></div><h3 style="margin-top:24px">Two-factor authentication</h3><p class="hint" id="twofaStatus">Checking status…</p><div id="twofaBox"></div><h3 style="margin-top:24px">Access</h3><div class="setting-row"><div class="setting-text"><b>No login on local network</b><div class="hint" id="lanHint">Devices on your home network (private IP addresses) can open Icon Shelf without a username or password. Anyone else, including visitors coming through a reverse proxy or the internet, still has to sign in. Leave this off if Icon Shelf is reachable from outside your network.</div></div><button class="switch" id="lanNoLoginToggle" type="button" role="switch" aria-checked="false" aria-label="No login on local network"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="actions" style="margin-top:14px"><button class="btn" id="signOutBtn" type="button">Sign out</button></div></div></dialog>
+<dialog id="settingsDialog"><div class="modalhead"><h2>Settings</h2><div class="spacer"></div><button class="btn" id="closeSettings">Close</button></div><div class="modalbody"><h3>Display</h3><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b>Grid icon size</b><div class="hint">Choose how large the cards appear in grid view.</div></div><div class="seg" id="gridSizeSeg" role="radiogroup" aria-label="Grid icon size"><button type="button" role="radio" data-size="compact" aria-checked="false">Compact</button><button type="button" role="radio" data-size="default" aria-checked="false">Default</button></div></div><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b>Icon size</b><div class="hint">Make the icon itself larger inside its tile (the area that turns blue when selected).</div></div><div class="seg" id="iconSizeSeg" role="radiogroup" aria-label="Icon size"><button type="button" role="radio" data-isize="default" aria-checked="false">Default</button><button type="button" role="radio" data-isize="large" aria-checked="false">Large</button><button type="button" role="radio" data-isize="xlarge" aria-checked="false">Extra large</button></div></div><div class="setting-row"><div class="setting-text"><b>Two columns in list view</b><div class="hint">Show list view in two columns on wider screens.</div></div><button class="switch" id="listTwoColToggle" type="button" role="switch" aria-checked="false" aria-label="Two columns in list view"><span class="switch-knob" aria-hidden="true"></span></button></div><h3 style="margin-top:24px">Clipboard</h3><div class="hint" id="clipboardStatus" role="status" aria-live="polite" hidden></div><div class="setting-row" style="margin-top:14px"><div class="setting-text"><b>HTTP clipboard support</b><div class="hint">Lets copy and paste work when Icon Shelf is opened over plain HTTP (for example a LAN address). Pasting opens a box where you press Ctrl/Cmd+V.</div></div><button class="switch" id="httpClipboardToggle" type="button" role="switch" aria-checked="false" aria-label="HTTP clipboard support"><span class="switch-knob" aria-hidden="true"></span></button></div><h3 style="margin-top:24px">Two-factor authentication</h3><p class="hint" id="twofaStatus">Checking status…</p><div id="twofaBox"></div><h3 style="margin-top:24px">Backup</h3><p class="hint">Save your settings and shared-icon links to a file, or restore them from one. Passwords and two-factor secrets are not included, and icon files themselves are not part of the backup.</p><div class="actions" style="margin-top:10px"><button class="btn" id="backupDownload" type="button">Download backup</button><button class="btn" id="backupRestore" type="button">Restore from backup…</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><h3 style="margin-top:24px">Access</h3><div class="setting-row"><div class="setting-text"><b>No login on local network</b><div class="hint" id="lanHint">Devices on your home network (private IP addresses) can open Icon Shelf without a username or password. Anyone else, including visitors coming through a reverse proxy or the internet, still has to sign in. Leave this off if Icon Shelf is reachable from outside your network.</div></div><button class="switch" id="lanNoLoginToggle" type="button" role="switch" aria-checked="false" aria-label="No login on local network"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="actions" style="margin-top:14px"><button class="btn" id="signOutBtn" type="button">Sign out</button></div></div></dialog>
 <dialog id="sharedDialog"><div class="modalhead"><h2>Manage shared</h2><div class="spacer"></div><button class="btn" id="closeShared">Close</button></div><div class="modalbody"><div class="actions"><button class="btn danger" id="stopAllShares">Stop sharing all</button></div><div id="sharedManager"></div><p class="hint">Anyone with a link can view or use that icon without signing in. Only the shared icon is exposed. Stopping sharing disables its link immediately.</p></div></dialog>
-<dialog id="collectionDialog"><div class="modalhead"><h2>Manage collections</h2><div class="spacer"></div><button class="btn" id="closeCollections">Close</button></div><div class="modalbody"><div class="actions"><button class="btn primary" id="createCollection">＋ New collection</button><button class="btn" id="collectionsPaste">Paste SVG from clipboard</button><button class="btn" id="collectionsCopy">Copy selected SVG</button></div><div id="collectionManager"></div><p class="hint">Use ＋ Subfolder to create nested categories. Deleting a collection moves its SVGs into the main library, so no icon files are lost.</p></div></dialog>
-<input id="filePicker" type="file" multiple accept=".svg,.png,.ico,.eps,image/svg+xml,image/png,image/x-icon,application/postscript" hidden>
+<dialog id="moveDialog"><div class="modalhead"><h2 id="moveTitle">Move icons</h2><div class="spacer"></div><button class="btn" id="closeMove" type="button">Cancel</button></div><div class="modalbody"><p class="hint" style="margin-top:0">Choose where to put them. Icons keep their filenames; any that would overwrite a file with the same name are skipped.</p><div id="moveList"></div></div></dialog>
+<dialog id="collectionDialog"><div class="modalhead"><h2>Manage collections</h2><div class="spacer"></div><button class="btn" id="closeCollections">Close</button></div><div class="modalbody"><div class="actions"><button class="btn primary" id="createCollection">＋ New collection</button></div><div id="collectionManager"></div><p class="hint">Use ＋ Subfolder to create nested categories. Deleting a collection moves its SVGs into the main library, so no icon files are lost.</p></div></dialog>
+<input id="filePicker" type="file" multiple accept=".svg,.png,.jpg,.jpeg,.webp,.jxl,.ico,.eps,image/svg+xml,image/png,image/jpeg,image/webp,image/jxl,image/x-icon,application/postscript" hidden>
 <script>
 const $=s=>document.querySelector(s), dialog=$("#dialog");
-let all=[], collections=[], mode="all", collection="", category="All", view=localStorage.getItem("view")||"grid", selected="", selectedSvg="", showSvgTitles=localStorage.getItem("showSvgTitles")==="true", svgTitles={};
+let all=[], collections=[], mode="all", collection="", colPick=new Set(), category="All", view=localStorage.getItem("view")||"grid", selected="", selectedSvg="", showSvgTitles=localStorage.getItem("showSvgTitles")==="true", svgTitles={};
+const NCMP=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"}).compare; /* one shared collator: ~30x faster than localeCompare(…, options) */
 let renderLimit=120, renderObserver=null;
+let pending=null, selectMode=false, picked=new Set(), lastPickedName="", formats=new Set();
+const FORMAT_ORDER=["SVG","PNG","JPEG","WebP","JPEG XL","ICO","EPS"],FORMAT_BY_EXT={svg:"SVG",png:"PNG",jpg:"JPEG",jpeg:"JPEG",webp:"WebP",jxl:"JPEG XL",ico:"ICO",eps:"EPS"};
+const fmtOf=n=>FORMAT_BY_EXT[n.split(".").pop().toLowerCase()]||"Other";
 function resetRenderLimit(){renderLimit=120;}
 let lastList=[];
 function appendMore(){
@@ -139,8 +151,11 @@ function appendMore(){
 }
 // One listener for the whole grid instead of ~240 handlers re-bound on every render.
 $("#icons").addEventListener("click",e=>{
+ const pk=e.target.closest("[data-pick]");if(pk){const card=pk.closest("[data-open]");if(card)togglePick(card.dataset.open,e.shiftKey);return}
  const fav=e.target.closest("[data-fav]");if(fav){toggleFav(fav.dataset.fav);return}
- const c=e.target.closest("[data-open]");if(c)selectIcon(c.dataset.open);
+ const c=e.target.closest("[data-open]");if(!c)return;
+ if(selectMode||e.ctrlKey||e.metaKey||e.shiftKey){e.preventDefault();togglePick(c.dataset.open,e.shiftKey);return}
+ selectIcon(c.dataset.open);
 });
 let recent=JSON.parse(localStorage.getItem("recent")||"[]"), favs=JSON.parse(localStorage.getItem("favs")||"[]"), iconColorMode=localStorage.getItem("iconColorMode")||"original";
 const categoryRules=[
@@ -153,14 +168,15 @@ const categoryRules=[
  ["Devices",/(laptop|desktop|mobile|monitor|tablet|keyboard|mouse|printer|wifi|bluetooth)/i],
  ["Maps",/(map|pin|location|globe|compass|navigation)/i]
 ];
-function categoryOf(name){const folder=name.includes("/")?name.slice(0,name.lastIndexOf("/")).split("/").pop():"";const stem=name.split("/").pop().replace(/\.(svg|png|ico|eps)$/i,"");const hay=(folder+" "+stem).replace(/[-_]/g," ");for(const [label,re] of categoryRules)if(re.test(hay))return label;return folder?titleCase(folder):"Other"}
+function categoryOf(name){const folder=name.includes("/")?name.slice(0,name.lastIndexOf("/")).split("/").pop():"";const stem=name.split("/").pop().replace(/\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i,"");const hay=(folder+" "+stem).replace(/[-_]/g," ");for(const [label,re] of categoryRules)if(re.test(hay))return label;return folder?titleCase(folder):"Other"}
 function titleCase(s){return s.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function encode(s){return s.split("/").map(encodeURIComponent).join("/")}
 // Icon URLs carry a version so the browser can cache them hard; it only changes when icons change.
 let iconBust=localStorage.getItem("iconBust")||"1";
 function bumpIcons(){iconBust=String(Date.now());try{localStorage.setItem("iconBust",iconBust)}catch{}infoCache.clear()}
-const iconUrl=n=>`/api/icons/${encode(n)}?v=${iconBust}`;
+let iconVer={},iconBytes={};
+const iconUrl=n=>`/api/icons/${encode(n)}?v=${iconVer[n]||iconBust}`;
 // Info + source for an icon are fetched in parallel, once, and reused (inspector and ••• dialog share them).
 const infoCache=new Map();
 function fetchIconData(n){
@@ -171,10 +187,10 @@ function fetchIconData(n){
  return p;
 }
 async function api(url,opt){const r=await fetch(url,opt);if(!r.ok){let e;try{e=await r.json()}catch{}throw Error(e?.error||r.statusText)}return r.status===204?null:r.json()}
-async function load(initial){if(initial!==true)bumpIcons();try{const d=await api("/api/icons"+(showSvgTitles?"?includeTitles=1":""));all=d.files;collections=d.collections||[];svgTitles=d.titles||{};resetRenderLimit();renderCollections();render();if(all.length&&!selected&&!matchMedia("(max-width:700px)").matches)selectIcon(all[0])}catch(e){$("#icons").innerHTML=`<div class="empty">Could not load the icon library.<br>${esc(e.message)}<br><br>Check that the icons folder is mounted.</div>`}}
+async function load(initial){infoCache.clear();try{const d=await api("/api/icons"+(showSvgTitles?"?includeTitles=1":""));all=d.files;iconVer=d.versions||{};iconBytes=d.sizes||{};collections=d.collections||[];const have=new Set(d.files);picked=new Set([...picked].filter(n=>have.has(n)));colPick=new Set([...colPick].filter(c=>collections.includes(c)||c==="Unsorted"));svgTitles=d.titles||{};if(initial===true)resetRenderLimit();renderCollections();render();if(all.length&&!selected&&!matchMedia("(max-width:700px)").matches)selectIcon(all[0])}catch(e){$("#icons").innerHTML=`<div class="empty">Could not load the icon library.<br>${esc(e.message)}<br><br>Check that the icons folder is mounted.</div>`}}
 function renderCollections(){
-  const counts={};
-  for(const n of all){const parts=n.split('/');if(parts.length>1){for(let i=1;i<parts.length;i++){const folder=parts.slice(0,i).join('/');counts[folder]=(counts[folder]||0)+1;}}}
+  const counts={};let unsortedCount=0;
+  for(const n of all){const parts=n.split('/');if(parts.length===1)unsortedCount++;if(parts.length>1){for(let i=1;i<parts.length;i++){const folder=parts.slice(0,i).join('/');counts[folder]=(counts[folder]||0)+1;}}}
   const visible=[...collections,...(all.some(n=>!n.includes('/'))?['Unsorted']:[])];
   const names=[...new Set(visible)].sort((a,b)=>a.localeCompare(b));
   const children={};
@@ -183,9 +199,9 @@ function renderCollections(){
   const rows=[];
   function addRows(parent='',depth=0){
     for(const name of (children[parent]||[])){
-      const hasChildren=!!(children[name]&&children[name].length),isExpanded=expanded.has(name),active=mode==='collection'&&collection===name;
-      const count=counts[name]||all.filter(n=>n.startsWith(name+'/')).length||0;
-      rows.push(`<button class="collection ${active?'active':''} ${depth?'nested':''}" data-collection="${esc(name)}" data-has-children="${hasChildren}" aria-expanded="${hasChildren?isExpanded:'false'}" style="padding-left:${19+depth*16}px"><span class="folder-chevron" aria-hidden="true">${hasChildren?(isExpanded?'▾':'▸'):''}</span><span class="dot"></span><span class="collection-name">${esc(name.split('/').pop())}</span><span class="count">${count}</span></button>`);
+      const hasChildren=!!(children[name]&&children[name].length),isExpanded=expanded.has(name),picked=colPick.has(name),active=mode==='collection'&&(colPick.size?picked:collection===name);
+      const count=name==='Unsorted'?unsortedCount:(counts[name]||all.filter(n=>n.startsWith(name+'/')).length||0);
+      rows.push(`<button class="collection ${active?'active':''} ${picked?'picked':''} ${depth?'nested':''}" data-collection="${esc(name)}" data-has-children="${hasChildren}" aria-expanded="${hasChildren?isExpanded:'false'}" style="padding-left:${19+depth*16}px"><span class="folder-chevron" aria-hidden="true">${hasChildren?(isExpanded?'▾':'▸'):''}</span><span class="dot" data-pick="1" role="checkbox" aria-checked="${picked}" title="Click to add/remove this collection from a combined view"></span><span class="collection-name">${esc(name.split('/').pop())}</span><span class="count">${count}</span></button>`);
       if(hasChildren&&isExpanded)addRows(name,depth+1);
     }
   }
@@ -194,10 +210,18 @@ function renderCollections(){
   $('#collections').onclick=e=>{
     const b=e.target.closest('[data-collection]');if(!b)return;
     const name=b.dataset.collection;
+    if(e.target.closest('[data-pick]')){
+      if(colPick.has(name))colPick.delete(name);else{if(!colPick.size&&mode==='collection'&&collection&&collection!==name)colPick.add(collection);colPick.add(name)}
+      resetRenderLimit();category='All';
+      if(colPick.size){mode='collection';collection='';const ns=[...colPick].map(c=>c.split('/').pop());$('#title').textContent=ns.length===1?ns[0]:ns.length+' collections';$('#subtitle').textContent=ns.length===1?'A collection for this project.':'Showing icons from: '+ns.join(', ');}
+      else setMode('all');
+      renderCollections();render();return;
+    }
+    colPick.clear();
     if(b.dataset.hasChildren==='true'){if(expanded.has(name))expanded.delete(name);else expanded.add(name);localStorage.setItem('expandedCollections',JSON.stringify([...expanded]));}
-    mode='collection';collection=name;category='All';$('#title').textContent=collection;$('#subtitle').textContent='A collection for this project.';renderCollections();render();
+    mode='collection';collection=name;category='All';resetRenderLimit();$('#title').textContent=collection;$('#subtitle').textContent='A collection for this project.';renderCollections();render();
   };
-  $('#collectionCount').textContent=collections.length;$('#allCount').textContent=all.length;
+  renderCollectionFilter();$('#collectionCount').textContent=collections.length;$('#allCount').textContent=all.length;
 }
 function renderCollectionManager(){
   const names=[...collections].sort((a,b)=>a.localeCompare(b));
@@ -210,19 +234,54 @@ async function createCollection(){const name=prompt("Collection name:");if(!name
 async function createSubfolder(parent){const child=prompt(`New subfolder inside “${parent}”:`);if(!child)return;const name=parent+"/"+child.trim();try{await api("/api/collections",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name})});await load();renderCollectionManager();toast("Subfolder created")}catch(e){toast(e.message)}}
 async function renameCollection(oldName){const name=prompt("Rename collection:",oldName);if(!name||name===oldName)return;try{await api(`/api/collections/${encode(oldName)}`,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({name})});if(mode==="collection"&&collection===oldName)collection=name;await load();renderCollectionManager();toast("Collection renamed")}catch(e){toast(e.message)}}
 async function deleteCollection(name){if(!confirm(`Delete collection “${name}”? Its SVGs will be moved to the main library, not deleted.`))return;try{await api(`/api/collections/${encode(name)}`,{method:"DELETE"});if(mode==="collection"&&collection===name)setMode("all");await load();renderCollectionManager();toast("Collection deleted; icons moved to All icons")}catch(e){toast(e.message)}}
-function baseList(){let list=[...all];if(mode==="fav")list=list.filter(n=>favs.includes(n));else if(mode==="recent")list=recent.filter(n=>all.includes(n));else if(mode==="collection")list=list.filter(n=>collection==="Unsorted"?!n.includes("/"):n.startsWith(collection+"/"));const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(n=>n.toLowerCase().includes(q)||(svgTitles[n]||"").toLowerCase().includes(q));if(category!=="All")list=list.filter(n=>categoryOf(n)===category);if($("#sort").value==="recent")list.sort((a,b)=>all.indexOf(b)-all.indexOf(a));else list.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"}));return list}
+function inCol(n,c){return c==="Unsorted"?!n.includes("/"):n.startsWith(c+"/")}
+function inScopeCol(n){return colPick.size?[...colPick].some(c=>inCol(n,c)):inCol(n,collection)}
+function baseList(){let list=[...all];if(mode==="fav")list=list.filter(n=>favs.includes(n));else if(mode==="recent")list=recent.filter(n=>all.includes(n));else if(mode==="collection")list=list.filter(inScopeCol);const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(n=>n.toLowerCase().includes(q)||(svgTitles[n]||"").toLowerCase().includes(q));if(formats.size)list=list.filter(n=>formats.has(fmtOf(n)));if(category!=="All")list=list.filter(n=>categoryOf(n)===category);const byName=NCMP,sv=$("#sort").value;
+if(sv==="recent"){const pos=new Map(all.map((n,i)=>[n,i]));list.sort((a,b)=>pos.get(b)-pos.get(a))}
+else if(sv==="nameDesc")list.sort((a,b)=>byName(b,a));
+else if(sv==="modified")list.sort((a,b)=>(iconVer[b]||0)-(iconVer[a]||0)||byName(a,b));
+else if(sv==="sizeDesc")list.sort((a,b)=>(iconBytes[b]||0)-(iconBytes[a]||0)||byName(a,b));
+else if(sv==="format"){const f=new Map(list.map(n=>[n,fmtOf(n)]));list.sort((a,b)=>f.get(a).localeCompare(f.get(b))||byName(a,b))}
+else if(sv==="favs"){const fs=new Set(favs);list.sort((a,b)=>(fs.has(b)-fs.has(a))||byName(a,b))}
+else list.sort(byName);
+return list}
 function renderCategories(list){const cats=["All",...new Set(list.map(categoryOf))].sort((a,b)=>a==="All"?-1:a.localeCompare(b));if(!cats.includes(category))category="All";$("#categories").innerHTML=cats.map(c=>`<button class="chip ${category===c?"active":""}" data-category="${esc(c)}">${esc(c)}</button>`).join("");document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{category=b.dataset.category;resetRenderLimit();render()})}
-function card(n){const name=n.split("/").pop().replace(/\.(svg|png|ico|eps)$/i,""),displayName=showSvgTitles&&svgTitles[n]?svgTitles[n]:titleCase(name),fav=favs.includes(n);const previewSrc=n.toLowerCase().endsWith(".eps")?`/api/icons-preview/${encode(n)}`:iconUrl(n);return `<article class="card ${selected===n?"selected":""}" data-open="${esc(n)}"><div class="preview"><img loading="lazy" decoding="async" src="${previewSrc}" alt="${esc(name)}"></div><div class="filename" title="${esc(showSvgTitles&&svgTitles[n]?svgTitles[n]:n)}">${esc(displayName)}</div><div class="meta">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):"Unsorted")}</div><button class="star ${fav?"on":""}" data-fav="${esc(n)}" title="Toggle favorite">${`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.48 0 .91.28 1.12.72l2.18 4.57c.2.42.6.7 1.06.77l5.02.73c1.02.15 1.43 1.4.69 2.12l-3.63 3.54c-.34.33-.49.81-.41 1.27l.86 5c.18 1.02-.89 1.8-1.81 1.32l-4.49-2.36a1.3 1.3 0 0 0-1.22 0l-4.49 2.36c-.92.48-1.99-.3-1.81-1.32l.86-5c.08-.46-.07-.94-.41-1.27l-3.63-3.54c-.74-.72-.33-1.97.69-2.12l5.02-.73c.46-.07.86-.35 1.06-.77l2.18-4.57c.21-.44.64-.72 1.12-.72Z"/></svg>`}</button></article>`}
+$("#formats").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.formatAll)formats.clear();else if(b.dataset.format){const f=b.dataset.format;if(formats.has(f))formats.delete(f);else formats.add(f)}
+ resetRenderLimit();render();
+});
+$("#collectionFilter").onchange=e=>{const v=e.target.value;if(v)openCollection(v);else setMode("all")};
+function card(n){const name=n.split("/").pop().replace(/\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i,""),displayName=showSvgTitles&&svgTitles[n]?svgTitles[n]:titleCase(name),fav=favs.includes(n);const previewSrc=/\.(eps|jxl)$/i.test(n)?`/api/icons-preview/${encode(n)}`:iconUrl(n);const isPicked=picked.has(n);return `<article class="card ${selected===n?"selected":""} ${isPicked?"picked":""}" data-open="${esc(n)}" draggable="true"><span class="pick" data-pick role="checkbox" aria-checked="${isPicked}" aria-label="Select ${esc(name)}" title="Select"></span><div class="preview"><img loading="lazy" decoding="async" src="${previewSrc}" alt="${esc(name)}"></div><div class="filename" title="${esc(showSvgTitles&&svgTitles[n]?svgTitles[n]:n)}">${esc(displayName)}</div><div class="meta">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):"Unsorted")}</div><button class="star ${fav?"on":""}" data-fav="${esc(n)}" title="Toggle favorite">${`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.48 0 .91.28 1.12.72l2.18 4.57c.2.42.6.7 1.06.77l5.02.73c1.02.15 1.43 1.4.69 2.12l-3.63 3.54c-.34.33-.49.81-.41 1.27l.86 5c.18 1.02-.89 1.8-1.81 1.32l-4.49-2.36a1.3 1.3 0 0 0-1.22 0l-4.49 2.36c-.92.48-1.99-.3-1.81-1.32l.86-5c.08-.46-.07-.94-.41-1.27l-3.63-3.54c-.74-.72-.33-1.97.69-2.12l5.02-.73c.46-.07.86-.35 1.06-.77l2.18-4.57c.21-.44.64-.72 1.12-.72Z"/></svg>`}</button></article>`}
+function renderFormats(scope){
+ const counts={};for(const n of scope){const f=fmtOf(n);counts[f]=(counts[f]||0)+1}
+ const present=FORMAT_ORDER.filter(f=>counts[f]).concat(Object.keys(counts).filter(f=>!FORMAT_ORDER.includes(f)));
+ $("#formats").innerHTML=`<button class="chip ${formats.size?"":"active"}" data-format-all="1">All formats</button>`+present.map(f=>`<button class="chip ${formats.has(f)?"active":""}" data-format="${esc(f)}">${esc(f)} <span class="chip-count">${counts[f]}</span></button>`).join("");
+ $(".fmt-group").hidden=present.length<2&&!formats.size;
+}
+function renderCollectionFilter(){
+ const sel=$("#collectionFilter");if(!sel)return;
+ const names=[...collections].sort((a,b)=>a.localeCompare(b));
+ const opts=[`<option value="">All collections</option>`];
+ if(all.some(n=>!n.includes("/")))opts.push(`<option value="Unsorted">Unsorted</option>`);
+ for(const n of names){const depth=n.split("/").length-1;opts.push(`<option value="${esc(n)}">${"\u00a0\u00a0".repeat(depth)}${depth?"↳ ":""}${esc(n.split("/").pop())}</option>`)}
+ sel.innerHTML=opts.join("");sel.value=mode==="collection"?collection:"";
+ if(sel.value!==(mode==="collection"?collection:""))sel.value="";
+}
+function openCollection(name){colPick.clear();mode="collection";collection=name;category="All";resetRenderLimit();$("#title").textContent=collection;$("#subtitle").textContent="A collection for this project.";renderCollections();render()}
 function render(){
+ const scope=mode==="collection"?all.filter(inScopeCol):all;
+ const availFormats=new Set(scope.map(fmtOf));for(const f of [...formats])if(!availFormats.has(f))formats.delete(f);
  const list=baseList();lastList=list;
- renderCategories(mode==="collection"?all.filter(n=>collection==="Unsorted"?!n.includes("/"):n.startsWith(collection+"/")):all);
+ renderFormats(scope);
+ renderCategories(formats.size?scope.filter(n=>formats.has(fmtOf(n))):scope);
  const shown=list.slice(0,renderLimit), hasMore=list.length>shown.length;
  $("#icons").className=view==="list"?"list":"grid";
- $("#icons").innerHTML=list.length?shown.map(card).join("")+(hasMore?`<div id="iconLoadMore" class="load-more" role="status">Loading more icons…</div>`:""):`<div class="empty"><div class="symbol">✳</div><b>Nothing here just yet</b><p>${$("#search").value?"Try another search, or clear your filters.":"Add SVG, PNG, ICO or EPS files, or choose another collection to get started."}</p><button class="btn primary" onclick="openUpload()">＋ Add icons</button></div>`;
+ $("#icons").innerHTML=list.length?shown.map(card).join("")+(hasMore?`<div id="iconLoadMore" class="load-more" role="status">Loading more icons…</div>`:""):`<div class="empty"><div class="symbol">✳</div><b>Nothing here just yet</b><p>${$("#search").value?"Try another search, or clear your filters.":"Add SVG, PNG, JPEG, WebP, JPEG XL, ICO or EPS files, or choose another collection to get started."}</p><button class="btn primary" onclick="openUpload()">＋ Add icons</button></div>`;
  if(renderObserver)renderObserver.disconnect();
  const sentinel=$("#iconLoadMore");
  if(sentinel&&"IntersectionObserver" in window){renderObserver=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))appendMore()},{root:matchMedia("(max-width:700px)").matches?null:$(".content"),rootMargin:"600px 0px"});renderObserver.observe(sentinel)}
- applyIconColorMode();$("#statIcons").textContent=all.length;$("#statCollections").textContent=collections.length;$("#statFavs").textContent=favs.length;$("#allCount").textContent=all.length;
+ applyIconColorMode();paintPicks();$("#statIcons").textContent=all.length;$("#statCollections").textContent=collections.length;$("#statFavs").textContent=favs.length;$("#allCount").textContent=all.length;
 
  $("#allNav").classList.toggle("active",mode==="all");$("#favNav").classList.toggle("active",mode==="fav");$("#recentNav").classList.toggle("active",mode==="recent");$("#gridBtn").classList.toggle("active",view==="grid");$("#listBtn").classList.toggle("active",view==="list");
 }
@@ -234,24 +293,59 @@ function toggleFav(n){
  $("#statFavs").textContent=favs.length;
 }
 function remember(n){recent=[n,...recent.filter(x=>x!==n)].slice(0,60);localStorage.setItem("recent",JSON.stringify(recent))}
-function applyIconColorMode(){document.querySelectorAll("#icons img,#inspector img,#detail img,#previewImage").forEach(img=>{img.classList.toggle("icon-force-white",iconColorMode==="white");img.classList.toggle("icon-force-black",iconColorMode==="black")});document.querySelectorAll("[data-icon-color]").forEach(b=>b.classList.toggle("active",b.dataset.iconColor===iconColorMode))}
+/* Smart colour: single-colour icons go white on the dark theme and black on the light theme; coloured icons stay original. */
+const smartCache=new Map(),smartCanvas=document.createElement("canvas");smartCanvas.width=smartCanvas.height=48;
+const smartCtx=smartCanvas.getContext("2d",{willReadFrequently:true});
+function smartClassify(img){
+ try{
+  const S=48,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(S/w,S/h),dw=w*k,dh=h*k;
+  smartCtx.clearRect(0,0,S,S);smartCtx.drawImage(img,(S-dw)/2,(S-dh)/2,dw,dh);
+  const d=smartCtx.getImageData(0,0,S,S).data;
+  let solid=0,chroma=0,dark=0,light=0,clear=0;
+  for(let i=0;i<d.length;i+=4){
+   const a=d[i+3];if(a<250)clear++;if(a<40)continue;solid++;
+   const r=d[i],g=d[i+1],b=d[i+2];
+   if(Math.max(r,g,b)-Math.min(r,g,b)>40)chroma++;
+   else{const l=(r+g+b)/3;if(l<70)dark++;else if(l>185)light++}
+  }
+  if(!solid)return"color";
+  if(clear<S*S*0.04)return"color";            /* full-bleed picture or background tile: leave alone */
+  if(chroma/solid>0.04)return"color";          /* genuinely coloured */
+  if(dark/solid>0.1&&light/solid>0.1)return"color"; /* two-tone grey: one forced colour would merge the shapes */
+  return"mono";
+ }catch{return"color"}
+}
+function smartPaint(img){
+ img.classList.remove("icon-force-white","icon-force-black");
+ const key=img.currentSrc||img.src;if(!key||!img.complete||!img.naturalWidth)return;
+ let kind=smartCache.get(key);if(!kind){kind=smartClassify(img);smartCache.set(key,kind)}
+ if(kind!=="mono")return;
+ img.classList.add(document.documentElement.classList.contains("dark")?"icon-force-white":"icon-force-black");
+}
+document.addEventListener("load",e=>{if(iconColorMode==="smart"&&e.target&&e.target.tagName==="IMG"&&e.target.matches("#icons img,#inspector img,#detail img,#previewImage"))smartPaint(e.target)},true);
+function applyIconColorMode(){document.querySelectorAll("#icons img,#inspector img,#detail img,#previewImage").forEach(img=>{if(iconColorMode==="smart"){smartPaint(img);return}img.classList.toggle("icon-force-white",iconColorMode==="white");img.classList.toggle("icon-force-black",iconColorMode==="black")});document.querySelectorAll("[data-icon-color]").forEach(b=>b.classList.toggle("active",b.dataset.iconColor===iconColorMode))}
 function setIconColorMode(mode){iconColorMode=mode;localStorage.setItem("iconColorMode",mode);applyIconColorMode()}
 function downloadSelectedIcon(name){const a=document.createElement("a");a.href=`/api/icons/${encode(name)}`;a.download=name.split("/").pop();document.body.appendChild(a);a.click();a.remove()}
 const SHEET_BAR='<div class="sheet-bar"><span class="sheet-title">Icon details</span><button type="button" class="btn" id="sheetClose">Close</button></div>';
 let selectToken=0;
 function paintInspector(n,info,svg){
- const ext=n.split(".").pop().toLowerCase(), previewSrc=ext==="eps"?`/api/icons-preview/${encode(n)}`:iconUrl(n);
+ const ext=n.split(".").pop().toLowerCase(), previewSrc=ext==="eps"||ext==="jxl"?`/api/icons-preview/${encode(n)}`:iconUrl(n);
  const updated=info?new Date(info.updatedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"…";
  const bytes=info?info.size.toLocaleString():"…";
  const dimensions=svg?((svg.svg.match(/\bwidth=["\']([^"\']+)/i)||svg.svg.match(/\bviewBox=["\'][^"\']+/i)||[])[1]||"—"):(info&&info.width?`${info.width} × ${info.height}`:info||ext!=="svg"?"—":"…");
- const colorControls=ext==="svg"?`<div class="inspector-section"><h3>Icon colour</h3><div class="color-mode-group"><button class="btn" data-icon-color="original" type="button">Original</button><button class="btn" data-icon-color="white" type="button">Force white</button><button class="btn" data-icon-color="black" type="button">Force black</button></div><div class="hint">Colour override affects previews only;<br>the SVG file is unchanged.</div></div>`:"";
+ const colorControls=ext==="svg"?`<div class="inspector-colorbar" title="Colour override affects previews only; the SVG file is unchanged."><button class="btn smart-btn" data-icon-color="smart" type="button" title="Single-colour icons: white on the dark theme, black on the light theme. Coloured icons stay original.">✦ Smart</button><div class="color-mode-group" role="group" aria-label="Icon colour"><button class="btn" data-icon-color="original" type="button">Original</button><button class="btn" data-icon-color="white" type="button">Force white</button><button class="btn" data-icon-color="black" type="button">Force black</button></div></div>`:"";
  const more=ext==="svg"?`<button class="btn more" id="inspectorMore">•••</button>`:`<button class="btn more danger" id="inspectorDelete" type="button" title="Delete ${esc(label(n))}" aria-label="Delete icon"><svg class="bin-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L18 7M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7"/></svg></button>`;
- $("#inspector").innerHTML=`${SHEET_BAR}<div class="inspector-preview"><img src="${previewSrc}" alt=""></div><button class="btn inspector-open-preview" id="openPreview" type="button">Open preview</button><div class="inspector-name">${esc(label(n))}</div><div class="inspector-size">${bytes} Bytes</div><div class="inspector-section"><h3>Details</h3><div class="inspector-row"><span>Format</span><b>${info?info.format:ext.toUpperCase()}</b></div><div class="inspector-row"><span>Dimensions</span><b>${esc(dimensions)}</b></div><div class="inspector-row"><span>Updated</span><b>${updated}</b></div></div>${colorControls}<div class="inspector-share-row"><button class="btn" id="inspectorShare" type="button" title="Create a public link and share it"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>Share</span></button><button class="btn" id="inspectorCopyLink" type="button" title="Copy shared link"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copy link</span></button></div><div class="inspector-actions"><button class="btn primary" id="inspectorDownload"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> &nbsp; Download</button>${more}</div>`;
- $("#inspectorDownload").onclick=()=>downloadSelectedIcon(n);$("#inspectorCopyLink").onclick=()=>shareFromInspector(n);$("#inspectorShare").onclick=()=>shareIconNative(n);$("#openPreview").onclick=()=>openPreview(n);
+ $("#inspector").innerHTML=`${SHEET_BAR}${colorControls}<div class="inspector-preview"><img src="${previewSrc}" alt=""></div><button class="btn inspector-open-preview" id="openPreview" type="button">Open preview</button><div class="inspector-name">${esc(label(n))}</div><div class="inspector-size">${bytes} Bytes</div><div class="inspector-section"><h3>Details</h3><div class="inspector-row"><span>Format</span><b>${info?info.format:ext.toUpperCase()}</b></div><div class="inspector-row"><span>Dimensions</span><b>${esc(dimensions)}</b></div><div class="inspector-row"><span>Updated</span><b>${updated}</b></div><div class="inspector-row"><span>Collection</span><b title="${esc(n)}">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):"Unsorted")}</b></div></div><div class="inspector-clip-row"><button class="btn" id="inspectorPaste" type="button" title="Paste SVG from clipboard">Paste SVG</button><button class="btn" id="inspectorCopySvg" type="button" title="${ext==="svg"?"Copy selected SVG":"Rename this file"}">${ext==="svg"?"Copy SVG":"Rename"}</button></div><div class="inspector-share-row"><button class="btn ${shareMap[n]?"danger":""}" id="inspectorShare" type="button" title="${shareMap[n]?"Stop sharing — disables the public link":"Create a public link and share it"}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>${shareMap[n]?"Stop":"Share"}</span></button><button class="btn" id="inspectorCopyLink" type="button" title="Copy shared link"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copy link</span></button></div><div class="inspector-actions"><button class="btn primary" id="inspectorDownload"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> &nbsp; Download</button>${more}</div>`;
+ $("#inspectorPaste").onclick=pasteSvgFromClipboard;$("#inspectorCopySvg").onclick=ext==="svg"?copySelectedSvg:renameIcon;$("#inspectorDownload").onclick=()=>downloadSelectedIcon(n);$("#inspectorCopyLink").onclick=()=>shareFromInspector(n);$("#inspectorShare").onclick=()=>shareMap[n]?stopFromInspector(n):shareIconNative(n);$("#openPreview").onclick=()=>openPreview(n);
  if(ext!=="svg")$("#inspectorDelete").onclick=()=>deleteIcon(true);
  if(ext==="svg"){$("#inspectorMore").onclick=()=>openIcon(n);document.querySelectorAll("[data-icon-color]").forEach(b=>b.onclick=()=>setIconColorMode(b.dataset.iconColor))}
- applyIconColorMode();
+ applyIconColorMode();syncInspectorShare();
 }
+function syncInspectorShare(){
+ const b=$("#inspectorShare");if(!b||!selected)return;const on=!!shareMap[selected];
+ b.classList.toggle("danger",on);b.title=on?"Stop sharing — disables the public link":"Create a public link and share it";const s=b.querySelector("span");if(s)s.textContent=on?"Stop":"Share";
+}
+async function stopFromInspector(n){try{await stopSharing(n);toast("Link disabled")}catch(e){toast(e.message)}}
 function selectIcon(n){
  selected=n;const token=++selectToken;
  // Move the highlight in place — no re-render of the grid.
@@ -266,9 +360,9 @@ function selectIcon(n){
 }
 let previewZoom=1, previewFile="";
 function setPreviewZoom(value){previewZoom=Math.max(.2,Math.min(5,value));$("#previewImage").style.transform=`translate(-50%,-50%) scale(${previewZoom})`;$("#zoomLevel").textContent=`${Math.round(previewZoom*100)}%`;}
-function openPreview(n){previewFile=n;previewZoom=1;$("#previewTitle").textContent=label(n);$("#previewImage").src=`${n.toLowerCase().endsWith(".eps")?"/api/icons-preview/":"/api/icons/"}${encode(n)}`;$("#previewImage").alt=label(n);setPreviewZoom(1);applyIconColorMode();$("#previewDialog").showModal();}
+function openPreview(n){previewFile=n;previewZoom=1;$("#previewTitle").textContent=label(n);$("#previewImage").src=`${/\.(eps|jxl)$/i.test(n)?"/api/icons-preview/":"/api/icons/"}${encode(n)}`;$("#previewImage").alt=label(n);setPreviewZoom(1);applyIconColorMode();$("#previewDialog").showModal();}
 async function openIcon(n){try{selected=n;remember(n);loadShares().then(()=>{if(dialog.open&&selected===n)renderShareBox()});const d=(await fetchIconData(n))[1];selectedSvg=d.svg;$("#modalTitle").textContent=n;$("#detail").innerHTML=`<div class="detail"><div class="bigpreview"><img src="${iconUrl(n)}" alt=""></div><div><div class="actions"><button class="btn primary" id="copySvg">Copy SVG</button><button class="btn with-icon" id="share" type="button" title="Create a public link and share it"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>Share</span></button><button class="btn" id="download"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> Download</button><button class="btn" id="rename">Rename</button><button class="btn danger" id="delete">Delete</button></div><div class="sharebox" id="shareBox" hidden></div><textarea id="source" class="source" spellcheck="false" aria-label="SVG source"></textarea><div class="hint">Edit the SVG source above, then save your changes.</div><div class="actions"><button class="btn primary" id="save">Save changes</button><button class="btn" id="optimize">Trim outer whitespace</button></div></div></div>`;$("#source").value=selectedSvg;applyIconColorMode();$("#copySvg").onclick=()=>copy(selectedSvg);$("#download").onclick=()=>{const a=document.createElement("a");a.href=`/api/icons/${encode(selected)}`;a.download=selected.split("/").pop();a.click()};$("#source").oninput=e=>selectedSvg=e.target.value;$("#save").onclick=saveSource;$("#optimize").onclick=()=>{$("#source").value=$("#source").value.trim();selectedSvg=$("#source").value;toast("Outer whitespace trimmed — SVG content preserved")};$("#share").onclick=async()=>{await shareIconNative(selected);renderShareBox()};renderShareBox();$("#rename").onclick=renameIcon;$("#delete").onclick=deleteIcon;dialog.showModal()}catch(e){toast(e.message)}}
-function label(n){return n.split("/").pop().replace(/\.(svg|png|ico|eps)$/i,"")}function component(n){return label(n).split(/[^a-z0-9]+/i).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join("")||"Icon"}
+function label(n){return n.split("/").pop().replace(/\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i,"")}function component(n){return label(n).split(/[^a-z0-9]+/i).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join("")||"Icon"}
 async function saveSource(){try{await api("/api/icons",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:selected,svg:$("#source").value})});selectedSvg=$("#source").value;toast("SVG saved");await load()}catch(e){toast(e.message)}}
 function updateTitleToggle(){const b=$("#showTitlesToggle");b.setAttribute("aria-checked",String(showSvgTitles));b.classList.toggle("active",showSvgTitles);b.title=showSvgTitles?"Showing SVG <title> text — click to show filenames":"Display SVG <title> text instead of filenames";}
 async function toggleSvgTitles(){
@@ -293,8 +387,18 @@ async function renameBatchFromTitles(){
     if(result.conflicts?.length)alert(`Some icons were skipped because their target filename already exists:\n\n${result.conflicts.slice(0,12).join("\n")}${result.conflicts.length>12?"\n…":""}`);
   }catch(e){toast(e.message)}finally{button.disabled=false;button.title="Rename filenames using SVG <title>";button.setAttribute("aria-label","Rename filenames using SVG titles")}
 }
-async function renameIcon(){const name=prompt("New filename or relative path:",selected);if(!name||name===selected)return;try{await api(`/api/icons/${encode(selected)}`,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({name})});dialog.close();await load();toast("Icon renamed")}catch(e){toast(e.message)}}
-async function deleteIcon(fromInspector){if(!confirm(`Delete ${selected}? This removes the file from the mounted library.`))return;try{await api(`/api/icons/${encode(selected)}`,{method:"DELETE"});favs=favs.filter(x=>x!==selected);recent=recent.filter(x=>x!==selected);localStorage.setItem("favs",JSON.stringify(favs));localStorage.setItem("recent",JSON.stringify(recent));if(fromInspector===true)selected="";dialog.close();await load();toast("Icon deleted")}catch(e){toast(e.message)}}
+async function renameIcon(){
+ const old=selected;if(!old)return;
+ let name=prompt("New filename or relative path:",old);if(!name||name===old)return;
+ name=name.trim();const ext=(old.match(/\.[^./]+$/)||[""])[0];
+ if(ext&&!name.toLowerCase().endsWith(ext.toLowerCase()))name+=ext;
+ if(name===old)return;
+ try{await api(`/api/icons/${encode(old)}`,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({name})});
+  remapNames({[old]:name});dialog.close();await load();
+  if(selected&&all.includes(selected)&&!matchMedia("(max-width:700px)").matches)selectIcon(selected);
+  toast("Icon renamed")}catch(e){toast(e.message)}
+}
+async function deleteIcon(fromInspector){if(!confirm(`Delete ${selected}? This removes the file from the mounted library.`))return;try{const gone=selected;await api(`/api/icons/${encode(gone)}`,{method:"DELETE"});favs=favs.filter(x=>x!==selected);recent=recent.filter(x=>x!==selected);localStorage.setItem("favs",JSON.stringify(favs));localStorage.setItem("recent",JSON.stringify(recent));if(fromInspector===true)selected="";dialog.close();patchRemoved([gone]);toast("Icon deleted")}catch(e){toast(e.message)}}
 let twofaState={enabled:false};
 const jsonPost=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body||{})});
 async function render2fa(extra){
@@ -333,8 +437,8 @@ async function stopAllShares(){const names=Object.keys(shareMap);if(!names.lengt
 
 async function loadShares(){try{shareMap=(await api("/api/shares")).shares||{}}catch{shareMap={}}}
 function shareUrl(name){const t=shareMap[name];return t?`${location.origin}/s/${t}/${encodeURIComponent(name.split("/").pop())}`:""}
-async function createShare(name){const d=await api("/api/shares",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name})});shareMap[name]=d.token;return shareUrl(name)}
-async function stopSharing(name){await api(`/api/shares/${encode(name)}`,{method:"DELETE"});delete shareMap[name]}
+async function createShare(name){const d=await api("/api/shares",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name})});shareMap[name]=d.token;syncInspectorShare();return shareUrl(name)}
+async function stopSharing(name){await api(`/api/shares/${encode(name)}`,{method:"DELETE"});delete shareMap[name];syncInspectorShare()}
 function renderShareBox(){const box=$("#shareBox");if(!box)return;const url=shareUrl(selected);const sp=$("#share span");if(sp)sp.textContent=url?"Sharing on":"Share";if(!url){box.hidden=true;box.innerHTML="";return}box.hidden=false;box.innerHTML=`<div class="hint">Anyone with this link can view or use this icon without signing in. Only this icon is exposed.</div><div class="sharerow"><input class="field" id="shareUrl" readonly value="${esc(url)}" aria-label="Public link"><button class="btn primary with-icon" id="shareCopy" type="button"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copy link</span></button><button class="btn danger" id="shareStop" type="button">Stop sharing</button></div>`;$("#shareUrl").onclick=e=>e.target.select();$("#shareCopy").onclick=()=>copy(url);$("#shareStop").onclick=async()=>{try{await stopSharing(selected);renderShareBox();toast("Link disabled")}catch(e){toast(e.message)}}}
 async function toggleShareFromModal(){try{if(!shareMap[selected]){await createShare(selected);toast("Public link created")}renderShareBox();const el=$("#shareUrl");if(el)el.select()}catch(e){toast(e.message)}}
 async function shareIconNative(name){try{const url=shareMap[name]?shareUrl(name):await createShare(name);if(navigator.share){try{await navigator.share({title:label(name),url})}catch(e){if(e&&e.name!=="AbortError")throw e}}else toast("Public link created — use Copy link to copy it")}catch(e){toast(e.message)}}
@@ -344,29 +448,49 @@ function applyHttpClipboard(){const b=$("#httpClipboardToggle");if(b)b.setAttrib
 function legacyCopy(value){const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body,t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";host.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand("copy")}catch{}t.remove();return ok}
 async function copy(value){const status=$("#clipboardStatus");let ok=false;if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(value);ok=true}catch{}}if(!ok&&httpClipboard)ok=legacyCopy(value);if(ok){toast("Copied to clipboard");if(status)status.textContent="SVG copied to clipboard."}else{toast("Clipboard access unavailable in this browser");if(status)status.textContent=window.isSecureContext?"Clipboard access was blocked. Allow browser permission and try again.":"Clipboard is blocked on plain HTTP. Turn on “HTTP clipboard support” in Settings."}}
 async function copySelectedSvg(){if(!selectedSvg){toast("Select an icon first");return}await copy(selectedSvg)}
-async function addSvgText(raw){const status=$("#clipboardStatus");try{const svg=String(raw||"").trim();if(!svg){toast("Clipboard is empty");return false}if(!/<svg\b[\s>]/i.test(svg)||!/<\/svg\s*>/i.test(svg)){toast("Clipboard does not contain SVG markup");return false}const suggested=(svg.match(/<svg[^>]*\bid=["']([^"']+)/i)||[])[1]||"pasted-icon";let filename=prompt("Save clipboard SVG as:",suggested.toLowerCase().replace(/[^a-z0-9_-]+/g,"-")+".svg");if(!filename)return false;if(!filename.toLowerCase().endsWith(".svg"))filename+=".svg";const name=(mode==="collection"&&collection!=="Unsorted"?collection+"/":"")+filename;await api("/api/icons",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,svg})});await load();renderCollectionManager();toast("SVG added from clipboard");if(status)status.textContent=`Added ${filename} from clipboard.`;return true}catch(e){toast(e.message||"Could not add SVG");return false}}
+async function addSvgText(raw){const status=$("#clipboardStatus");try{const svg=String(raw||"").trim();if(!svg){toast("Clipboard is empty");return false}if(!/<svg\b[\s>]/i.test(svg)||!/<\/svg\s*>/i.test(svg)){toast("Clipboard does not contain SVG markup");return false}const suggested=(svg.match(/<svg[^>]*\bid=["']([^"']+)/i)||[])[1]||"pasted-icon";let filename=prompt("Save clipboard SVG as:",suggested.toLowerCase().replace(/[^a-z0-9_-]+/g,"-")+".svg");if(!filename)return false;if(!filename.toLowerCase().endsWith(".svg"))filename+=".svg";const name=(mode==="collection"&&collection&&collection!=="Unsorted"?collection+"/":"")+filename;await api("/api/icons",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,svg})});await load();renderCollectionManager();toast("SVG added from clipboard");if(status)status.textContent=`Added ${filename} from clipboard.`;return true}catch(e){toast(e.message||"Could not add SVG");return false}}
 function openPasteDialog(){const d=$("#pasteDialog"),t=$("#pasteSvgText");t.value="";if(!d.open)d.showModal();t.focus()}
 async function pasteSvgFromClipboard(){const status=$("#clipboardStatus");let text=null;if(navigator.clipboard?.readText){try{text=await navigator.clipboard.readText()}catch{}}if(text===null){if(httpClipboard){openPasteDialog();return}toast("Clipboard reading is not available here");if(status)status.textContent=window.isSecureContext?"Clipboard reading was blocked. Allow browser permission when prompted.":"Clipboard reading is blocked on plain HTTP. Turn on “HTTP clipboard support” in Settings.";return}await addSvgText(text)}
 $("#httpClipboardToggle").onclick=()=>{httpClipboard=!httpClipboard;localStorage.setItem("httpClipboard",String(httpClipboard));applyHttpClipboard()};applyHttpClipboard();
 $("#pasteSvgAdd").onclick=async()=>{if(await addSvgText($("#pasteSvgText").value))$("#pasteDialog").close()};$("#pasteSvgCancel").onclick=()=>$("#pasteDialog").close();
 function toast(message){const el=document.createElement("div");el.className="toast";el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),1900)}
 function openUpload(){$("#filePicker").click()}
+function patchAdded(entries){
+ const set=new Set(all);for(const e of entries||[]){set.add(e.name);iconVer[e.name]=e.version;if(e.size!=null)iconBytes[e.name]=e.size;const parts=e.name.split("/");for(let i=1;i<parts.length;i++){const f=parts.slice(0,i).join("/");if(!collections.includes(f))collections.push(f)}}
+ all=[...set].sort((a,b)=>NCMP(a,b));
+ infoCache.clear();renderCollections();render();
+ if(showSvgTitles)load();
+}
+function patchRemoved(names){const gone=new Set(names);all=all.filter(n=>!gone.has(n));for(const n of gone)picked.delete(n);if(gone.has(selected))selected="";renderCollections();render();if(!selected&&all.length&&!matchMedia("(max-width:700px)").matches)selectIcon(lastList[0]||all[0])}
 async function uploadFiles(files){
- const supported=[...files].filter(f=>/\.(svg|png|ico|eps)$/i.test(f.name));
+ const supported=[...files].filter(f=>/\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i.test(f.name));
  try{
   const payload=[];
-  for(const f of supported){const bytes=new Uint8Array(await f.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));const name=(mode==="collection"&&collection!=="Unsorted"?collection+"/":"")+f.name;payload.push({name,data:btoa(binary)});}
-  if(payload.length)await api("/api/icons-upload",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({files:payload})});
-  else toast("Choose SVG, PNG, ICO or EPS files");
+  const prefix=mode==="collection"&&collection&&collection!=="Unsorted"?collection+"/":"";
+  payload.push(...await Promise.all(supported.map(async f=>{const bytes=new Uint8Array(await f.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return{name:prefix+f.name,data:btoa(binary)}})));
+  if(payload.length){const r=await api("/api/icons-upload",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({files:payload})});$("#filePicker").value="";patchAdded(r.entries||(r.added||[]).map(name=>({name,version:Date.now()})));toast(`Uploaded ${supported.length} file${supported.length===1?"":"s"}`);return}
+  else toast("Choose SVG, PNG, JPEG, WebP, JPEG XL, ICO or EPS files");
  }catch(e){toast(e.message)}
- $("#filePicker").value="";await load();if(supported.length)toast(`Uploaded ${supported.length} file${supported.length===1?"":"s"}`);
+ $("#filePicker").value="";
 }
-function setMode(next){mode=next;collection="";category="All";resetRenderLimit();$("#title").textContent=next==="all"?"All icons":next==="fav"?"Favorites":"Recently viewed";$("#subtitle").textContent=next==="all"?"A tidy home for every icon in your projects.":next==="fav"?"Your hand-picked icons, all in one place.":"Pick up where you left off.";renderCollections();render()}
+function setMode(next){colPick.clear();mode=next;collection="";category="All";resetRenderLimit();$("#title").textContent=next==="all"?"All icons":next==="fav"?"Favorites":"Recently viewed";$("#subtitle").textContent=next==="all"?"A tidy home for every icon in your projects.":next==="fav"?"Your hand-picked icons, all in one place.":"Pick up where you left off.";renderCollections();render()}
 $("#allNav").onclick=()=>setMode("all");$("#favNav").onclick=()=>setMode("fav");$("#recentNav").onclick=()=>setMode("recent");
-let searchTimer;$("#search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{resetRenderLimit();render()},140)};$("#sort").onchange=()=>{resetRenderLimit();render()};$("#gridBtn").onclick=()=>{view="grid";localStorage.setItem("view",view);render()};$("#listBtn").onclick=()=>{view="list";localStorage.setItem("view",view);render()};$("#refreshBtn").onclick=load;$("#renameFromTitles").onclick=renameBatchFromTitles;$("#showTitlesToggle").onclick=toggleSvgTitles;updateTitleToggle();$("#uploadMain").onclick=openUpload;$("#closeModal").onclick=()=>dialog.close();$("#closePreview").onclick=()=>$("#previewDialog").close();$("#zoomIn").onclick=()=>setPreviewZoom(previewZoom*1.25);$("#zoomOut").onclick=()=>setPreviewZoom(previewZoom/1.25);$("#zoomReset").onclick=()=>setPreviewZoom(1);$("#previewStage").addEventListener("wheel",e=>{if(!$("#previewDialog").open)return;e.preventDefault();setPreviewZoom(previewZoom*(e.deltaY<0?1.12:1/1.12));},{passive:false});$("#manageShared").onclick=async()=>{await loadShares();renderSharedManager();$("#sharedDialog").showModal()};$("#closeShared").onclick=()=>$("#sharedDialog").close();$("#stopAllShares").onclick=stopAllShares;$("#manageCollections").onclick=()=>{renderCollectionManager();$("#collectionDialog").showModal()};$("#closeCollections").onclick=()=>$("#collectionDialog").close();$("#createCollection").onclick=createCollection;$("#collectionsPaste").onclick=pasteSvgFromClipboard;$("#collectionsCopy").onclick=copySelectedSvg;$("#settingsBtn").onclick=()=>{$("#settingsDialog").showModal();render2fa();loadAccessSettings()};$("#closeSettings").onclick=()=>$("#settingsDialog").close();$("#signOutBtn").onclick=async()=>{try{await fetch("/api/logout",{method:"POST"});location.reload()}catch(e){toast("Could not sign out")}};$("#settingsPaste").onclick=pasteSvgFromClipboard;$("#settingsCopy").onclick=copySelectedSvg;$("#filePicker").onchange=e=>uploadFiles(e.target.files);
-let compactCards=localStorage.getItem("compactCards")==="true";
-function applyCompactCards(){document.documentElement.classList.toggle("compact-cards",compactCards);$("#compactCardsToggle").setAttribute("aria-checked",String(compactCards))}
-$("#compactCardsToggle").onclick=()=>{compactCards=!compactCards;localStorage.setItem("compactCards",String(compactCards));applyCompactCards()};applyCompactCards();
+let searchTimer;$("#search").oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{resetRenderLimit();render()},140)};$("#sort").onchange=()=>{try{localStorage.setItem("sort",$("#sort").value)}catch{}resetRenderLimit();render()};$("#gridBtn").onclick=()=>{view="grid";localStorage.setItem("view",view);render()};$("#listBtn").onclick=()=>{view="list";localStorage.setItem("view",view);render()};$("#refreshBtn").onclick=load;$("#renameFromTitles").onclick=renameBatchFromTitles;$("#showTitlesToggle").onclick=toggleSvgTitles;updateTitleToggle();$("#uploadMain").onclick=openUpload;$("#closeModal").onclick=()=>dialog.close();$("#closePreview").onclick=()=>$("#previewDialog").close();$("#zoomIn").onclick=()=>setPreviewZoom(previewZoom*1.25);$("#zoomOut").onclick=()=>setPreviewZoom(previewZoom/1.25);$("#zoomReset").onclick=()=>setPreviewZoom(1);$("#previewStage").addEventListener("wheel",e=>{if(!$("#previewDialog").open)return;e.preventDefault();setPreviewZoom(previewZoom*(e.deltaY<0?1.12:1/1.12));},{passive:false});$("#manageShared").onclick=async()=>{await loadShares();renderSharedManager();$("#sharedDialog").showModal()};$("#closeShared").onclick=()=>$("#sharedDialog").close();$("#stopAllShares").onclick=stopAllShares;$("#manageCollections").onclick=()=>{renderCollectionManager();$("#collectionDialog").showModal()};$("#closeCollections").onclick=()=>$("#collectionDialog").close();$("#createCollection").onclick=createCollection;$("#settingsBtn").onclick=()=>{$("#settingsDialog").showModal();render2fa();loadAccessSettings()};$("#closeSettings").onclick=()=>$("#settingsDialog").close();$("#signOutBtn").onclick=async()=>{try{await fetch("/api/logout",{method:"POST"});location.reload()}catch(e){toast("Could not sign out")}};$("#filePicker").onchange=e=>uploadFiles(e.target.files);
+let gridSize=localStorage.getItem("gridSize")||(localStorage.getItem("compactCards")==="true"?"compact":"default");
+let iconSize=localStorage.getItem("iconSize")||(gridSize==="large"||gridSize==="xlarge"?gridSize:"default");
+if(!["compact","default"].includes(gridSize))gridSize="default";
+if(!["default","large","xlarge"].includes(iconSize))iconSize="default";
+function applyGridSize(){const r=document.documentElement;r.classList.toggle("compact-cards",gridSize==="compact");if(iconSize!=="default")r.dataset.iconSize=iconSize;else delete r.dataset.iconSize;document.querySelectorAll("#gridSizeSeg [data-size]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.size===gridSize)));document.querySelectorAll("#iconSizeSeg [data-isize]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.isize===iconSize)))}
+$("#gridSizeSeg").onclick=e=>{const b=e.target.closest("[data-size]");if(!b)return;gridSize=b.dataset.size;localStorage.setItem("gridSize",gridSize);applyGridSize()};
+$("#iconSizeSeg").onclick=e=>{const b=e.target.closest("[data-isize]");if(!b)return;iconSize=b.dataset.isize;localStorage.setItem("iconSize",iconSize);applyGridSize()};applyGridSize();
+let listTwoCol=localStorage.getItem("listTwoColumns")==="true";
+function applyListTwoCol(){document.documentElement.classList.toggle("list-two-col",listTwoCol);$("#listTwoColToggle").setAttribute("aria-checked",String(listTwoCol))}
+$("#listTwoColToggle").onclick=()=>{listTwoCol=!listTwoCol;localStorage.setItem("listTwoColumns",String(listTwoCol));applyListTwoCol()};applyListTwoCol();
+/* ---- Backup / restore ---- */
+const BACKUP_KEYS=["theme","view","gridSize","iconSize","sort","listTwoColumns","showSvgTitles","httpClipboard","iconColorMode","favs","expandedCollections"];
+$("#backupDownload").onclick=async()=>{try{const server=await api("/api/backup");const prefs={};for(const k of BACKUP_KEYS){const v=localStorage.getItem(k);if(v!==null)prefs[k]=v}const blob=new Blob([JSON.stringify({...server,prefs},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`icon-shelf-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Backup downloaded")}catch(e){toast(e.message||"Could not create backup")}};
+$("#backupRestore").onclick=()=>$("#backupFile").click();
+$("#backupFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=="icon-shelf")throw Error("This is not an Icon Shelf backup file.");const n=data.shares?Object.keys(data.shares).length:0;if(!confirm(`Restore this backup?\n\nYour current settings and shared-icon links will be replaced (${n} shared link${n===1?"":"s"} in the backup).`))return;const r=await api("/api/backup/restore",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)});if(data.prefs&&typeof data.prefs==="object")for(const k of BACKUP_KEYS)if(typeof data.prefs[k]==="string")localStorage.setItem(k,data.prefs[k]);toast(`Restored${r.skippedShares?` (${r.skippedShares} link${r.skippedShares===1?"":"s"} skipped: icon missing)`:""}`);setTimeout(()=>location.reload(),900)}catch(err){toast(err.message||"Could not restore backup")}};
 
 /* ---- Access: skip login on the local network ---- */
 async function loadAccessSettings(){
@@ -388,10 +512,144 @@ $("#lanNoLoginToggle").onclick=async()=>{
   loadAccessSettings();
  }catch(e){toast(e.message)}finally{btn.disabled=false}
 };
-function theme(){const light=document.documentElement.classList.toggle("light");document.documentElement.classList.toggle("dark",!light);localStorage.setItem("theme",light?"light":"dark")}$("#themeBtn").onclick=theme;const savedTheme=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",savedTheme==="dark");document.documentElement.classList.toggle("light",savedTheme==="light");
-document.addEventListener("keydown",e=>{if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#search").focus()}if(e.key==="Escape"&&dialog.open)dialog.close();if(!dialog.open&&e.key.toLowerCase()==="g")$("#gridBtn").click();if(!dialog.open&&e.key.toLowerCase()==="l")$("#listBtn").click();if(!dialog.open&&e.key.toLowerCase()==="r"&&!e.ctrlKey&&!e.metaKey)load();if(dialog.open&&e.key.toLowerCase()==="f")toggleFav(selected);if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="c"&&selected){e.preventDefault();downloadSelectedIcon(selected)}});
-const drop=$("#drop");document.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("show")});document.addEventListener("dragleave",e=>{if(e.clientX===0&&e.clientY===0)drop.classList.remove("show")});document.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("show");uploadFiles(e.dataTransfer.files)});
-load(true);
+function theme(){const light=document.documentElement.classList.toggle("light");document.documentElement.classList.toggle("dark",!light);localStorage.setItem("theme",light?"light":"dark");if(typeof applyIconColorMode==="function")applyIconColorMode()}$("#themeBtn").onclick=theme;const savedTheme=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",savedTheme==="dark");document.documentElement.classList.toggle("light",savedTheme==="light");
+document.addEventListener("keydown",e=>{const typing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName);if(selectMode&&!document.querySelector("dialog[open]")){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"&&!typing){e.preventDefault();selectAllShown();return}if(e.key==="Escape"&&!typing){if(pending){pending=null;paintPicks()}else exitSelectMode();return}}if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();$("#search").focus()}if(e.key==="Escape"&&dialog.open)dialog.close();if(!dialog.open&&e.key.toLowerCase()==="g")$("#gridBtn").click();if(!dialog.open&&e.key.toLowerCase()==="l")$("#listBtn").click();if(!dialog.open&&e.key.toLowerCase()==="r"&&!e.ctrlKey&&!e.metaKey)load();if(dialog.open&&e.key.toLowerCase()==="f")toggleFav(selected);if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="c"&&selected){e.preventDefault();downloadSelectedIcon(selected)}});
+const drop=$("#drop");document.addEventListener("dragover",e=>{e.preventDefault();if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files"))drop.classList.add("show")});document.addEventListener("dragend",()=>drop.classList.remove("show"));document.addEventListener("dragleave",e=>{if(e.clientX===0&&e.clientY===0)drop.classList.remove("show")});document.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("show");if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)uploadFiles(e.dataTransfer.files)});
+
+/* ---- Multi-select, move and organise ---- */
+const dirOf=n=>n.includes("/")?n.slice(0,n.lastIndexOf("/")):"";
+function paintPicks(){
+ for(const c of $("#icons").children){if(!c.dataset||c.dataset.open===undefined)continue;const on=picked.has(c.dataset.open);c.classList.toggle("picked",on);const pk=c.querySelector("[data-pick]");if(pk)pk.setAttribute("aria-checked",String(on))}
+ document.body.classList.toggle("select-mode",selectMode);
+ $("#selectBar").hidden=!selectMode;
+ const btn=$("#selectModeBtn");btn.classList.toggle("active",selectMode);btn.setAttribute("aria-pressed",String(selectMode));
+ const total=lastList.length,n=picked.size,allShown=total>0&&lastList.every(x=>picked.has(x));
+ $("#selCount").textContent=n?`${n} selected`:"None selected";
+ $("#selAll").textContent=allShown?"Deselect all":`Select all${total?` (${total})`:""}`;
+ $("#selAll").disabled=!total;$("#selNone").disabled=!n;$("#selMove").disabled=!n;$("#selDelete").disabled=!n;
+ if(pending&&!n)pending=null;
+ const done=$("#selDone");
+ if(pending){
+  $("#selCount").textContent=pending.type==="move"?`Move ${pending.names.length} → ${pending.dest||"Main library"}`:`Delete ${n} icon${n===1?"":"s"}`;
+  done.textContent="Execute";done.classList.add(pending.type==="delete"?"danger":"primary");done.classList.toggle(pending.type==="delete"?"primary":"danger",false);
+ }else{done.textContent="Exit";done.classList.remove("primary","danger")}
+ $("#selCancel").hidden=!pending;
+}
+function setSelectMode(on){selectMode=on;pending=null;if(!on){picked.clear();lastPickedName=""}paintPicks()}
+function exitSelectMode(){setSelectMode(false)}
+function togglePick(n,range){
+ if(!selectMode)selectMode=true;
+ if(range&&lastPickedName&&lastList.includes(lastPickedName)&&lastList.includes(n)){
+  const a=lastList.indexOf(lastPickedName),b=lastList.indexOf(n);
+  for(const x of lastList.slice(Math.min(a,b),Math.max(a,b)+1))picked.add(x);
+ }else{if(picked.has(n))picked.delete(n);else picked.add(n)}
+ lastPickedName=n;pending=null;paintPicks();
+}
+function selectAllShown(){
+ const allShown=lastList.length&&lastList.every(x=>picked.has(x));
+ if(allShown)for(const x of lastList)picked.delete(x);else for(const x of lastList)picked.add(x);
+ pending=null;paintPicks();
+}
+$("#selectModeBtn").onclick=()=>setSelectMode(!selectMode);
+$("#selCancel").onclick=()=>{pending=null;paintPicks()};
+$("#selDone").onclick=async()=>{
+ if(!pending){exitSelectMode();return}
+ const a=pending;
+ if(a.type==="move"){pending=null;try{if(a.isNew)await jsonPost("/api/collections",{name:a.dest})}catch(err){toast(err.message);paintPicks();return}await moveIcons(a.names,a.dest);exitSelectMode()}
+ else if(a.type==="delete"){const ok=await deletePicked();if(ok){exitSelectMode()}}
+};
+$("#selAll").onclick=selectAllShown;
+$("#selNone").onclick=()=>{picked.clear();pending=null;paintPicks()};
+$("#selMove").onclick=()=>{if(picked.size)openMoveDialog([...picked])};
+$("#selDelete").onclick=()=>{if(!picked.size)return;pending={type:"delete"};paintPicks()};
+
+let moveNames=[];
+function openMoveDialog(names){
+ moveNames=names;
+ $("#moveTitle").textContent=`Move ${names.length} icon${names.length===1?"":"s"}`;
+ const dirs=new Set(names.map(dirOf)),only=dirs.size===1?[...dirs][0]:null;
+ const counts={};for(const n of all){const d=dirOf(n);counts[d]=(counts[d]||0)+1}
+ const row=(dest,labelText,depth,extra)=>{const here=only===dest;return `<button class="move-row" type="button" data-dest="${esc(dest)}" ${here?"disabled":""} style="padding-left:${14+depth*18}px"><span class="move-name">${esc(labelText)}</span><span class="move-meta">${here?"Current location":(counts[dest]??0)+" icons"}</span></button>`};
+ const sorted=[...collections].sort((a,b)=>a.localeCompare(b));
+ $("#moveList").innerHTML=row("","Main library (Unsorted)",0)+sorted.map(c=>row(c,c.split("/").pop(),c.split("/").length-1)).join("")+`<button class="move-row move-new" type="button" data-new="1"><span class="move-name">＋ New collection…</span></button>`;
+ $("#moveDialog").showModal();
+}
+$("#closeMove").onclick=()=>$("#moveDialog").close();
+$("#moveList").addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.new){
+  const name=prompt("New collection name (use / for a subfolder, e.g. Marketing/social):");if(!name||!name.trim())return;
+  try{$("#moveDialog").close();stageMove(moveNames,name.trim().replaceAll("\\","/"),true)}catch(err){toast(err.message)}
+  return;
+ }
+ if(b.dataset.dest!==undefined){$("#moveDialog").close();stageMove(moveNames,b.dataset.dest)}
+});
+function stageMove(names,dest,isNew){pending={type:"move",names:[...names],dest,isNew:!!isNew};paintPicks()}
+function remapNames(map){
+ const f=n=>map[n]||n;
+ favs=[...new Set(favs.map(f))];recent=[...new Set(recent.map(f))];
+ localStorage.setItem("favs",JSON.stringify(favs));localStorage.setItem("recent",JSON.stringify(recent));
+ if(selected&&map[selected])selected=map[selected];
+ picked=new Set([...picked].map(f));
+}
+async function moveIcons(names,dest){
+ try{
+  const r=await jsonPost("/api/icons-move",{files:names,destination:dest});
+  const map=Object.fromEntries(r.moved.map(m=>[m.from,m.to]));
+  remapNames(map);
+  for(const m of r.moved)picked.delete(m.to);
+  lastPickedName="";
+  if(r.moved.length){
+   /* Patch local state instead of re-downloading and re-sorting the whole library. */
+   const by=new Map(r.moved.map(m=>[m.from,m.to]));
+   all=all.map(n=>by.get(n)||n).sort((a,b)=>NCMP(a,b));
+   for(const m of r.moved){infoCache.delete(m.from);infoCache.delete(m.to);if(m.from in iconVer){iconVer[m.to]=iconVer[m.from];delete iconVer[m.from]}if(m.from in iconBytes){iconBytes[m.to]=iconBytes[m.from];delete iconBytes[m.from]}if(svgTitles[m.from]!==undefined){svgTitles[m.to]=svgTitles[m.from];delete svgTitles[m.from]}}
+   if(dest){const parts=dest.split("/");for(let i=1;i<=parts.length;i++){const c=parts.slice(0,i).join("/");if(!collections.includes(c))collections.push(c)}collections.sort((a,b)=>NCMP(a,b))}
+   renderCollections();render();
+  }else await load();
+  if(r.moved.length&&selected&&all.includes(selected)&&!matchMedia("(max-width:700px)").matches)selectIcon(selected);
+  const where=dest?dest:"the main library";
+  if(r.moved.length)toast(`Moved ${r.moved.length} icon${r.moved.length===1?"":"s"} to ${where}`);
+  else if(r.unchanged&&!r.conflicts.length)toast("Already in that location");
+  if(r.conflicts.length)alert(`${r.conflicts.length} icon${r.conflicts.length===1?" was":"s were"} skipped because a file with the same name already exists in ${where}:\n\n${r.conflicts.slice(0,12).join("\n")}${r.conflicts.length>12?"\n…":""}`);
+ }catch(e){toast(e.message)}
+}
+async function deletePicked(){
+ const names=[...picked];if(!names.length)return false;
+ if(!confirm(`Delete ${names.length} icon${names.length===1?"":"s"}? This removes the files from the mounted library and cannot be undone.`))return false;
+ try{
+  const r=await jsonPost("/api/icons-delete",{files:names});
+  const gone=new Set(r.deleted);
+  favs=favs.filter(x=>!gone.has(x));recent=recent.filter(x=>!gone.has(x));
+  localStorage.setItem("favs",JSON.stringify(favs));localStorage.setItem("recent",JSON.stringify(recent));
+  if(gone.has(selected))selected="";
+  patchRemoved(r.deleted);
+  toast(`Deleted ${r.deleted.length} icon${r.deleted.length===1?"":"s"}${r.failed.length?` · ${r.failed.length} failed`:""}`);
+  return true;
+ }catch(e){toast(e.message);return false}
+}
+
+/* Drag icons onto a collection in the sidebar to move them. */
+$("#icons").addEventListener("dragstart",e=>{
+ const c=e.target.closest&&e.target.closest("[data-open]");if(!c){return}
+ const n=c.dataset.open,names=picked.has(n)?[...picked]:[n];
+ e.dataTransfer.setData("application/x-icon-shelf",JSON.stringify(names));e.dataTransfer.setData("text/plain",names.join("\n"));e.dataTransfer.effectAllowed="move";
+ document.body.classList.add("dragging-icons");
+});
+$("#icons").addEventListener("dragend",()=>{document.body.classList.remove("dragging-icons");document.querySelectorAll(".drop-target").forEach(x=>x.classList.remove("drop-target"));dropHot=null});
+const isIconDrag=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("application/x-icon-shelf");
+let dropHot=null;
+$("#collections").addEventListener("dragover",e=>{if(!isIconDrag(e))return;const b=e.target.closest("[data-collection]");if(!b)return;e.preventDefault();e.dataTransfer.dropEffect="move";if(b===dropHot)return;if(dropHot)dropHot.classList.remove("drop-target");dropHot=b;b.classList.add("drop-target")});
+$("#collections").addEventListener("dragleave",e=>{const b=e.target.closest("[data-collection]");if(b&&!b.contains(e.relatedTarget)){b.classList.remove("drop-target");if(dropHot===b)dropHot=null}});
+$("#collections").addEventListener("drop",e=>{
+ if(!isIconDrag(e))return;const b=e.target.closest("[data-collection]");if(!b)return;
+ e.preventDefault();e.stopPropagation();b.classList.remove("drop-target");dropHot=null;document.body.classList.remove("dragging-icons");
+ let names=[];try{names=JSON.parse(e.dataTransfer.getData("application/x-icon-shelf"))}catch{}
+ const dest=b.dataset.collection==="Unsorted"?"":b.dataset.collection;
+ if(names.length)moveIcons(names,dest).finally(()=>{if(selectMode)exitSelectMode()});
+});
+
+(()=>{try{const v=localStorage.getItem("sort"),sel=$("#sort");if(v&&[...sel.options].some(o=>o.value===v))sel.value=v}catch{}})();load(true);loadShares().then(syncInspectorShare);
 </script>
 <style>
 /* UI repair: centre the search glyph against the input at every toolbar size. */
@@ -594,7 +852,7 @@ button,.card,.chip,.collection,.star{touch-action:manipulation}
   drawer().addEventListener("click",e=>{
     if(!mq.matches)return;
     const col=e.target.closest("[data-collection]");
-    if(col){if(col.dataset.hasChildren!=="true")setDrawer(false);return}
+    if(col){if(e.target.closest("[data-pick]"))return;if(col.dataset.hasChildren!=="true")setDrawer(false);return}
     if(e.target.closest("#allNav,#favNav,#recentNav,#manageShared,#manageCollections"))setDrawer(false);
   },true);
   // tapping an icon opens its info panel as a bottom sheet immediately (details fill in as they load)
@@ -653,7 +911,7 @@ button,.card,.chip,.collection,.star{touch-action:manipulation}
 </style>
 <style>
 /* Inspector: Share + Copy link sit on one line above Download */
-.inspector-share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:20px}
+.inspector-clip-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:20px}.inspector-clip-row .btn[disabled]{opacity:.45}.inspector-share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;padding-top:8px}
 .inspector-share-row .btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;white-space:nowrap}
 .inspector-share-row .btn span{overflow:hidden;text-overflow:ellipsis}
 .share-symbol{flex:0 0 auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -663,5 +921,137 @@ button,.card,.chip,.collection,.star{touch-action:manipulation}
 .btn.with-icon{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .btn.with-icon .share-symbol{width:18px;height:18px}
 </style>
+<style>
+/* ---- Filters, multi-select, move dialog ---- */
+.fmt-group[hidden]{display:none!important}
+.topbar .toolbar .fmt-group{order:3}
+.topbar .toolbar .view-controls{flex-wrap:wrap}
+.topbar .toolbar .view-controls #collectionFilter{margin-left:auto;max-width:200px;min-width:0}
+.topbar .toolbar .view-controls #sort{margin-left:0}
+.topbar .toolbar #formats{display:flex!important;flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+.topbar .toolbar #formats::-webkit-scrollbar{display:none}
+.topbar .toolbar #formats .chip{flex:0 0 auto;white-space:nowrap}
+.chip-count{opacity:.65;font-size:11px;margin-left:3px}
+#selectModeBtn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+:root.light #selectModeBtn.active{background:#e5eeff;border-color:#0057ff;color:#0057ff}
+.selectbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border:1px solid var(--accent);border-radius:11px;background:var(--surface);box-shadow:0 6px 20px #0003}
+.selectbar[hidden]{display:none}
+.selectbar b{font-size:13px;margin-right:4px}
+.selectbar .btn[disabled]{opacity:.45;cursor:default}
+#icons .card .pick{position:absolute;left:9.25px;top:9.25px;width:21.5px;height:21.5px;border-radius:50%;border:2px solid var(--muted);background:var(--surface);z-index:3;opacity:0;transition:opacity .12s;cursor:pointer;display:grid;place-items:center;box-sizing:border-box}
+#icons .card .pick::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+@media(hover:hover){#icons .card:hover .pick{opacity:1}}
+body.select-mode #icons .card .pick,#icons .card.picked .pick{opacity:1}
+#icons .card.picked .pick{background:var(--accent);border-color:var(--accent)}
+#icons .card.picked .pick::after{opacity:1}
+#icons .card.picked{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+:root.light #icons .card.picked{border-color:#0057ff!important;background:#e5eeff!important}
+:root.light #icons .card.picked .pick{background:#0057ff;border-color:#0057ff}
+#icons.list .card .pick{left:10px;top:50%;margin-top:-11px}
+body.select-mode #icons.list .card{padding-left:42px}
+body.select-mode #icons .card{user-select:none;-webkit-user-select:none}
+#icons .card[draggable="true"] img{-webkit-user-drag:none}
+.collection.drop-target{background:var(--accent-soft)!important;color:var(--accent)!important;outline:2px dashed var(--accent);outline-offset:-2px}
+body.dragging-icons #collections .collection{cursor:copy}
+#moveDialog[open]{width:min(460px,calc(100% - 28px));max-height:80vh;max-height:80dvh;display:flex;flex-direction:column}
+#moveDialog .modalbody{overflow-y:auto}
+.move-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);padding:11px 14px;cursor:pointer;font-size:13px}
+.move-row:hover:not([disabled]){background:var(--surface2)}
+.move-row[disabled]{opacity:.5;cursor:default}
+.move-row .move-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.move-row .move-meta{flex:0 0 auto;font-size:11px;color:var(--muted)}
+.move-row.move-new{color:var(--accent)}
+@media(max-width:700px){.topbar .toolbar .view-controls #collectionFilter{max-width:150px}.selectbar{gap:6px}}
+.title-toggle .title-glyph{font-size:17px;font-weight:650;line-height:1}
+/* Toolbar buttons share one width; the æ glyph is larger. */
+.topbar .toolbar .view-controls{--vc-w:68px}
+.topbar .toolbar .view-controls #gridBtn,.topbar .toolbar .view-controls #listBtn,.topbar .toolbar .view-controls #selectModeBtn,.topbar .toolbar .view-controls #refreshBtn,.topbar .toolbar .view-controls #renameFromTitles,.topbar .toolbar .view-controls #showTitlesToggle{box-sizing:border-box;flex:0 0 var(--vc-w)!important;width:var(--vc-w)!important;min-width:var(--vc-w)!important;max-width:var(--vc-w)!important;height:38px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.topbar .toolbar .view-controls #showTitlesToggle .title-glyph{font-size:26px;font-weight:600;line-height:1;margin-top:-2px}
+@media(max-width:700px){.topbar .toolbar .view-controls{--vc-w:56px}.topbar .toolbar .view-controls #showTitlesToggle .title-glyph{font-size:23px}}
+/* Collection squares: click to combine several collections in one view */
+#collections .collection .dot{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 15px;transition:background .12s,border-color .12s}
+#collections .collection .dot::before{content:"";position:absolute;inset:-8px}
+#collections .collection .dot:hover{border-color:var(--accent)}
+#collections .collection.picked .dot{background:var(--accent)!important;border-color:var(--accent)!important}
+#collections .collection.picked.active .dot{background:#fff!important;border-color:#fff!important}
+#collections .collection.picked .dot::after{content:"✓";font-size:11px;font-weight:800;line-height:1;color:#fff}
+#collections .collection.picked.active .dot::after{color:#3378ff}
+:root.light #collections .collection.picked.active .dot::after{color:#0057ff}
+/* Inspector buttons: vertical gaps match the 8px spacing of Manage shared / Manage collections
+   (the panel already adds a 13px flex gap, so the extra padding is cancelled) */
+.inspector-share-row{margin-top:-5px!important;padding-top:0!important}
+.inspector-share-row + .inspector-actions{margin-top:-5px!important;padding-top:0!important}
+/* Name toggle: label + original on/off switch side by side */
+.topbar .toolbar .view-controls #showTitlesToggle{flex:0 0 88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;gap:6px!important}
+.topbar .toolbar .view-controls #showTitlesToggle .title-glyph{font-size:12px!important;font-weight:600!important;line-height:1!important;margin:0!important}
+@media(max-width:700px){.topbar .toolbar .view-controls #showTitlesToggle{flex-basis:80px!important;width:80px!important;min-width:80px!important;max-width:80px!important;gap:4px!important}.topbar .toolbar .view-controls #showTitlesToggle .title-glyph{font-size:11px!important}}
+/* Settings window: comfortable fixed width, tall enough to show most sections without scrolling */
+#settingsDialog[open]{width:min(680px,calc(100% - 32px))!important;max-width:none!important;height:auto!important;max-height:90vh!important;max-height:90dvh!important}
+#settingsDialog .modalbody{padding:26px 30px 30px}
+#settingsDialog .modalbody>*:not(#clipIntro){width:auto;min-width:0}
+#settingsDialog .modalbody h3{margin:0 0 10px;font-size:15px}
+#settingsDialog .modalbody h3:not(:first-child){margin-top:30px!important;padding-top:22px;border-top:1px solid var(--line)}
+#settingsDialog .setting-row{padding:8px 0;gap:20px}
+#settingsDialog .setting-row .hint{margin-top:3px;line-height:1.5}
+@media(max-width:700px){#settingsDialog[open]{width:calc(100% - 18px)!important;max-height:92dvh!important}#settingsDialog .modalbody{padding:18px}#settingsDialog .seg{width:100%}#settingsDialog .seg button{flex:1;padding:8px 4px}}
+/* Segmented controls in Settings */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:0 0 auto;max-width:100%}
+.seg button{border:0;background:var(--surface);color:var(--text);font:inherit;font-size:12px;padding:8px 11px;cursor:pointer;border-right:1px solid var(--line);white-space:nowrap}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--surface2)}
+.seg button[aria-checked="true"]{background:var(--accent);color:#fff}
+/* Icon size: scale the icon inside its tile (grid view) relative to the tile height */
+:root{--pv:120px}
+:root.compact-cards{--pv:91px}
+@media(max-width:700px){:root.compact-cards{--pv:72px}}
+:root[data-icon-size="large"] #icons:not(.list) .preview img{width:calc(var(--pv)*.62);height:calc(var(--pv)*.62)}
+:root[data-icon-size="xlarge"] #icons:not(.list) .preview img{width:calc(var(--pv)*.8);height:calc(var(--pv)*.8)}
+/* Two columns in list view (wider screens only) */
+@media(min-width:701px){:root.list-two-col #icons.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* List view: selection circle sits right next to the favourite star (circle left of the star) */
+/* Explicit placement keeps preview, name, (meta), circle and star on ONE row in both themes (meta is hidden in dark theme) */
+#icons.list .card{grid-template-columns:52px minmax(0,1fr) auto auto auto;grid-auto-flow:row;align-items:center}
+#icons.list .card>.preview{grid-column:1;grid-row:1}
+#icons.list .card>.filename{grid-column:2;grid-row:1}
+#icons.list .card>.meta{grid-column:3;grid-row:1;margin:0}
+#icons.list .card .pick{position:static;left:auto;top:auto;margin:0 -6px 0 0;grid-column:4;grid-row:1;align-self:center;order:0;flex:0 0 auto}
+#icons.list .card .star{position:static;grid-column:5;grid-row:1;align-self:center;justify-self:center;margin:0 5px 0 0;order:0}
+:root:not(.light) #icons.list .card{grid-template-columns:52px minmax(0,1fr) auto auto}
+:root:not(.light) #icons.list .card .pick{grid-column:3}
+:root:not(.light) #icons.list .card .star{grid-column:4}
+/* Star vs selection circle (both views): the glyph is sized to match the 22px circle, its box centre is aligned to the circle's, and the glyph is lifted 1px because the star path's visual centre sits below its box centre */
+#icons .card .star svg{width:25px;height:25px;transform:translateY(-1px)}
+#icons.list .card .star svg{transform:translateY(-2px)}
+#icons:not(.list) .card .star svg{transform:translate(3px,-2px)}
+#icons:not(.list) .card .star{top:5px}
+body.select-mode #icons.list .card{padding-left:12px}
+/* Icon colour buttons sit directly above the icon preview, no heading or gap */
+.inspector-colorbar{margin:0 0 -5px;padding:0}
+.inspector-colorbar .color-mode-group{margin:0}
+/* Performance: skip layout/paint for off-screen cards, and no animations while the viewport switches mobile/desktop */
+#icons:not(.list) .card{content-visibility:auto;contain-intrinsic-size:auto 160px}
+#icons.list .card{content-visibility:auto;contain-intrinsic-size:auto 60px}
+html.vp-switching *,html.vp-switching *::before,html.vp-switching *::after{transition:none!important;animation:none!important}
+html.vp-switching .inspector{will-change:auto!important}
+/* Mobile: every toolbar button/select (incl. the A–Z sort) is aligned to the left */
+@media(max-width:700px){
+.topbar .toolbar .view-controls{justify-content:flex-start!important}
+.topbar .toolbar .view-controls #collectionFilter,.topbar .toolbar .view-controls .sort,.topbar .toolbar .view-controls #sort{margin-left:0!important;margin-right:0!important}
+}
+</style>
+<style>
+/* Smart colour button sits above Original / Force white / Force black */
+.inspector-colorbar{display:grid;gap:6px}
+.inspector-colorbar .smart-btn{width:100%;height:38px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;margin:0}
+.inspector-colorbar .smart-btn.active{border-color:#3378ff;background:#1e2a42;color:#fff}
+:root.light .inspector-colorbar .smart-btn.active{background:#e5eeff;border-color:#0057ff;color:#0057ff}
+</style>
+
+<script>
+/* Pause transitions briefly while the window crosses the mobile/desktop breakpoint, so the layout switch is instant */
+(function(){let t;const root=document.documentElement;const on=()=>{root.classList.add("vp-switching");clearTimeout(t);t=setTimeout(()=>root.classList.remove("vp-switching"),350)};
+["(max-width:700px)","(max-width:850px)","(max-width:1120px)"].forEach(q=>matchMedia(q).addEventListener("change",on));
+window.addEventListener("orientationchange",on)})();
+</script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+# Optional: adds a Caddy HTTPS / HTTP/2 front end.
+# Start with:  docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+# Then open https://<your-host>:3322  (the plain-HTTP port 3322 moves to the proxy).
+services:
+  icon-shelf:
+    ports: !reset []
+    expose:
+      - "3000"
+  caddy:
+    image: caddy:2-alpine
+    container_name: icon-shelf-https
+    depends_on:
+      - icon-shelf
+    ports:
+      - "3322:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:
