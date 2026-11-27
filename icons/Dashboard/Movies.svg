@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+<title id="title">ZimaOS Movies</title>
+<desc id="desc">A cyan-to-blue clapperboard with a white play symbol on a white rounded-square app tile.</desc>
+<defs>
+  <linearGradient id="tile" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDF2F7"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="240" y1="235" x2="765" y2="793" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#2BD9EE"/><stop offset="0.46" stop-color="#2EBDF8"/><stop offset="1" stop-color="#3D78FF"/>
+  </linearGradient>
+  <linearGradient id="clap" x1="184" y1="291" x2="840" y2="417" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#2ED5EF"/><stop offset="1" stop-color="#389AFF"/>
+  </linearGradient>
+  <clipPath id="clap-shape"><rect x="184" y="291" width="656" height="126" rx="28"/></clipPath>
+</defs>
+<rect width="1024" height="1024" rx="224" fill="url(#tile)"/>
+<g aria-label="Movie clapperboard with play symbol">
+  <rect x="184" y="411" width="656" height="382" rx="64" fill="url(#blue)"/>
+  <path d="M 473 510 C 463 504 451 511 451 523 L 451 681 C 451 693 463 700 473 694 L 618 615 C 629 609 629 595 618 589 Z" fill="#FFFFFF"/>
+  <g transform="rotate(-9 184 417)">
+    <rect x="184" y="291" width="656" height="126" rx="28" fill="url(#clap)"/>
+    <g clip-path="url(#clap-shape)" fill="#FFFFFF">
+      <path d="M 271 291 H 355 L 303 417 H 219 Z"/>
+      <path d="M 471 291 H 555 L 503 417 H 419 Z"/>
+      <path d="M 671 291 H 755 L 703 417 H 619 Z"/>
+    </g>
+  </g>
+</g>
+</svg>

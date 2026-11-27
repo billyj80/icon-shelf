@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#Gradient_bez_nazwy);
+      }
+
+      .st1 {
+        fill: url(#Gradient_bez_nazwy_5);
+      }
+
+      .st2 {
+        filter: url(#shadow);
+      }
+
+      .st3 {
+        fill: url(#Gradient_bez_nazwy_11);
+      }
+
+      .st4 {
+        fill: url(#Gradient_bez_nazwy_13);
+      }
+
+      .st5 {
+        fill: url(#Gradient_bez_nazwy_9);
+      }
+
+      .st6 {
+        fill: url(#Gradient_bez_nazwy_3);
+      }
+
+      .st7 {
+        fill: url(#Gradient_bez_nazwy_10);
+      }
+
+      .st8 {
+        fill: url(#Gradient_bez_nazwy_4);
+      }
+
+      .st9 {
+        fill: url(#Gradient_bez_nazwy_7);
+      }
+
+      .st10 {
+        fill: url(#Gradient_bez_nazwy_6);
+      }
+
+      .st11 {
+        fill: url(#Gradient_bez_nazwy_8);
+      }
+
+      .st12 {
+        fill: url(#Gradient_bez_nazwy_12);
+      }
+
+      .st13 {
+        fill: #d9faff;
+        opacity: .72;
+      }
+
+      .st13, .st14 {
+        isolation: isolate;
+      }
+
+      .st15 {
+        fill: url(#Gradient_bez_nazwy_2);
+      }
+
+      .st14 {
+        opacity: .96;
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy" data-name="Gradient bez nazwy" x1="18.5" y1="248.34" x2="238.5" y2="6.34" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".58" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#e9eef8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" flood-color="#8295c4" flood-opacity=".18" stdDeviation="5"/>
+    </filter>
+    <linearGradient id="Gradient_bez_nazwy_2" data-name="Gradient bez nazwy 2" x1="-92.54" y1="28.74" x2="75.53" y2="-12.34" gradientTransform="translate(135.34 209.26) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_3" data-name="Gradient bez nazwy 3" x1="106.14" y1="115.23" x2="274.21" y2="74.15" gradientTransform="translate(-20.1 54.53) rotate(90) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_4" data-name="Gradient bez nazwy 4" x1="14.57" y1="48.65" x2="182.64" y2="7.57" gradientTransform="translate(25.04 242.25) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_5" data-name="Gradient bez nazwy 5" x1="79.23" y1="97.42" x2="247.3" y2="56.34" gradientTransform="translate(85.41 19.51) rotate(90) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_6" data-name="Gradient bez nazwy 6" x1="-80.77" y1="53.38" x2="87.3" y2="12.29" gradientTransform="translate(128.52 213.65) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_7" data-name="Gradient bez nazwy 7" x1="168.18" y1="232.11" x2="336.24" y2="191.03" gradientTransform="translate(9.25 -148.46) rotate(90) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_8" data-name="Gradient bez nazwy 8" x1="-117.5" y1="45.99" x2="50.57" y2="4.91" gradientTransform="translate(165.05 207.07) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dce8f7"/>
+      <stop offset=".55" stop-color="#b7c9e8"/>
+      <stop offset="1" stop-color="#9daee0"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_9" data-name="Gradient bez nazwy 9" x1="67.34" y1="85.01" x2="191.52" y2="45.79" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#56dce9"/>
+      <stop offset=".52" stop-color="#548cff"/>
+      <stop offset="1" stop-color="#7859ed"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_10" data-name="Gradient bez nazwy 10" x1="69.31" y1="91.27" x2="193.5" y2="52.05" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#56dce9"/>
+      <stop offset=".52" stop-color="#548cff"/>
+      <stop offset="1" stop-color="#7859ed"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_11" data-name="Gradient bez nazwy 11" x1="77.44" y1="229.69" x2="202.55" y2="76.56" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#55e5f5"/>
+      <stop offset=".48" stop-color="#438cff"/>
+      <stop offset="1" stop-color="#7551f5"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_12" data-name="Gradient bez nazwy 12" x1="77.97" y1="170.73" x2="149.87" y2="63.35" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8f8ff"/>
+      <stop offset=".5" stop-color="#68b8ff"/>
+      <stop offset="1" stop-color="#8a72ff"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_13" data-name="Gradient bez nazwy 13" x1="107.59" y1="190.56" x2="179.49" y2="83.18" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8f8ff"/>
+      <stop offset=".5" stop-color="#68b8ff"/>
+      <stop offset="1" stop-color="#8a72ff"/>
+    </linearGradient>
+  </defs>
+  <rect class="st0" y="0" width="256" height="256" rx="52" ry="52"/>
+  <g class="st2">
+    <g>
+      <ellipse class="st15" cx="60.84" cy="184.93" rx="17.74" ry="14.01" transform="translate(-72.45 43.04) rotate(-25)"/>
+      <ellipse class="st6" cx="84.18" cy="205.47" rx="13.07" ry="18.67" transform="translate(-136.07 233.6) rotate(-75)"/>
+      <ellipse class="st8" cx="118.73" cy="212.94" rx="19.61" ry="13.07" transform="translate(-18.11 11.16) rotate(-5)"/>
+      <ellipse class="st1" cx="155.14" cy="212" rx="13.07" ry="19.61" transform="translate(-76.39 336.13) rotate(-82)"/>
+      <ellipse class="st10" cx="190.62" cy="195.2" rx="18.67" ry="14.01" transform="translate(-62.91 94.41) rotate(-24)"/>
+      <ellipse class="st9" cx="204.63" cy="169.99" rx="12.14" ry="14.94" transform="translate(-41.53 270.86) rotate(-62)"/>
+      <ellipse class="st11" cx="49.63" cy="161.58" rx="13.07" ry="11.2" transform="translate(-74.14 46.46) rotate(-30)"/>
+    </g>
+    <g>
+      <path class="st5" d="M74.84,185.86c22.41-14.32,45.13-18.36,68.16-12.14l39.22,14.01c4.36,3.11,4.36,6.85,0,11.2l-39.22,9.34c-23.65-3.11-45.44-7.47-65.36-13.07-5.6-1.87-6.54-4.98-2.8-9.34Z"/>
+      <g class="st14">
+        <path class="st7" d="M81.38,172.79c20.54-6.22,42.95-6.22,67.23,0l28.01,10.27c4.36,2.49,4.36,5.6,0,9.34l-34.55,7.47c-22.41-3.73-42.02-8.4-58.82-14.01-5.6-3.11-6.22-7.47-1.87-13.07Z"/>
+      </g>
+    </g>
+    <path class="st3" d="M125.26,173.72c-19.61-14.01-40.15-28.95-43.88-54.16-3.73-23.34,9.34-42.95,26.14-64.43-.93,24.28,13.07,34.55,22.41,43.88-4.67-26.14,7.47-51.35,32.68-69.1-7.47,32.68,9.34,48.55,22.41,64.43,15.87,19.61,15.87,45.75,1.87,64.43-13.07,17.74-38.28,25.21-61.63,14.94Z"/>
+    <path class="st12" d="M105.66,166.25c-17.74-15.87-16.81-33.61-8.4-50.42,5.6-11.2,6.54-21.48,2.8-32.68,19.61,16.81,30.81,34.55,26.14,54.16-2.8,13.07-10.27,22.41-20.54,28.95Z"/>
+    <path class="st4" d="M135.53,166.25c-15.87-15.87-8.4-33.61,3.73-48.55,11.2-14.01,14.94-28.01,9.34-44.82,21.48,18.67,30.81,38.28,24.28,60.69-4.67,16.81-18.67,28.01-37.35,32.68Z"/>
+    <path class="st13" d="M141.14,160.65c-5.6-12.14.93-22.41,9.34-31.75,6.54-7.47,9.34-15.87,7.47-24.28,12.14,13.07,14.94,28.01,7.47,41.08-4.67,9.34-14.01,14.94-24.28,14.94Z"/>
+  </g>
+</svg>

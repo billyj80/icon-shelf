@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 595.28 595.28">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #333;
+        fill-opacity: .05;
+      }
+
+      .st1 {
+        fill: url(#Gradient_bez_nazwy);
+      }
+
+      .st2 {
+        fill: #fff;
+      }
+
+      .st3 {
+        fill: url(#Gradient_bez_nazwy_12);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy" data-name="Gradient bez nazwy" x1="318.63" y1="262.81" x2="320.25" y2="262.81" gradientTransform="translate(0 595.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#4075ff"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_12" data-name="Gradient bez nazwy 12" x1="45.82" y1="297.63" x2="527.46" y2="297.63" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#4075ff"/>
+    </linearGradient>
+  </defs>
+  <path class="st2" d="M0,111.61C0,49.97,49.97,0,111.61,0h372.05C545.3,0,595.27,49.97,595.27,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61H111.61c-61.64,0-111.61-49.97-111.61-111.61V111.61Z"/>
+  <path class="st2" d="M0,111.61C0,49.97,49.97,0,111.61,0h372.05C545.3,0,595.27,49.97,595.27,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61H111.61c-61.64,0-111.61-49.97-111.61-111.61V111.61Z"/>
+  <path class="st0" d="M483.66,585.97v9.3H111.61v-9.3h372.05ZM585.97,483.66V111.61c0-56.51-45.81-102.31-102.31-102.31H111.61c-56.5,0-102.31,45.81-102.31,102.31v372.05c0,56.51,45.81,102.31,102.31,102.31v9.3l-2.88-.04c-60.31-1.53-108.73-50.9-108.73-111.58V111.61C0,49.97,49.97,0,111.61,0h372.05C545.3,0,595.27,49.97,595.27,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61v-9.3c56.51,0,102.31-45.81,102.31-102.31h0Z"/>
+  <path class="st1" d="M318.63,335.45l1.62-4.75-1.62,4.75Z"/>
+  <path class="st3" d="M527.46,407.32v4.49s-57.97,88.48-57.97,88.48l-70.65-153.52-263.91,153.62-89.12-89.96L254.07,94.88l129.4.17,143.99,312.27ZM361.59,263.46l-45.74-98.04-131.53,200.31,177.26-102.27Z"/>
+</svg>

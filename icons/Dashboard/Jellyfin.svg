@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#Gradient_bez_nazwy);
+      }
+
+      .st1 {
+        fill: url(#Gradient_bez_nazwy_21);
+      }
+
+      .st2 {
+        fill: url(#Gradient_bez_nazwy_2);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy" data-name="Gradient bez nazwy" x1="-336.63" y1="2.4" x2="-335.56" y2="3.48" gradientTransform="translate(80790 -577.9971) scale(240)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#edf2f7"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_2" data-name="Gradient bez nazwy 2" x1="72.06" y1="438.21" x2="221.91" y2="524.72" gradientTransform="translate(0 -327.89)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#aa5cc3"/>
+      <stop offset="1" stop-color="#00a4dc"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_21" data-name="Gradient bez nazwy 2" x1="70.9" y1="440.23" x2="220.74" y2="526.74" xlink:href="#Gradient_bez_nazwy_2"/>
+  </defs>
+  <rect class="st0" y="0" width="256" height="256" rx="48" ry="48"/>
+  <path class="st2" d="M128.01,106.89c-7.91,0-33.46,46.34-29.58,54.14s55.34,7.73,59.19,0-21.63-54.14-29.61-54.14"/>
+  <path class="st1" d="M128.01,37.65c-23.89,0-100.87,139.55-89.15,163.13,11.72,23.58,166.69,23.29,178.3,0,11.61-23.29-65.22-163.13-89.15-163.13M186.46,180.34c-7.62,15.25-109.16,15.46-116.86,0-7.69-15.46,42.78-106.9,58.41-106.9s66.07,91.62,58.45,106.9"/>
+</svg>

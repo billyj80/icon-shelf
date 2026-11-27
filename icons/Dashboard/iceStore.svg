@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st1 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st2 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st3 {
+        fill: url(#linear-gradient);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="121.7" y1="582.1" x2="135.7" y2="850" gradientTransform="translate(0 -586)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#3f6ffe"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="-335.1" y1="5" x2="-334.2" y2="6" gradientTransform="translate(38940 -525.0017) scale(116)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b8f5ff"/>
+      <stop offset="1" stop-color="#72dff4"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="-334.2" y1="6.5" x2="-333.2" y2="7.5" gradientTransform="translate(30119 -482.9989) scale(90)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#8ceeff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient3" x1="-334.2" y1="6.5" x2="-333.2" y2="7.5" gradientTransform="translate(30211 -482.9989) scale(90)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#8ceeff"/>
+    </linearGradient>
+  </defs>
+  <path class="st3" d="M.6,48C.6,21.4,22,0,48.6,0h160c26.6,0,48,21.4,48,48v160c0,26.6-21.4,48-48,48H48.6c-26.6,0-48-21.4-48-48V48Z"/>
+  <circle class="st1" cx="128" cy="119" r="58"/>
+  <circle class="st0" cx="82" cy="148" r="45"/>
+  <circle class="st2" cx="174" cy="148" r="45"/>
+</svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 595.28 595.28">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #333;
+        fill-opacity: .05;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: url(#Gradient_bez_nazwy_32);
+      }
+
+      .st3 {
+        fill: url(#Gradient_bez_nazwy_45);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy_32" data-name="Gradient bez nazwy 32" x1="318.63" y1="333.07" x2="320.25" y2="333.07" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#4075ff"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_45" data-name="Gradient bez nazwy 45" x1="132.57" y1="297.64" x2="507.92" y2="297.64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#4075ff"/>
+    </linearGradient>
+  </defs>
+  <path class="st1" d="M0,111.61C0,49.97,49.97,0,111.61,0h372.05c61.64,0,111.61,49.97,111.61,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61H111.61c-61.64,0-111.61-49.97-111.61-111.61V111.61Z"/>
+  <path class="st1" d="M0,111.61C0,49.97,49.97,0,111.61,0h372.05c61.64,0,111.61,49.97,111.61,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61H111.61c-61.64,0-111.61-49.97-111.61-111.61V111.61Z"/>
+  <path class="st0" d="M483.66,585.97v9.3H111.61v-9.3h372.05ZM585.97,483.66V111.61c0-56.51-45.81-102.31-102.31-102.31H111.61C55.11,9.3,9.3,55.11,9.3,111.61v372.05c0,56.51,45.81,102.31,102.31,102.31v9.3l-2.88-.04c-60.31-1.53-108.73-50.9-108.73-111.58V111.61C0,49.97,49.97,0,111.61,0h372.05c61.64,0,111.61,49.97,111.61,111.61v372.05c0,61.64-49.97,111.61-111.61,111.61v-9.3c56.51,0,102.31-45.81,102.31-102.31Z"/>
+  <path class="st2" d="M318.63,335.45l1.62-4.75-1.62,4.75Z"/>
+  <path class="st3" d="M278.26,67.98l-101.47,101.49,128.17,128.17-128.17,128.19,101.47,101.47,229.66-229.66-229.66-229.66ZM132.57,177.18v240.91l120.48-120.46-120.48-120.46Z"/>
+</svg>

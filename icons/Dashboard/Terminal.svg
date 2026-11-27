@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #333;
+        fill-opacity: .05;
+      }
+
+      .st1 {
+        fill: #fff;
+      }
+
+      .st2 {
+        fill: url(#Nowa_próbka_gradientu_1);
+      }
+    </style>
+    <linearGradient id="Nowa_próbka_gradientu_1" data-name="Nowa próbka gradientu 1" x1="9.07" y1="32" x2="54.93" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#40dfff"/>
+      <stop offset="1" stop-color="#3f6ffe"/>
+    </linearGradient>
+  </defs>
+  <path class="st1" d="M0,12C0,5.37,5.37,0,12,0h40C58.63,0,64,5.37,64,12v40c0,6.63-5.37,12-12,12H12c-6.63,0-12-5.37-12-12V12Z"/>
+  <path class="st1" d="M0,12C0,5.37,5.37,0,12,0h40C58.63,0,64,5.37,64,12v40c0,6.63-5.37,12-12,12H12c-6.63,0-12-5.37-12-12V12Z"/>
+  <path class="st0" d="M52,63v1H12v-1h40ZM63,52V12c0-6.08-4.92-11-11-11H12C5.92,1,1,5.92,1,12v40c0,6.08,4.92,11,11,11v1h-.31c-6.48-.17-11.69-5.48-11.69-12V12C0,5.37,5.37,0,12,0h40C58.63,0,64,5.37,64,12v40c0,6.63-5.37,12-12,12v-1c6.08,0,11-4.92,11-11Z"/>
+  <path class="st2" d="M36.76,48.77c-2.32,0-4.19-1.88-4.19-4.19s1.88-4.19,4.19-4.19h13.98c2.32,0,4.19,1.88,4.19,4.19s-1.88,4.19-4.19,4.19h-13.98ZM15.06,36.92c2.71-2.71,2.71-7.12,0-9.83l-4.75-4.72c-2.64-2.63-.78-7.14,2.95-7.14,1.11,0,2.17.44,2.96,1.22l12.64,12.62c1.62,1.65,1.62,4.34,0,5.93l-12.56,12.55c-.79.79-1.85,1.23-2.97,1.23-3.74,0-5.61-4.52-2.97-7.16l4.7-4.69Z"/>
+</svg>

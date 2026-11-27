@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#Gradient_bez_nazwy);
+      }
+
+      .st1 {
+        fill: #8a9ab8;
+      }
+
+      .st2, .st3 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 13px;
+      }
+
+      .st4 {
+        fill: #fff;
+      }
+
+      .st3 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .st5 {
+        fill: url(#Gradient_bez_nazwy_3);
+      }
+
+      .st6 {
+        filter: url(#shadow);
+        isolation: isolate;
+        opacity: .12;
+      }
+
+      .st7 {
+        fill: url(#Gradient_bez_nazwy_2);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy" data-name="Gradient bez nazwy" x1="18.5" y1="248.34" x2="238.5" y2="6.34" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#eef2f8"/>
+    </linearGradient>
+    <filter id="shadow" x="20" y="15" width="216" height="226">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="Gradient_bez_nazwy_2" data-name="Gradient bez nazwy 2" x1="53.38" y1="215.7" x2="208.41" y2="36.81" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45d9e8"/>
+      <stop offset=".48" stop-color="#398bff"/>
+      <stop offset="1" stop-color="#7654f5"/>
+    </linearGradient>
+    <linearGradient id="Gradient_bez_nazwy_3" data-name="Gradient bez nazwy 3" x1="65.41" y1="204.36" x2="192.34" y2="52.73" gradientTransform="translate(0 255.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect class="st0" width="256" height="256" rx="34" ry="34"/>
+  <g class="st6">
+    <circle class="st1" cx="128" cy="129.7" r="92"/>
+  </g>
+  <circle class="st7" cx="128" cy="126.3" r="92"/>
+  <circle class="st5" cx="128" cy="126.3" r="92"/>
+  <circle class="st2" cx="128" cy="126.3" r="77.52"/>
+  <path class="st3" d="M59.85,149.72l84.76-8.52,51.11-42.59M144.61,141.2l36.63,53.24"/>
+  <circle class="st4" cx="59.85" cy="149.72" r="17.04"/>
+  <circle class="st4" cx="144.61" cy="141.2" r="17.04"/>
+  <circle class="st4" cx="195.72" cy="98.61" r="17.04"/>
+  <circle class="st4" cx="181.24" cy="194.44" r="17.04"/>
+</svg>

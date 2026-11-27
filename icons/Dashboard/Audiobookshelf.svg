@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Audiobookshelf</title>
+  <desc id="desc">A cyan-to-blue gradient audiobook icon with headphones and a row of books on a soft white rounded-square app tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EDF2F7"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="215" y1="235" x2="805" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2BD9EE"/>
+      <stop offset="0.46" stop-color="#2EBDF8"/>
+      <stop offset="1" stop-color="#3D78FF"/>
+    </linearGradient>
+    <linearGradient id="iconSoft" x1="270" y1="250" x2="755" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39D2EC"/>
+      <stop offset="1" stop-color="#496CF4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#tile)"/>
+
+  <!-- Headphone band -->
+  <path d="M 246 532 V 451 C 246 304 365 185 512 185 C 659 185 778 304 778 451 V 532"
+        fill="none" stroke="url(#icon)" stroke-width="66" stroke-linecap="round"/>
+
+  <!-- Ear cups -->
+  <path d="M 211 450 C 211 418 237 392 269 392 H 292 V 681 H 269 C 237 681 211 655 211 623 Z" fill="url(#iconSoft)"/>
+  <path d="M 813 450 C 813 418 787 392 755 392 H 732 V 681 H 755 C 787 681 813 655 813 623 Z" fill="url(#iconSoft)"/>
+
+  <!-- Book spines -->
+  <rect x="326" y="414" width="104" height="375" rx="42" fill="url(#icon)"/>
+  <rect x="446" y="378" width="104" height="411" rx="42" fill="url(#iconSoft)"/>
+  <rect x="566" y="378" width="104" height="411" rx="42" fill="url(#iconSoft)"/>
+  <rect x="686" y="414" width="12" height="375" rx="6" fill="url(#icon)" opacity="0"/>
+
+  <!-- Shelf -->
+  <path d="M 245 829 C 245 807 263 789 285 789 H 739 C 761 789 779 807 779 829 C 779 851 761 869 739 869 H 285 C 263 869 245 851 245 829 Z" fill="url(#icon)"/>
+
+  <!-- Subtle page separators -->
+  <path d="M 342 445 H 414 M 462 410 H 534 M 582 410 H 654" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="12" stroke-linecap="round"/>
+</svg>

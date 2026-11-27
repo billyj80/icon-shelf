@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="12" fill="url(#paint0_linear_318_4678)"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M51 25.083V39C51 42.3137 48.3137 45 45 45H18L18 45C18 48.3138 20.6863 51 24 51H50C53.3137 51 56 48.3138 56 45V31.0001C56 28.0271 53.8377 25.5591 51 25.083Z" fill="#40B3FF" fill-opacity="0.3"/>
+<rect x="13" y="19" width="38" height="26" rx="6" fill="#40B3FF" fill-opacity="0.6"/>
+<rect x="8" y="13" width="38" height="26" rx="6" fill="url(#paint1_linear_318_4678)"/>
+<defs>
+<linearGradient id="paint0_linear_318_4678" x1="32" y1="4.65656e-09" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7FAFC"/>
+<stop offset="0.885386" stop-color="#E7ECF2"/>
+<stop offset="1" stop-color="#DADFE6"/>
+</linearGradient>
+<linearGradient id="paint1_linear_318_4678" x1="19.4" y1="13" x2="45.3932" y2="39.5931" gradientUnits="userSpaceOnUse">
+<stop stop-color="#40DFFF"/>
+<stop offset="1" stop-color="#4075FF"/>
+</linearGradient>
+</defs>
+</svg>
