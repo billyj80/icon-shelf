@@ -21,16 +21,37 @@ What's new in 0.7.0
 - **In-app dialogs:** every confirmation, name prompt and notice (delete, rename, new collection or subfolder, stop sharing, restore backup, skipped-icon warnings and so on) now opens as a dialog inside Icon Shelf instead of the browser's pop-up. Esc or a click outside cancels, and Enter confirms a name.
 - **Progress bars:** moving and deleting several icons now shows a progress bar with a count and percentage, and a **Cancel** button that stops after the current batch. Deleting a collection and renaming files from SVG titles show a busy bar while they work.
 
+# Icon Shelf 0.7.0 — Quick Guide
 
-## Run
+Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
+
+## Start it
+
 ```bash
 mkdir -p icons
 docker compose up -d --build
 ```
-Open http://localhost:3322. To update, replace the folder, then run `docker compose down` and `docker compose up -d --build`.
+
+Open http://localhost:3322. To update, replace the folder, run `docker compose down`, then `docker compose up -d --build`.
+
+## Password protection
+
+Set `ICON_SHELF_PASSWORD` (at least 12 characters) and optionally `ICON_SHELF_USERNAME` (default `admin`) in a `.env` file beside `docker-compose.yml`:
+
+```env
+ICON_SHELF_USERNAME=admin
+ICON_SHELF_PASSWORD=replace-this-with-a-long-unique-password
+```
+
+## Add icons
+
+- **Upload button** in the top bar, or **drag files** anywhere onto the page.
+- **Paste SVG** from the clipboard, via the right-hand panel. If the browser blocks clipboard access, a dialog opens where you paste the markup with Ctrl/Cmd+V.
+- **Drop files into the `icons/` folder** on the server, then press **Refresh** (or `R`).
 
 ## Collections
-Each folder inside `icons/` is a collection. Nested folders and filename keywords feed the category filters. SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files placed directly in `icons/` appear under **Unsorted**.
+
+Each folder inside `icons/` is a collection. Nested folders and filename keywords feed the category filters. Icon files placed directly in `icons/` appear under **Unsorted**.
 
 ```
 icons/
@@ -41,18 +62,71 @@ icons/
     navigation/
 ```
 
-## Shortcuts
-`/` search · `Esc` close preview · `G` grid · `L` list · `R` refresh · `F` favorite the open icon
+- Create or delete collections from the sidebar. Deleting a collection moves its icons to the main library; it does not delete them.
+- **Drag icons onto a collection** in the sidebar to move them.
+- Use the **category and format filters** above the grid to narrow things down.
+- Sidebar views: **All icons**, **Favorites**, **Shared**.
 
-## Password protection
-Set `ICON_SHELF_PASSWORD` (at least 12 characters) and optionally `ICON_SHELF_USERNAME` (default `admin`) in a `.env` file beside `docker-compose.yml`:
+## Find and browse
 
-```env
-ICON_SHELF_USERNAME=admin
-ICON_SHELF_PASSWORD=replace-this-with-a-long-unique-password
-```
+- Press `/` to search, and use the **×** button to clear.
+- Switch between **grid** (`G`) and **list** (`L`) view.
+- Click an icon to see details in the right-hand panel. Open the preview window for a larger view.
+- Press `F` in the preview to favorite it.
+- See **Keyboard shortcuts** below for the full list.
+
+## Work with icons
+
+**Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
+
+## Select several icons
+
+1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
+2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
+3. Use the bar to **move, delete, share or stop sharing** the selection. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
+4. Press `Esc` to leave select mode.
+
+## Keyboard shortcuts
+
+### Global
+
+| Key | Action | When it works |
+|---|---|---|
+| `/` | Focus the search box | Not while typing in a text field |
+| `G` | Switch to grid view | No preview/dialog open |
+| `L` | Switch to list view | No preview/dialog open |
+| `R` | Refresh the library | No preview/dialog open; not with Ctrl/Cmd held |
+| `F` | Favorite / unfavorite the open icon | Only while the preview dialog is open |
+| `Ctrl/Cmd + Shift + C` | Download the selected icon | Whenever an icon is selected |
+| `Esc` | Close the preview dialog | A dialog is open |
+| `Esc` | Close the mobile menu drawer and bottom sheet | No dialog open |
+
+### Multi-select mode
+
+| Input | Action |
+|---|---|
+| `Ctrl/Cmd + A` | Select all icons currently shown; deselects them if all are already selected (not while typing in a field) |
+| `Esc` | Cancel a pending move/delete confirmation; if nothing is pending, exit select mode |
+| Click | Add or remove a single icon |
+| `Ctrl/Cmd + Click` | Toggle an icon and enter select mode, even from normal mode |
+| `Shift + Click` | Select the range from the last clicked icon |
+
+### Dialogs and forms
+
+| Input | Action |
+|---|---|
+| `Enter` | Confirm rename and prompt dialogs |
+| `Enter` | Submit the 2FA setup code |
+| `Esc` | Cancel confirm and prompt dialogs (backdrop click does the same) |
+| `Ctrl/Cmd + V` | Paste SVG markup in the "Paste SVG" dialog (native browser paste) |
+
+### Mouse and drag
+
+- Drag files anywhere on the page to upload them.
+- Drag icons onto a collection in the sidebar to move them.
 
 ## Public share links
+
 In the right-hand panel, **Share** creates a public link (and opens the device share sheet where supported) and **Copy link** copies it. In the ••• window, **Share** does the same and shows the link with a blue **Copy link** button and **Stop sharing**. Links look like `https://your-host/s/<token>/icon.svg`.
 
 - Anyone with the link can view that one icon without signing in. Nothing else is exposed.
@@ -60,18 +134,20 @@ In the right-hand panel, **Share** creates a public link (and opens the device s
 - Links follow an icon when it is renamed or moved, and are removed when it is deleted.
 - Stored in `icons/.icon-shelf-shares.json`.
 - For links to work outside your network, Icon Shelf itself must be reachable (reverse proxy / HTTPS).
+- Share links are unaffected by the password and 2FA.
 
 ## Two-factor authentication
+
 Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR code with a TOTP app, and enter the 6-digit code. Save the 8 recovery codes you are shown.
 
 - Sign-in then needs the password and a 6-digit (or recovery) code.
 - Disable it in Settings with your password and a current or recovery code.
 - Stored in `icons/.icon-shelf-2fa.json`.
 - **Locked out?** Stop the container, delete that file, and start again. Password-only sign-in returns.
-- Share links are unaffected by the password and 2FA.
 - **Trust this device for 48 hours** (sign-in checkbox) skips the 2FA code on that browser; the password is still required. Cleared whenever 2FA is turned on or off.
 
 ## No login on the local network (optional)
+
 **Settings → Access → No login on local network** (off by default). Devices on private addresses (`10.x`, `172.16–31.x`, `192.168.x`, `127.x`, IPv6 equivalents) skip sign-in. Everyone else still needs the password and 2FA.
 
 - Requests with proxy headers (`X-Forwarded-For`, `X-Real-IP`, `Forwarded`, `CF-Connecting-IP`, …) are never treated as local.
@@ -80,30 +156,35 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 - `ICON_SHELF_PASSWORD` is still required to start the container.
 
 ## Backup and restore
+
 **Settings → Backup** offers two kinds of backup. Passwords and two-factor secrets are never included in either.
 
-- **Download full backup (.zip):** every icon file in its collection folder (`icons/…`), empty collections, and `icon-shelf-backup.json` with your display settings, the no-login-on-local-network setting and all share links. Large libraries take a little while; keep the page open until the download starts.
+- **Download full backup (.zip):** every icon file in its collection folder, empty collections, and your display settings, no-login-on-local-network setting and share links.
 - **Download settings backup (.json):** a small file with only the settings and share links.
-- **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings and share links are replaced by the backup's. Share links whose icon is missing are skipped. Restoring a ZIP is limited to about 2 GB.
+- **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings and share links are replaced by the backup's. Restoring a ZIP is limited to about 2 GB.
 
 ## Display settings
-**Settings → Display** has three options. Choices are stored in the browser and included in backups.
 
-- **Grid icon size:** choose how large the cards appear in grid view. Options: **Compact**, **Default**.
+**Settings → Display** has these options. Choices are stored in the browser and included in backups.
+
+- **Grid icon size:** how large the cards appear in grid view. Options: **Compact**, **Default**.
 - **Icon size:** make the icon itself larger inside its tile (the area that turns blue when selected). Options: **Default**, **Large**, **Extra large**.
 - **Two columns in list view:** show list view in two columns on wider screens.
+- **Native JPEG XL:** show JPEG XL images directly in the browser instead of converting them on the server.
 
 ## Performance settings
+
 - `ICON_SHELF_RESCAN_SECONDS` (default `300`, minimum `30`, `0` = off): how often the whole library is re-read as a safety net for changes made outside Icon Shelf. Icon Shelf's own uploads, moves, renames and deletes update instantly regardless. Lower it if you edit the icons folder by hand on a mount that doesn't report changes.
-- `CACHE_DIR` (default `/tmp/icon-shelf-cache`): where rendered AI, PSD, EPS and JPEG XL previews are cached. It is cleared when the container is recreated unless you mount a volume there (for example `./cache:/cache` with `CACHE_DIR=/cache`).
-- `CACHE_MAX_MB` (default `512`, minimum `32`): size limit for that cache; the oldest previews are removed first.
-- `MAX_RENDERS` (default `3`): how many previews may be rendered at the same time.
-- `CMYK_PROFILE` and `RGB_PROFILE`: full paths to ICC profiles used to convert CMYK and RGB PSD files to sRGB, for example a press profile such as US Web Coated SWOP. Defaults come from Ghostscript.
 
 ## Faster loading with HTTP/2 (optional)
+
 A page of icons loads many small images. Over plain HTTP the browser fetches about 6 at a time; over HTTPS with HTTP/2 it fetches them in parallel.
 
 - Use your existing reverse proxy (Caddy, Nginx Proxy Manager, Traefik) with HTTP/2 enabled, **or** use the bundled Caddy front end: `docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build`, then open `https://<your-host>:3322`.
 - The bundled proxy uses its own certificate, so the browser shows a warning until you trust Caddy's local CA (or you use a proxy with a real certificate).
-- Any proxy adds `X-Forwarded-*` headers, so **No login on local network** will not apply to requests that come through it (see that section).
+- Any proxy adds `X-Forwarded-*` headers, so **No login on local network** will not apply to requests that come through it.
 - The bundled files are untested on ZimaOS; the ZimaOS app definition (`IconShelf.yml`) is unchanged.
+
+## Tips
+
+- AI files need to be PDF-compatible, and PSD files need "Maximize Compatibility" for previews to render.
