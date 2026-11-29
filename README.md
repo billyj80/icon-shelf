@@ -1,5 +1,7 @@
 # Icon Shelf
-A Docker-first icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
+A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
+
+![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
 What's new in 0.7.0
 - **Full backup (.zip):** **Settings → Backup → Download full backup (.zip)** saves every icon file (all formats, in their collection folders), empty collections, your display settings and your share links in one ZIP. The file is built on the server without extra packages, so no rebuild beyond the usual update is needed.
