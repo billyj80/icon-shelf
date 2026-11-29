@@ -8,6 +8,7 @@ import net from "node:net";
 import os from "node:os";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { ZipWriter, readZip } from "./zip.js";
 import { generateSecret, verifyTotp, otpauthUri, generateRecoveryCodes, hashRecovery, normalizeRecovery } from "./twofa.js";
 const execFileAsync = promisify(execFile);
 
@@ -70,7 +71,7 @@ async function removeShares(match) {
   for (const [token, n] of Object.entries(shares)) if (match(n)) { delete shares[token]; changed = true; }
   if (changed) await saveShares();
 }
-const MIME_TYPES = { ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".jxl": "image/jxl" };
+const MIME_TYPES = { ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".jxl": "image/jxl", ".ai": "application/illustrator", ".psd": "image/vnd.adobe.photoshop" };
 const mimeFor = ext => MIME_TYPES[ext] || "application/octet-stream";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const isPng = buf => buf.length >= 24 && buf.subarray(0, 8).equals(PNG_SIGNATURE);
@@ -141,6 +142,13 @@ function jxlSize(buf) {
   } catch { return null; }
 }
 
+// Adobe Photoshop: "8BPS" + version (1 = PSD, 2 = PSB). Height/width are big-endian uint32 at bytes 14 and 18.
+const isPsd = buf => buf.length >= 26 && buf.toString("ascii", 0, 4) === "8BPS" && (buf.readUInt16BE(4) === 1 || buf.readUInt16BE(4) === 2);
+function psdSize(buf) { return isPsd(buf) ? { width: buf.readUInt32BE(18), height: buf.readUInt32BE(14) } : null; }
+// Adobe Illustrator: modern files are PDF-compatible ("%PDF-"); legacy files (before CS) are PostScript ("%!PS-Adobe").
+const isAi = buf => buf.length >= 10 && (buf.toString("latin1", 0, 5) === "%PDF-" || buf.toString("latin1", 0, 10) === "%!PS-Adobe");
+const isPdfBased = buf => buf.length >= 5 && buf.toString("latin1", 0, 5) === "%PDF-";
+
 // Per-format check + dimension reader for the raster formats.
 const RASTER = {
   ".png": { label: "PNG", valid: isPng, size: pngSize },
@@ -148,7 +156,92 @@ const RASTER = {
   ".jpeg": { label: "JPEG", valid: isJpeg, size: jpegSize },
   ".webp": { label: "WebP", valid: isWebp, size: webpSize },
   ".jxl": { label: "JPEG XL", valid: isJxl, size: jxlSize },
+  ".psd": { label: "PSD", valid: isPsd, size: psdSize },
+  ".ai": { label: "AI", valid: isAi, size: () => null },
 };
+// Formats a browser cannot show: they are only ever downloaded, never rendered inline.
+const DOWNLOAD_ONLY = new Set([".eps", ".ai", ".psd"]);
+const downloadType = ext => ext === ".eps" ? "application/postscript" : mimeFor(ext);
+
+// <adobe-helpers>
+const PSD_MODES = { 0: "Bitmap", 1: "Grayscale", 2: "Indexed", 3: "RGB", 4: "CMYK", 7: "Multichannel", 8: "Duotone", 9: "Lab" };
+const psdMode = buf => (isPsd(buf) ? buf.readUInt16BE(24) : null);
+// Reads colour mode, bit depth, resolution and layer count straight from the Photoshop file structure (no external tools).
+async function psdInfo(fh) {
+  const h = Buffer.alloc(26);
+  const { bytesRead } = await fh.read(h, 0, 26, 0);
+  if (bytesRead < 26 || !isPsd(h)) return {};
+  const version = h.readUInt16BE(4), mode = h.readUInt16BE(24);
+  const out = { width: h.readUInt32BE(18), height: h.readUInt32BE(14), details: { colorMode: PSD_MODES[mode] || `Mode ${mode}`, bitDepth: h.readUInt16BE(22) } };
+  const readNum = async (off, size) => {
+    const b = Buffer.alloc(size); const r = await fh.read(b, 0, size, off);
+    return r.bytesRead === size ? Number(size === 8 ? b.readBigUInt64BE(0) : b.readUInt32BE(0)) : null;
+  };
+  let off = 26;
+  const cmLen = await readNum(off, 4); if (cmLen === null) return out;
+  off += 4 + cmLen;
+  const resLen = await readNum(off, 4); if (resLen === null) return out;
+  const resStart = off + 4; off = resStart + resLen;
+  if (resLen >= 12 && resLen <= 16 * 1024 * 1024) { // image resources: block 1005 holds the resolution
+    const rb = Buffer.alloc(resLen); await fh.read(rb, 0, resLen, resStart);
+    let i = 0;
+    while (i + 12 <= resLen && rb.toString("latin1", i, i + 4) === "8BIM") {
+      const id = rb.readUInt16BE(i + 4), nameLen = rb[i + 6];
+      let p = i + 7 + nameLen; if ((1 + nameLen) % 2) p++;
+      if (p + 4 > resLen) break;
+      const len = rb.readUInt32BE(p); p += 4;
+      if (id === 1005 && len >= 16 && p + 6 <= resLen) {
+        const ppi = rb.readUInt32BE(p) / 65536, perCm = rb.readUInt16BE(p + 4) === 2;
+        const dpi = Math.round(perCm ? ppi * 2.54 : ppi); if (dpi > 0) out.details.dpi = dpi;
+        break;
+      }
+      i = p + len + (len % 2);
+    }
+  }
+  const lenSize = version === 2 ? 8 : 4; // layer and mask section: PSB uses 8-byte lengths
+  const maskLen = await readNum(off, lenSize);
+  if (maskLen) {
+    const layerInfoLen = await readNum(off + lenSize, lenSize);
+    if (layerInfoLen) {
+      const c = Buffer.alloc(2); const r = await fh.read(c, 0, 2, off + 2 * lenSize);
+      if (r.bytesRead === 2 && Math.abs(c.readInt16BE(0)) > 0) out.details.layers = Math.abs(c.readInt16BE(0));
+    }
+  }
+  return out;
+}
+// Page boxes of a PDF-compatible AI file, via pdfinfo (poppler-utils). Priority ArtBox > CropBox > MediaBox; values are points (= pixels at 72 ppi).
+function parsePdfBoxes(text) {
+  const n = "(-?[\\d.]+)", boxes = {};
+  for (const m of String(text).matchAll(new RegExp(`(?:^|\\n)(?:Page\\s+\\d+\\s+)?(MediaBox|CropBox|ArtBox):\\s+${n}\\s+${n}\\s+${n}\\s+${n}`, "g"))) boxes[m[1]] = [m[2], m[3], m[4], m[5]].map(Number);
+  const box = boxes.ArtBox ? "ArtBox" : boxes.CropBox ? "CropBox" : boxes.MediaBox ? "MediaBox" : null;
+  if (!box) return null;
+  const b = boxes[box], width = Math.round(b[2] - b[0]), height = Math.round(b[3] - b[1]);
+  return width > 0 && height > 0 ? { box, width, height } : null;
+}
+async function pdfBox(abs) {
+  try {
+    const { stdout } = await execFileAsync("pdfinfo", ["-box", "-f", "1", "-l", "1", abs], { encoding: "utf8", timeout: 15000, maxBuffer: 1024 * 1024 });
+    return parsePdfBoxes(stdout);
+  } catch { return null; }
+}
+// Legacy (PostScript) Illustrator files carry their size in a DSC comment near the top.
+function psBBox(buf) {
+  const t = buf.toString("latin1", 0, Math.min(buf.length, 65536)), n = "(-?[\\d.eE+-]+)";
+  const m = t.match(new RegExp(`%%HiResBoundingBox:\\s*${n}\\s+${n}\\s+${n}\\s+${n}`)) || t.match(new RegExp(`%%BoundingBox:\\s*${n}\\s+${n}\\s+${n}\\s+${n}`));
+  if (!m) return null;
+  const width = Math.round(m[3] - m[1]), height = Math.round(m[4] - m[2]);
+  return width > 0 && height > 0 ? { width, height } : null;
+}
+async function adobeInfo(abs, ext) {
+  const fh = await fs.open(abs, "r");
+  try {
+    if (ext === ".psd") return await psdInfo(fh);
+    const head = Buffer.alloc(65536); const { bytesRead } = await fh.read(head, 0, head.length, 0); const h = head.subarray(0, bytesRead);
+    if (isPdfBased(h)) { const pb = await pdfBox(abs); return pb ? { width: pb.width, height: pb.height } : {}; }
+    return psBBox(h) || {};
+  } catch { return {}; } finally { await fh.close(); }
+}
+// </adobe-helpers>
 // Registered BEFORE the login gate on purpose: anyone with the link can view/use the icon.
 // Only the single icon tied to the token is exposed, and the token is 128 bits of randomness.
 app.get("/s/:token{/:filename}", async (req, res) => {
@@ -166,7 +259,7 @@ app.get("/s/:token{/:filename}", async (req, res) => {
       "X-Robots-Tag": "noindex, nofollow",
       "Cache-Control": "public, max-age=300",
     });
-    if (ext === ".eps") res.type("application/postscript").set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`);
+    if (DOWNLOAD_ONLY.has(ext)) res.type(downloadType(ext)).set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`);
     else res.type(mimeFor(ext));
     res.send(data);
   } catch (error) { res.status(404).type("text").send("This link is not available."); }
@@ -440,31 +533,123 @@ app.get("/api/backup", (_req, res) => {
     shares: { ...shares }
   });
 });
+// Applies the settings and share links stored in a backup (JSON backup file, or icon-shelf-backup.json inside a full ZIP backup).
+async function applyBackupData(body) {
+  let restored = 0, skipped = 0;
+  if (body.shares && typeof body.shares === "object" && !Array.isArray(body.shares)) {
+    const next = {};
+    for (const [token, raw] of Object.entries(body.shares)) {
+      try {
+        if (!/^[A-Za-z0-9_-]{8,128}$/.test(token) || typeof raw !== "string") throw new Error("bad entry");
+        const name = iconPath(raw);
+        await fs.access(absolute(name));
+        next[token] = name;
+        restored++;
+      } catch { skipped++; }
+    }
+    shares = next;
+    await saveShares();
+  }
+  if (typeof body.server?.lanNoLogin === "boolean") {
+    settings.lanNoLogin = body.server.lanNoLogin;
+    await saveSettings();
+  }
+  return { restoredShares: restored, skippedShares: skipped, lanNoLogin: settings.lanNoLogin };
+}
 app.post("/api/backup/restore", async (req, res) => {
   try {
     const body = req.body || {};
     if (body.app !== "icon-shelf") return res.status(400).json({ error: "This is not an Icon Shelf backup file." });
-    let restored = 0, skipped = 0;
-    if (body.shares && typeof body.shares === "object" && !Array.isArray(body.shares)) {
-      const next = {};
-      for (const [token, raw] of Object.entries(body.shares)) {
-        try {
-          if (!/^[A-Za-z0-9_-]{8,128}$/.test(token) || typeof raw !== "string") throw new Error("bad entry");
-          const name = iconPath(raw);
-          await fs.access(absolute(name));
-          next[token] = name;
-          restored++;
-        } catch { skipped++; }
-      }
-      shares = next;
-      await saveShares();
-    }
-    if (typeof body.server?.lanNoLogin === "boolean") {
-      settings.lanNoLogin = body.server.lanNoLogin;
-      await saveSettings();
-    }
-    res.json({ restoredShares: restored, skippedShares: skipped, lanNoLogin: settings.lanNoLogin });
+    res.json(await applyBackupData(body));
   } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// ---- Full backup: one ZIP with every icon file, empty collections, settings and share links ----
+// Layout: icon-shelf-backup.json (settings + share links) and icons/<collection>/<file>.
+// Passwords and two-factor secrets are deliberately NOT included.
+const FULL_BACKUP_META = "icon-shelf-backup.json";
+// Progress of running full backups, polled by the page: id -> { done, total, finished }
+const backupJobs = new Map();
+app.get("/api/backup/progress/:id", (req, res) => {
+  const job = backupJobs.get(String(req.params.id));
+  res.set("Cache-Control", "no-store");
+  res.json(job ? { done: job.done, total: job.total, finished: job.finished } : { done: 0, total: 0, finished: false });
+});
+app.post("/api/backup/full", async (req, res) => {
+  let started = false, job = null;
+  const jobId = typeof req.body?.progressId === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(req.body.progressId) ? req.body.progressId : "";
+  const endJob = () => { if (job) { job.finished = true; setTimeout(() => backupJobs.delete(jobId), 60000).unref(); } };
+  try {
+    await ensureRoot();
+    const names = (await walk(ICON_DIR)).sort(NAME_SORT);
+    const folders = (await walkDirectories(ICON_DIR)).sort(NAME_SORT);
+    if (jobId) { job = { done: 0, total: names.length, finished: false }; backupJobs.set(jobId, job); }
+    const prefs = req.body?.prefs && typeof req.body.prefs === "object" && !Array.isArray(req.body.prefs) ? req.body.prefs : undefined;
+    const now = new Date();
+    const stamp = now.toISOString().slice(0, 10);
+    res.writeHead(200, {
+      "Content-Type": "application/zip",
+      "Content-Disposition": `attachment; filename="icon-shelf-full-backup-${stamp}.zip"`,
+      "Cache-Control": "no-store"
+    });
+    started = true;
+    const zip = new ZipWriter(res);
+    const meta = { app: "icon-shelf", format: 2, full: true, created: now.toISOString(), icons: names.length, server: { lanNoLogin: settings.lanNoLogin }, shares: { ...shares }, ...(prefs ? { prefs } : {}) };
+    await zip.addBuffer(FULL_BACKUP_META, Buffer.from(JSON.stringify(meta, null, 2), "utf8"), now);
+    for (const folder of folders) await zip.addDirectory(`icons/${folder}`, now);
+    for (const name of names) {
+      let stat;
+      try { stat = await fs.stat(absolute(name)); } catch (error) { if (error.code === "ENOENT") continue; throw error; }
+      try { await zip.addFile(`icons/${name}`, absolute(name), stat.mtime); }
+      catch (error) { if (error.code === "ENOENT") throw new Error(`${name} disappeared during the backup; try again.`); throw error; }
+      if (job) job.done++;
+    }
+    await zip.finish();
+    endJob();
+    res.end();
+  } catch (error) {
+    endJob();
+    console.error("Full backup failed:", error.message);
+    if (!started) res.status(500).json({ error: error.message });
+    else res.destroy(error);
+  }
+});
+app.post("/api/backup/restore-zip", express.raw({ type: () => true, limit: "2gb" }), async (req, res) => {
+  const jobId = typeof req.query?.progressId === "string" && /^[A-Za-z0-9_-]{6,64}$/.test(req.query.progressId) ? req.query.progressId : "";
+  let job = null;
+  const endJob = () => { if (job) { job.finished = true; setTimeout(() => backupJobs.delete(jobId), 60000).unref(); } };
+  try {
+    if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ error: "No backup file was received." });
+    let entries;
+    try { entries = readZip(req.body); } catch (error) { return res.status(400).json({ error: error.message }); }
+    const metaEntry = entries.find(e => e.name === FULL_BACKUP_META);
+    let meta;
+    try { meta = JSON.parse(metaEntry.read().toString("utf8")); } catch { meta = null; }
+    if (!meta || meta.app !== "icon-shelf") return res.status(400).json({ error: "This is not an Icon Shelf full backup." });
+    await ensureRoot();
+    let added = 0, replaced = 0, skippedIcons = 0;
+    if (jobId) { job = { done: 0, total: entries.filter(e => e.name.startsWith("icons/") && e.name !== "icons/" && !e.dir).length, finished: false }; backupJobs.set(jobId, job); }
+    for (const entry of entries) {
+      if (!entry.name.startsWith("icons/") || entry.name === "icons/") continue;
+      const rel = entry.name.slice(6);
+      try {
+        if (entry.dir) { await fs.mkdir(path.join(ICON_DIR, collectionName(rel.replace(/\/+$/, ""))), { recursive: true }); continue; }
+        const target = absolute(rel);
+        let exists = true;
+        try { await fs.access(target); } catch { exists = false; }
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        const temp = `${target}.${process.pid}.restore.tmp`;
+        await fs.writeFile(temp, entry.read());
+        await fs.rename(temp, target);
+        exists ? replaced++ : added++;
+      } catch { skippedIcons++; }
+      if (job && !entry.dir) job.done++;
+    }
+    await refreshIconIndex();
+    const applied = await applyBackupData(meta);
+    endJob();
+    res.json({ ...applied, addedIcons: added, replacedIcons: replaced, skippedIcons, prefs: meta.prefs && typeof meta.prefs === "object" ? meta.prefs : undefined });
+  } catch (error) { endJob(); res.status(500).json({ error: error.message }); }
 });
 
 function cleanPath(input) {
@@ -482,7 +667,7 @@ function svgPath(input) {
 }
 function iconPath(input) {
   const value = cleanPath(input);
-  if (!/\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i.test(value)) throw new Error("Only SVG, PNG, JPEG, WebP, JPEG XL, ICO and EPS files are supported");
+  if (!/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl)$/i.test(value)) throw new Error("Only SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files are supported");
   return value;
 }
 function absolute(input) {
@@ -496,7 +681,7 @@ async function walk(dir, prefix = "") {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) subdirs.push(walk(path.join(dir, entry.name), rel));
-    else if (entry.isFile() && /\.(svg|png|ico|eps|webp|jpe?g|jxl)$/i.test(entry.name)) result.push(rel);
+    else if (entry.isFile() && /\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl)$/i.test(entry.name)) result.push(rel);
   }
   for (const sub of await Promise.all(subdirs)) result.push(...sub);
   return result;
@@ -523,6 +708,26 @@ app.get("/api/icons", async (req, res) => {
     res.set("Cache-Control", "no-store").type("application/json");
     if (entry.gz && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) res.set("Content-Encoding", "gzip").set("Vary", "Accept-Encoding").send(entry.gz);
     else res.send(entry.raw);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+
+// Force an immediate full re-scan of the icons folder (used by the Refresh button) and report what changed on disk.
+app.post("/api/icons/rescan", async (_req, res) => {
+  try {
+    const before = new Map(iconIndex.files.map(item => [item.name, `${item.size}:${item.mtimeMs}`]));
+    const foldersBefore = new Set(iconIndex.collections || []);
+    await refreshIconIndex();
+    let added = 0, changed = 0, removed = 0;
+    const seen = new Set();
+    for (const item of iconIndex.files) {
+      seen.add(item.name);
+      if (!before.has(item.name)) added++;
+      else if (before.get(item.name) !== `${item.size}:${item.mtimeMs}`) changed++;
+    }
+    for (const name of before.keys()) if (!seen.has(name)) removed++;
+    const folders = (iconIndex.collections || []).filter(c => !foldersBefore.has(c)).length + [...foldersBefore].filter(c => !(iconIndex.collections || []).includes(c)).length;
+    res.set("Cache-Control", "no-store").json({ ok: true, added, changed, removed, folders, total: iconIndex.files.length });
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
@@ -784,26 +989,150 @@ app.post("/api/icons/rename-from-titles", async (req, res) => {
   }
 });
 
+// ---- Preview rendering: rendered PNGs are cached on disk, with small thumbnails for the grid and a larger image for the inspector ----
+const CACHE_DIR = path.resolve(process.env.CACHE_DIR || path.join(os.tmpdir(), "icon-shelf-cache"));
+const CACHE_MAX_BYTES = Math.max(32, Number(process.env.CACHE_MAX_MB) || 512) * 1024 * 1024;
+const MAX_RENDERS = Math.max(1, Number(process.env.MAX_RENDERS) || 3); // renders running at the same time
+const RENDER_VERSION = 2; // bump when rendering changes so old cached previews are ignored
+const THUMB_PX = 320, FULL_PX = 1024;
+let cacheWrites = 0;
+const previewKey = (name, st, variant) => crypto.createHash("sha1").update(`${RENDER_VERSION}|${name}|${st.mtimeMs}|${st.size}|${variant}`).digest("hex").slice(0, 32);
+const cacheFile = key => path.join(CACHE_DIR, `${key}.png`);
+async function readCache(key) {
+  try { const file = cacheFile(key), data = await fs.readFile(file); const now = new Date(); fs.utimes(file, now, now).catch(() => {}); return data; } catch { return null; }
+}
+async function writeCache(key, data) {
+  try {
+    await fs.mkdir(CACHE_DIR, { recursive: true });
+    const tmp = `${cacheFile(key)}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`;
+    await fs.writeFile(tmp, data); await fs.rename(tmp, cacheFile(key));
+    if (++cacheWrites % 50 === 0) pruneCache();
+  } catch {}
+}
+async function pruneCache() {
+  try {
+    const items = []; let total = 0;
+    for (const n of await fs.readdir(CACHE_DIR)) {
+      try { const st = await fs.stat(path.join(CACHE_DIR, n)); if (st.isFile()) { items.push({ n, size: st.size, t: st.mtimeMs }); total += st.size; } } catch {}
+    }
+    if (total <= CACHE_MAX_BYTES) return;
+    items.sort((a, b) => a.t - b.t); // oldest first
+    for (const it of items) { if (total <= CACHE_MAX_BYTES * 0.8) break; await fs.rm(path.join(CACHE_DIR, it.n), { force: true }); total -= it.size; }
+  } catch {}
+}
+// Limit how many external converters run at once so a big grid cannot overload the server.
+let activeRenders = 0; const renderQueue = [];
+async function withSlot(fn) {
+  if (activeRenders >= MAX_RENDERS) await new Promise(resolve => renderQueue.push(resolve)); else activeRenders++;
+  try { return await fn(); }
+  finally { const next = renderQueue.shift(); if (next) next(); else activeRenders--; }
+}
+// ImageMagick (Photoshop files, thumbnails). Input goes in on stdin so unusual filenames never reach the command line.
+const MAGICK_LIMITS = ["-limit", "memory", "512MiB", "-limit", "map", "1GiB"];
+async function runMagick(args, input) {
+  for (const cmd of ["magick", "convert"]) {
+    try {
+      const run = execFileAsync(cmd, [...MAGICK_LIMITS, ...args], { encoding: "buffer", maxBuffer: 64 * 1024 * 1024, timeout: 60000 });
+      run.child.stdin.on("error", () => {});
+      run.child.stdin.end(input);
+      return (await run).stdout;
+    } catch (error) { if (error.code === "ENOENT" && cmd === "magick") continue; throw error; }
+  }
+}
+// ICC profiles used to convert CMYK (and tagged RGB) artwork to sRGB. Ghostscript ships suitable ones; override with CMYK_PROFILE / RGB_PROFILE.
+let iccCache = null;
+async function iccProfiles() {
+  if (iccCache) return iccCache;
+  const found = { cmyk: process.env.CMYK_PROFILE || "", srgb: process.env.RGB_PROFILE || "" };
+  const dirs = [];
+  try { for (const v of await fs.readdir("/usr/share/ghostscript")) dirs.push(path.join("/usr/share/ghostscript", v, "iccprofiles")); } catch {}
+  dirs.push("/usr/share/ghostscript/iccprofiles", "/usr/share/color/icc", "/usr/share/color/icc/colord");
+  const first = async names => { for (const d of dirs) for (const n of names) { const f = path.join(d, n); try { await fs.access(f); return f; } catch {} } return ""; };
+  if (!found.cmyk) found.cmyk = await first(["default_cmyk.icc"]);
+  if (!found.srgb) found.srgb = await first(["srgb.icc", "default_rgb.icc", "sRGB.icc"]);
+  return (iccCache = found);
+}
+async function renderPsd(abs) {
+  // [0] is the flattened composite Photoshop stores when "Maximize Compatibility" is on.
+  const data = await fs.readFile(abs), mode = psdMode(data), icc = await iccProfiles();
+  let colour = [];
+  if (mode === 4) colour = icc.cmyk && icc.srgb ? ["-profile", icc.cmyk, "-profile", icc.srgb] : ["-colorspace", "sRGB"];
+  else if (mode === 3 && icc.srgb) colour = ["-profile", icc.srgb]; // converts Adobe RGB / ProPhoto etc. to sRGB
+  else if (mode === 9) colour = ["-colorspace", "sRGB"];
+  const build = extra => ["psd:-[0]", "-background", "none", ...extra, "-strip", "-resize", `${FULL_PX}x${FULL_PX}>`, "png:-"];
+  try { return await runMagick(build(colour), data); }
+  catch (error) { // a missing or unreadable profile should not break the preview
+    if (!colour.length || error.code === "ENOENT") throw error;
+    return runMagick(build(mode === 4 ? ["-colorspace", "sRGB"] : []), data);
+  }
+}
+async function renderGs(ext, abs) {
+  let args = ["-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pngalpha", "-r160", "-dEPSCrop", "-sOutputFile=-", abs];
+  if (ext === ".ai") {
+    const head = Buffer.alloc(8), fh = await fs.open(abs, "r");
+    try { await fh.read(head, 0, 8, 0); } finally { await fh.close(); }
+    if (isPdfBased(head)) {
+      // PDF-compatible Illustrator file: first page, the same box that is reported in the details panel, rendered at exactly the preview size.
+      const pb = await pdfBox(abs);
+      const boxFlag = !pb ? ["-dUseCropBox", "-dUseArtBox"] : pb.box === "ArtBox" ? ["-dUseArtBox"] : pb.box === "CropBox" ? ["-dUseCropBox"] : [];
+      const size = pb ? [`-r${Math.min(4800, 72 * FULL_PX / Math.max(pb.width, pb.height)).toFixed(2)}`] : ["-dPDFFitPage", `-g${FULL_PX}x${FULL_PX}`];
+      args = ["-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pngalpha", "-dFirstPage=1", "-dLastPage=1", ...boxFlag, ...size, "-dTextAlphaBits=4", "-dGraphicsAlphaBits=4", "-sOutputFile=-", abs];
+    }
+  }
+  let { stdout } = await execFileAsync("gs", args, { encoding: "buffer", maxBuffer: 64 * 1024 * 1024, timeout: 60000 });
+  if (!stdout.length) throw new Error(ext === ".ai" ? "This Illustrator file has no embedded PDF preview. Save it with “Create PDF Compatible File” enabled." : "No preview could be rendered.");
+  const dims = pngSize(stdout);
+  if (dims && Math.max(dims.width, dims.height) > FULL_PX) { try { stdout = await runMagick(["png:-", "-resize", `${FULL_PX}x${FULL_PX}>`, "png:-"], stdout); } catch {} }
+  return stdout;
+}
+async function renderFull(ext, abs) {
+  if (ext === ".psd") return renderPsd(abs);
+  if (ext === ".jxl") {
+    // Most browsers cannot display JPEG XL yet, so previews are rendered to PNG with djxl (libjxl).
+    const tmp = path.join(os.tmpdir(), `icon-shelf-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
+    try { await execFileAsync("djxl", [abs, tmp, "--quiet"], { maxBuffer: 8 * 1024 * 1024 }); return await fs.readFile(tmp); }
+    finally { fs.rm(tmp, { force: true }).catch(() => {}); }
+  }
+  return renderGs(ext, abs);
+}
+async function makeThumb(full) {
+  try { return await runMagick(["png:-", "-resize", `${THUMB_PX}x${THUMB_PX}>`, "png:-"], full); }
+  catch (error) { if (error.code === "ENOENT") return full; throw error; } // no ImageMagick: serve the full preview
+}
+const inflight = new Map(); // identical requests share one render
+function getPreview(name, ext, abs, st, variant) {
+  const key = previewKey(name, st, variant);
+  if (inflight.has(key)) return inflight.get(key);
+  const work = (async () => {
+    const cached = await readCache(key);
+    if (cached) return { png: cached, key };
+    let png;
+    if (variant === "thumb") { const full = (await getPreview(name, ext, abs, st, "full")).png; png = await withSlot(() => makeThumb(full)); }
+    else png = await withSlot(() => renderFull(ext, abs));
+    await writeCache(key, png);
+    return { png, key };
+  })().finally(() => inflight.delete(key));
+  inflight.set(key, work);
+  return work;
+}
+const PREVIEW_EXTS = new Set([".eps", ".ai", ".psd", ".jxl"]);
 app.get("/api/icons-preview/{*filepath}", async (req, res) => {
   try {
     const name = iconPath(req.params.filepath), ext = path.extname(name).toLowerCase();
-    if (ext !== ".eps" && ext !== ".jxl") return res.redirect(`/api/icons/${name.split("/").map(encodeURIComponent).join("/")}`);
-    const input = absolute(name);
-    if (ext === ".jxl") {
-      // Most browsers cannot display JPEG XL yet, so previews are rendered to PNG with djxl (libjxl).
-      const tmp = path.join(os.tmpdir(), `icon-shelf-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
-      try {
-        await execFileAsync("djxl", [input, tmp, "--quiet"], { maxBuffer: 8 * 1024 * 1024 });
-        res.type("png").set("Cache-Control", "private, max-age=600").send(await fs.readFile(tmp));
-      } finally { fs.rm(tmp, { force: true }).catch(() => {}); }
-      return;
-    }
-    const { stdout } = await execFileAsync("gs", ["-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pngalpha", "-r160", "-dEPSCrop", "-sOutputFile=-", input], { encoding: "buffer", maxBuffer: 32 * 1024 * 1024 });
-    res.type("png").set("Cache-Control", "public, max-age=3600").send(stdout);
+    if (!PREVIEW_EXTS.has(ext)) return res.redirect(`/api/icons/${name.split("/").map(encodeURIComponent).join("/")}`);
+    const abs = absolute(name), st = await fs.stat(abs), variant = req.query.size === "thumb" ? "thumb" : "full";
+    const key = previewKey(name, st, variant), etag = `"${key}"`;
+    const cacheControl = req.query.v ? "private, max-age=31536000, immutable" : "private, max-age=600";
+    if (req.headers["if-none-match"] === etag) return res.status(304).set({ ETag: etag, "Cache-Control": cacheControl }).end();
+    const { png } = await getPreview(name, ext, abs, st, variant);
+    res.type("png").set({ ETag: etag, "Cache-Control": cacheControl }).send(png);
   } catch (error) {
-    const missing = error.code === "ENOENT";
-    const tool = path.extname(String(req.params.filepath)).toLowerCase() === ".jxl" ? "JPEG XL preview requires djxl (libjxl-tools), which is not available." : "EPS preview requires Ghostscript, which is not available.";
-    res.status(errorStatus(error)).json({ error: missing && error.syscall ? tool : error.message });
+    const ext = path.extname(String(req.params.filepath)).toLowerCase();
+    const missing = error.code === "ENOENT" && error.syscall;
+    const tool = ext === ".jxl" ? "JPEG XL preview requires djxl (libjxl-tools), which is not available."
+      : ext === ".psd" ? "PSD preview requires ImageMagick, which is not available."
+      : (ext === ".ai" ? "AI" : "EPS") + " preview requires Ghostscript, which is not available.";
+    res.status(errorStatus(error)).json({ error: missing ? tool : error.message });
   }
 });
 app.get("/api/icon-info/{*filepath}", async (req, res) => {
@@ -818,6 +1147,8 @@ app.get("/api/icon-info/{*filepath}", async (req, res) => {
         const dims = raster.size(head.subarray(0, bytesRead)); if (dims) Object.assign(info, dims);
       } finally { await fh.close(); }
     }
+    const extn = path.extname(name).toLowerCase();
+    if (extn === ".psd" || extn === ".ai") Object.assign(info, await adobeInfo(absolute(name), extn)); // size, colour mode, bit depth, resolution, layers
     res.json(info);
   }
   catch (error) { res.status(errorStatus(error)).json({ error: error.message }); }
@@ -825,7 +1156,7 @@ app.get("/api/icon-info/{*filepath}", async (req, res) => {
 app.get("/api/icons/{*filepath}", async (req, res) => {
   try {
     const name = iconPath(req.params.filepath), ext = path.extname(name).toLowerCase();
-    if (ext === ".eps") { res.type("application/postscript").set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`).send(await fs.readFile(absolute(name))); return; }
+    if (DOWNLOAD_ONLY.has(ext)) { res.type(downloadType(ext)).set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`).send(await fs.readFile(absolute(name))); return; }
     res.type(mimeFor(ext)).set("Cache-Control", req.query.v ? "private, max-age=31536000, immutable" : "private, max-age=600").send(await fs.readFile(absolute(name)));
   } catch (error) { res.status(errorStatus(error)).json({ error: error.message }); }
 });
@@ -943,6 +1274,7 @@ await loadShares();
 await loadTrusted();
 await loadTwofa();
 await loadSettings();
+pruneCache(); setInterval(pruneCache, 60 * 60 * 1000).unref();
 const hasCachedIndex = await loadCachedIndex();
 if (!hasCachedIndex) await refreshIconIndex();
 app.listen(PORT, () => console.log(`Icon Shelf Web v3 listening on ${PORT}; library: ${ICON_DIR}; index: ${INDEX_FILE}`));
