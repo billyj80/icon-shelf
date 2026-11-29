@@ -21,7 +21,7 @@ What's new in 0.7.0
 - **In-app dialogs:** every confirmation, name prompt and notice (delete, rename, new collection or subfolder, stop sharing, restore backup, skipped-icon warnings and so on) now opens as a dialog inside Icon Shelf instead of the browser's pop-up. Esc or a click outside cancels, and Enter confirms a name.
 - **Progress bars:** moving and deleting several icons now shows a progress bar with a count and percentage, and a **Cancel** button that stops after the current batch. Deleting a collection and renaming files from SVG titles show a busy bar while they work.
 
-# Icon Shelf 0.7.0 — Quick Guide
+# Quick Guide
 
 Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
 
