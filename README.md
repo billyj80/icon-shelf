@@ -218,3 +218,7 @@ A page of icons loads many small images. Over plain HTTP the browser fetches abo
 ## Tips
 
 - AI files need to be PDF-compatible, and PSD files need "Maximize Compatibility" for previews to render.
+
+  
+## License
+Icon Shelf is released under the MIT License. See [LICENSE](LICENSE). The license file is also included in the Docker image at `/app/LICENSE`.
