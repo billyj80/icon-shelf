@@ -21,6 +21,62 @@ What's new in 0.7.0
 - **In-app dialogs:** every confirmation, name prompt and notice (delete, rename, new collection or subfolder, stop sharing, restore backup, skipped-icon warnings and so on) now opens as a dialog inside Icon Shelf instead of the browser's pop-up. Esc or a click outside cancels, and Enter confirms a name.
 - **Progress bars:** moving and deleting several icons now shows a progress bar with a count and percentage, and a **Cancel** button that stops after the current batch. Deleting a collection and renaming files from SVG titles show a busy bar while they work.
 
+## **Docker Compose for ZimaOS**
+
+```
+services:
+  icon-shelf:
+    container_name: icon-shelf-web
+    environment:
+      - PORT=3000
+      - ICON_DIR=/icons
+      - ICON_SHELF_USERNAME=admin
+      - ICON_SHELF_PASSWORD=your_password_12_characters
+    image: ghcr.io/billyj80/icon-shelf:latest
+    network_mode: bridge
+    ports:
+      - 3322:3000
+    restart: unless-stopped
+    volumes:
+      - /DATA/AppData/icon-shelf/icons:/icons
+x-casaos:
+  hostname: ""
+  icon: https://raw.githubusercontent.com/billyj80/icon-shelf/deca02416cbe801e7c4b6883c92462cb09c55219/icons/IconShelf.svg
+  index: /
+  main: icon-shelf
+  port_map: "3322"
+  scheme: http
+  title:
+    custom: Icon Shelf
+name: icon-shelf
+```
+services:
+  icon-shelf:
+    container_name: icon-shelf-web
+    environment:
+      - PORT=3000
+      - ICON_DIR=/icons
+      - ICON_SHELF_USERNAME=admin
+      - ICON_SHELF_PASSWORD=your_password_12_characters
+    image: ghcr.io/billyj80/icon-shelf:latest
+    network_mode: bridge
+    ports:
+      - 3322:3000
+    restart: unless-stopped
+    volumes:
+      - /DATA/AppData/icon-shelf/icons:/icons
+x-casaos:
+  hostname: ""
+  icon: https://raw.githubusercontent.com/billyj80/icon-shelf/deca02416cbe801e7c4b6883c92462cb09c55219/icons/IconShelf.svg
+  index: /
+  main: icon-shelf
+  port_map: "3322"
+  scheme: http
+  title:
+    custom: Icon Shelf
+name: icon-shelf
+```
+
 # Quick Guide
 
 Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
