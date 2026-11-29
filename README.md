@@ -1,20 +1,26 @@
 # Icon Shelf
-A Docker-first icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO and EPS files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
+A Docker-first icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
 
-What's new in 0.6.0
-- **Multi-select and move:** **Select** in the toolbar (or Shift/Ctrl/Cmd-click, or tick a card's circle). **Select all** covers every icon matching the current search and filters. Shift-click picks a range; Ctrl/Cmd+A selects all, Esc leaves select mode.
-- **Move to… / drag and drop:** move icons to the main library or any collection or subfolder (can create a new one; use `/` for a subfolder). Filenames are kept, name clashes are skipped and reported, and share links, favorites and recents follow. Dropping icons on a sidebar collection moves them instantly and leaves select mode.
-- **Exit / Execute / Cancel:** the select bar button reads **Exit** when idle and becomes **Execute** once **Move to…** or **Delete** is staged; **Cancel** discards it. Delete still asks for confirmation.
-- **Filters:** combinable **Format** chips (SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, with counts) and a **collection** drop-down that follows the sidebar; they work with category chips and search.
-- **Sharing:** a shared icon's **Share** button turns red and reads **Stop** (above Download).
-- **JPEG, WebP and JPEG XL:** upload, browse, preview, download, rename, favorite and share like PNGs, with pixel dimensions and signature checks. JPEG XL previews are rendered to PNG on the server (`libjxl-tools`); downloads and share links serve the original.
-- **Smart colour:** **✦ Smart** above Original / Force white / Force black shows single-colour icons white on the dark theme and black on the light theme; coloured, two-tone and full-square images stay original.
-- **Details panel:** a **Collection** row shows where the selected icon lives (`Unsorted` or the full path).
-- **Right-hand panel:** **Paste SVG** and **Copy SVG** (or **Rename** for non-SVG icons) moved here from Settings and Manage collections.
-- **Settings:** **Backup** (download or restore display settings and share links; no passwords, 2FA secrets or icon files), **Display** options: **Grid icon size** (Compact / Default, sets how large cards appear in grid view), **Icon size** (Default / Large / Extra large, makes the icon larger inside its tile) and **Two columns in list view** (on wider screens). The sort order is remembered.
-- **Speed:** much faster moves (incremental updates on server and browser), faster sorting, a pre-compressed app page, a cached library index with in-place updates for uploads and deletes, and a 5-minute background re-scan (`ICON_SHELF_RESCAN_SECONDS`, `0` = off). An optional HTTPS/HTTP/2 front end is in `docker-compose.https.yml`.
-- **App:** favicon and web app manifest (installable as a standalone app).
-- **Fix:** the **Unsorted** count in the sidebar now shows the real number.
+What's new in 0.7.0
+- **Full backup (.zip):** **Settings → Backup → Download full backup (.zip)** saves every icon file (all formats, in their collection folders), empty collections, your display settings and your share links in one ZIP. The file is built on the server without extra packages, so no rebuild beyond the usual update is needed.
+- **Full backup progress:** **Download full backup (.zip)** shows a progress bar with the number of icons added so far, and a **Cancel** button. This needs the updated server, so rebuild the container after updating.
+- **Restore from a ZIP:** **Restore from backup…** now accepts the full ZIP as well as the small settings `.json`. Icons in the ZIP are added; icons with the same name are replaced; nothing is deleted. Settings and share links are replaced by the backup's. The old JSON backup is now labelled **Download settings backup (.json)**.
+- **Restore progress:** **Restore from backup…** with a full ZIP shows a progress bar: first the upload (MB sent, with a **Cancel** button), then the icons restored so far. Like the backup progress, this needs the updated server, so rebuild the container after updating.
+- **Adobe AI and PSD:** upload, browse, preview, download, rename, favorite and share Illustrator (`.ai`) and Photoshop (`.psd`) files. AI files must be PDF-compatible (Illustrator's default "Create PDF Compatible File" option, or legacy PostScript-based AI); they are rendered to PNG on the server with Ghostscript. PSD files are rendered from their flattened composite (Photoshop's "Maximize Compatibility" option) with ImageMagick. The Docker image now installs `imagemagick`, so **rebuild the image** after updating. Downloads and share links serve the original file.
+- **Faster Adobe previews:** rendered AI, PSD, EPS and JPEG XL previews are cached on disk (keyed by file name, size and modified time, so edits refresh automatically). The grid uses small 320 px thumbnails and the inspector and preview window use a 1024 px image; the browser also caches both. Identical requests share one render, and at most 3 renders run at once.
+- **Accurate colour:** CMYK PSD files are converted to sRGB through an ICC profile (Ghostscript's bundled CMYK profile by default) instead of a naive conversion, and RGB PSDs with an embedded profile such as Adobe RGB are converted to sRGB. AI files are colour-managed by Ghostscript. If no profile is found it falls back to a basic conversion.
+- **More file details:** the inspector now shows **Dimensions** for AI files (artboard size) and, for PSD files, **Color mode**, **Bit depth**, **Resolution** (ppi) and **Layers**. The Docker image now also installs `poppler-utils`, so **rebuild the image**.
+- **Native JPEG XL support:** a new switch in **Settings → Display** shows JPEG XL images directly in the browser (for example recent Chrome) instead of converting them on the server. The switch reports whether the browser can decode JPEG XL, and any image that fails to decode falls back to the server preview automatically. The setting is per browser and is included in backups.
+- **Refresh now rescans the folder:** the **Refresh** button (or the **R** key) forces an immediate re-scan of the icons folder, so icons deleted, added or changed outside Icon Shelf show up straight away instead of waiting for the file watcher or the 5-minute background re-scan. A toast reports what changed (for example "Library refreshed: 2 removed, 1 modified") or "Library is up to date", and the button spins while it works. If the selected icon was deleted externally, the selection resets. This needs the updated server, so rebuild the container after updating.
+- **Shared view:** **Library → Shared** (under Favorites) lists every icon that currently has a public link, and updates as you share or stop sharing.
+- **Share several icons at once:** the Select bar has new **Share** and **Stop sharing** buttons. **Share** creates public links for every selected icon (icons that are already shared keep their link) and copies all the links to the clipboard, one per line. **Stop sharing** disables the links of the selected icons that are shared and shows how many that is. Both show a progress bar with a Cancel button.
+- **Library counts:** **Favorites** and **Shared** in the sidebar now show how many icons they hold, like **All icons** already did. The counts update as you favourite or share icons, and the badge is hidden when the number is zero.
+- **Drag stack:** dragging several selected icons now shows a stack of 2-3 tiles with a count badge, so it's clear more than one icon is being moved.
+- **Search clear:** an **×** button appears at the right of the search field while it contains text; one click clears it.
+- **New toolbar icons:** the select, grid, list, refresh and rename icons in the toolbar have been replaced with new artwork.
+- **In-app dialogs:** every confirmation, name prompt and notice (delete, rename, new collection or subfolder, stop sharing, restore backup, skipped-icon warnings and so on) now opens as a dialog inside Icon Shelf instead of the browser's pop-up. Esc or a click outside cancels, and Enter confirms a name.
+- **Progress bars:** moving and deleting several icons now shows a progress bar with a count and percentage, and a **Cancel** button that stops after the current batch. Deleting a collection and renaming files from SVG titles show a busy bar while they work.
+
 
 ## Run
 ```bash
@@ -24,7 +30,7 @@ docker compose up -d --build
 Open http://localhost:3322. To update, replace the folder, then run `docker compose down` and `docker compose up -d --build`.
 
 ## Collections
-Each folder inside `icons/` is a collection. Nested folders and filename keywords feed the category filters. SVG, PNG, JPEG, WebP, JPEG XL, ICO and EPS files placed directly in `icons/` appear under **Unsorted**.
+Each folder inside `icons/` is a collection. Nested folders and filename keywords feed the category filters. SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files placed directly in `icons/` appear under **Unsorted**.
 
 ```
 icons/
@@ -74,7 +80,11 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 - `ICON_SHELF_PASSWORD` is still required to start the container.
 
 ## Backup and restore
-**Settings → Backup → Download backup** saves a JSON file with your display settings, the no-login-on-local-network setting and all share links. **Restore from backup…** loads one back (it replaces the current settings and share links). Passwords, two-factor secrets and the icon files themselves are not included.
+**Settings → Backup** offers two kinds of backup. Passwords and two-factor secrets are never included in either.
+
+- **Download full backup (.zip):** every icon file in its collection folder (`icons/…`), empty collections, and `icon-shelf-backup.json` with your display settings, the no-login-on-local-network setting and all share links. Large libraries take a little while; keep the page open until the download starts.
+- **Download settings backup (.json):** a small file with only the settings and share links.
+- **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings and share links are replaced by the backup's. Share links whose icon is missing are skipped. Restoring a ZIP is limited to about 2 GB.
 
 ## Display settings
 **Settings → Display** has three options. Choices are stored in the browser and included in backups.
@@ -85,6 +95,10 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 
 ## Performance settings
 - `ICON_SHELF_RESCAN_SECONDS` (default `300`, minimum `30`, `0` = off): how often the whole library is re-read as a safety net for changes made outside Icon Shelf. Icon Shelf's own uploads, moves, renames and deletes update instantly regardless. Lower it if you edit the icons folder by hand on a mount that doesn't report changes.
+- `CACHE_DIR` (default `/tmp/icon-shelf-cache`): where rendered AI, PSD, EPS and JPEG XL previews are cached. It is cleared when the container is recreated unless you mount a volume there (for example `./cache:/cache` with `CACHE_DIR=/cache`).
+- `CACHE_MAX_MB` (default `512`, minimum `32`): size limit for that cache; the oldest previews are removed first.
+- `MAX_RENDERS` (default `3`): how many previews may be rendered at the same time.
+- `CMYK_PROFILE` and `RGB_PROFILE`: full paths to ICC profiles used to convert CMYK and RGB PSD files to sRGB, for example a press profile such as US Web Coated SWOP. Defaults come from Ghostscript.
 
 ## Faster loading with HTTP/2 (optional)
 A page of icons loads many small images. Over plain HTTP the browser fetches about 6 at a time; over HTTPS with HTTP/2 it fetches them in parallel.

@@ -6,9 +6,12 @@ services:
       - "3322:3000"
     volumes:
       - ./icons:/icons
+      # Optional: keep rendered AI/PSD previews across rebuilds (also add CACHE_DIR=/cache below).
+      # - ./cache:/cache
     environment:
       - PORT=3000
       - ICON_DIR=/icons
+      # - CACHE_DIR=/cache
       # Username shown on the sign-in screen (defaults to "admin").
       - ICON_SHELF_USERNAME=${ICON_SHELF_USERNAME:-admin}
       # Set a unique password of at least 12 characters before starting.
