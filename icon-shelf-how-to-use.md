@@ -1,24 +1,6 @@
-# Icon Shelf 0.7.0 — Quick Guide
+# Icon Shelf — Quick Guide
 
 Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
-
-## Start it
-
-```bash
-mkdir -p icons
-docker compose up -d --build
-```
-
-Open http://localhost:3322. To update, replace the folder, run `docker compose down`, then `docker compose up -d --build`.
-
-## Password protection
-
-Set `ICON_SHELF_PASSWORD` (at least 12 characters) and optionally `ICON_SHELF_USERNAME` (default `admin`) in a `.env` file beside `docker-compose.yml`:
-
-```env
-ICON_SHELF_USERNAME=admin
-ICON_SHELF_PASSWORD=replace-this-with-a-long-unique-password
-```
 
 ## Add icons
 
@@ -48,7 +30,7 @@ icons/
 
 - Press `/` to search, and use the **×** button to clear.
 - Switch between **grid** (`G`) and **list** (`L`) view.
-- Click an icon to see details in the right-hand panel. Open the preview window for a larger view.
+- Click an icon to see details in the right-hand panel. Open the preview window for a larger view; it zooms up to 1000%, with preset buttons for 150, 200, 250, 500, 750 and 1000%.
 - Press `F` in the preview to favorite it.
 - See **Keyboard shortcuts** below for the full list.
 
@@ -56,11 +38,13 @@ icons/
 
 **Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
 
+In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
+
 ## Select several icons
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
-3. Use the bar to **move, delete, share or stop sharing** the selection. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
+3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
 4. Press `Esc` to leave select mode.
 
 ## Keyboard shortcuts
@@ -101,6 +85,7 @@ icons/
 
 - Drag files anywhere on the page to upload them.
 - Drag icons onto a collection in the sidebar to move them.
+- Mouse wheel over the preview window zooms in and out.
 
 ## Public share links
 
@@ -148,6 +133,10 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 - **Icon size:** make the icon itself larger inside its tile (the area that turns blue when selected). Options: **Default**, **Large**, **Extra large**.
 - **Two columns in list view:** show list view in two columns on wider screens.
 - **Native JPEG XL:** show JPEG XL images directly in the browser instead of converting them on the server.
+
+## Information and support
+
+**Settings → Information** has a **Shortcuts** button (keyboard shortcuts) and a **User Guide** button, which open inside Icon Shelf. **Settings → Support** has a yellow **Buy me a coffee** button that opens https://buymeacoffee.com/billyj in a new tab.
 
 ## Performance settings
 

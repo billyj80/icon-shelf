@@ -3,6 +3,21 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI an
 
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
+What's new in 0.8.0
+- **Crop to artwork:** in the icon detail window, **Crop to artwork** trims the empty padding around an icon by rewriting the root `<svg>` viewBox to fit the visible artwork. **Keep square** (on by default) pads the crop to a centred square. If the tag has plain numeric `width` and `height`, they shrink by the same ratio. The change goes into the source box only, so click **Save changes** to keep it. It is accurate to about 0.1% of the icon's size, and icons that rely on external images or web fonts may not measure correctly.
+- **Unfavourite in Favorites:** in the Favorites view the select bar shows one **Unfavourite** button in place of Share and Stop sharing. It removes the selected icons from Favorites straight away without deleting them.
+- **Zoom up to 1000%:** the preview window now zooms to 1000% (was 500%) with the − and ＋ buttons and the mouse wheel, and has preset buttons for 150%, 200%, 250%, 500%, 750% and 1000%. The preset matching the current zoom is highlighted.
+- **Settings → Information:** new **Shortcuts** and **User Guide** buttons open the keyboard shortcuts and the user guide inside Icon Shelf. The user guide now follows `icon-shelf-how-to-use.md`.
+- **Settings → Support:** a yellow **Buy me a coffee** button opens https://buymeacoffee.com/billyj in a new tab.
+- **Settings order:** Display, Clipboard, Two-factor authentication, Access, Backup, Information, Support.
+- **Move confirmation:** moving icons now asks "Move N icons?" and names the destination. A new collection is only created after you confirm.
+- **Delete confirmation:** **Delete** in the select bar opens the confirmation straight away. The **Execute** button has been removed, and **Exit** now only leaves select mode.
+- **Buttons that stand out:** standard buttons (Copy link, Open, Close and so on) now have a lighter fill and a clearer border in both dark and light mode, including the Compact / Default and Default / Large / Extra large options in Settings → Display. The colours are the `--btn-bg`, `--btn-bg-hover` and `--btn-line` variables.
+- **Red Delete and Stop sharing:** every **Delete** button has a red background, white text and a bin icon, and **Stop sharing** in the select bar is red with white text.
+- **Select bar:** the bar uses the main window's background colour so its buttons stand out.
+- **Icon detail preview:** the preview fills the whole left column, so small icons are no longer tiny. On narrow screens it gets a fixed-height box of up to about 260 px.
+- **Layout fixes:** the Paste SVG window shrinks to fit its content with no gap at the bottom, and the icon detail row (Save changes, Trim outer whitespace, Crop to artwork, Keep square) stays on one line, wrapping only under 700 px.
+
 What's new in 0.7.0
 - **Full backup (.zip):** **Settings → Backup → Download full backup (.zip)** saves every icon file (all formats, in their collection folders), empty collections, your display settings and your share links in one ZIP. The file is built on the server without extra packages, so no rebuild beyond the usual update is needed.
 - **Full backup progress:** **Download full backup (.zip)** shows a progress bar with the number of icons added so far, and a **Cancel** button. This needs the updated server, so rebuild the container after updating.
@@ -103,7 +118,7 @@ icons/
 
 - Press `/` to search, and use the **×** button to clear.
 - Switch between **grid** (`G`) and **list** (`L`) view.
-- Click an icon to see details in the right-hand panel. Open the preview window for a larger view.
+- Click an icon to see details in the right-hand panel. Open the preview window for a larger view; it zooms up to 1000%, with preset buttons for 150, 200, 250, 500, 750 and 1000%.
 - Press `F` in the preview to favorite it.
 - See **Keyboard shortcuts** below for the full list.
 
@@ -111,11 +126,13 @@ icons/
 
 **Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
 
+In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
+
 ## Select several icons
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
-3. Use the bar to **move, delete, share or stop sharing** the selection. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
+3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
 4. Press `Esc` to leave select mode.
 
 ## Keyboard shortcuts
@@ -156,6 +173,7 @@ icons/
 
 - Drag files anywhere on the page to upload them.
 - Drag icons onto a collection in the sidebar to move them.
+- Mouse wheel over the preview window zooms in and out.
 
 ## Public share links
 
@@ -204,6 +222,10 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 - **Two columns in list view:** show list view in two columns on wider screens.
 - **Native JPEG XL:** show JPEG XL images directly in the browser instead of converting them on the server.
 
+## Information and support
+
+**Settings → Information** has a **Shortcuts** button (keyboard shortcuts) and a **User Guide** button, which open inside Icon Shelf. **Settings → Support** has a yellow **Buy me a coffee** button that opens https://buymeacoffee.com/billyj in a new tab.
+
 ## Performance settings
 
 - `ICON_SHELF_RESCAN_SECONDS` (default `300`, minimum `30`, `0` = off): how often the whole library is re-read as a safety net for changes made outside Icon Shelf. Icon Shelf's own uploads, moves, renames and deletes update instantly regardless. Lower it if you edit the icons folder by hand on a mount that doesn't report changes.
@@ -220,7 +242,6 @@ A page of icons loads many small images. Over plain HTTP the browser fetches abo
 ## Tips
 
 - AI files need to be PDF-compatible, and PSD files need "Maximize Compatibility" for previews to render.
-
   
 ## License
 Icon Shelf is released under the MIT License. See [LICENSE](LICENSE). The license file is also included in the Docker image at `/app/LICENSE`.
