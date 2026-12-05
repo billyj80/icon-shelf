@@ -1,6 +1,7 @@
 # Icon Shelf
 A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
 
+![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
 What's new in 0.9.0
