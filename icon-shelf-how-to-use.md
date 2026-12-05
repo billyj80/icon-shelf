@@ -44,7 +44,7 @@ In the ••• window you can also edit the SVG source. **Trim outer whitespac
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
-3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
+3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**. With two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** (one ZIP) and **Share** becomes **Share bundle** (one public link that downloads them as a ZIP).
 4. Press `Esc` to leave select mode.
 
 ## Keyboard shortcuts
@@ -94,6 +94,8 @@ In the right-hand panel, **Share** creates a public link (and opens the device s
 - Anyone with the link can view that one icon without signing in. Nothing else is exposed.
 - Tokens are random and unguessable. **Stop sharing**, or **Manage shared**, revokes them.
 - Links follow an icon when it is renamed or moved, and are removed when it is deleted.
+- For a shared icon, the switch in the top right corner of the right-hand preview swaps the icon for a **QR code** of its link and back.
+- A **ZIP bundle** (**Share bundle** in the right-hand panel) is listed first in **Shared** and in **Manage shared** with a bundle icon. Open it to copy the link, download the ZIP or stop sharing. The ZIP is built when the link is opened.
 - Stored in `icons/.icon-shelf-shares.json`.
 - For links to work outside your network, Icon Shelf itself must be reachable (reverse proxy / HTTPS).
 - Share links are unaffected by the password and 2FA.
