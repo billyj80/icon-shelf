@@ -30,7 +30,7 @@ icons/
 
 - Press `/` to search, and use the **×** button to clear.
 - Switch between **grid** (`G`) and **list** (`L`) view.
-- Click an icon to see details in the right-hand panel. Open the preview window for a larger view; it zooms up to 1000%, with preset buttons for 150, 200, 250, 500, 750 and 1000%.
+- Click an icon to see details in the right-hand panel. Open the preview window for a larger view; it zooms up to 1000%, with preset buttons for 150, 200, 250, 500, 750 and 1000%. When the icon is larger than the window, drag it with the mouse to move it; double-click recentres it.
 - Press `F` in the preview to favorite it.
 - See **Keyboard shortcuts** below for the full list.
 
@@ -44,7 +44,7 @@ In the ••• window you can also edit the SVG source. **Trim outer whitespac
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
-3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**. With two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** (one ZIP) and **Share** becomes **Share bundle** (one public link that downloads them as a ZIP).
+3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**. With two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** (one ZIP) and **Share** becomes **Share bundle (N)** (one public link that downloads them as a ZIP). Icons from different collections that share a file name get " (2)", " (3)" and so on added inside the ZIP.
 4. Press `Esc` to leave select mode.
 
 ## Keyboard shortcuts
@@ -85,7 +85,7 @@ In the ••• window you can also edit the SVG source. **Trim outer whitespac
 
 - Drag files anywhere on the page to upload them.
 - Drag icons onto a collection in the sidebar to move them.
-- Mouse wheel over the preview window zooms in and out.
+- Mouse wheel over the preview window zooms in and out. When the icon is larger than the window, drag it with the mouse to move it; double-click recentres it.
 
 ## Public share links
 
@@ -94,9 +94,13 @@ In the right-hand panel, **Share** creates a public link (and opens the device s
 - Anyone with the link can view that one icon without signing in. Nothing else is exposed.
 - Tokens are random and unguessable. **Stop sharing**, or **Manage shared**, revokes them.
 - Links follow an icon when it is renamed or moved, and are removed when it is deleted.
-- For a shared icon, the switch in the top right corner of the right-hand preview swaps the icon for a **QR code** of its link and back.
-- A **ZIP bundle** (**Share bundle** in the right-hand panel) is listed first in **Shared** and in **Manage shared** with a bundle icon. Open it to copy the link, download the ZIP or stop sharing. The ZIP is built when the link is opened.
-- Stored in `icons/.icon-shelf-shares.json`.
+- For a shared icon, the switch in the top right corner of the right-hand preview swaps the icon for a **QR code** of its link and back. The choice is remembered per browser. The QR code is made on the server, so rebuild the container after updating to 0.9.0 (it needs the `qrcode` package).
+- A **ZIP bundle** (**Share bundle (N)** in the right-hand panel) takes the full width of the panel, hides **Copy link**, creates one public link and copies it. Choosing the same set of icons again reuses the existing link.
+- Bundles are listed first in **Shared** and in **Manage shared**, with a bundle icon and the number of icons. Open one to see a QR code of the link, copy the link (shown in full, wrapped over several lines), download the ZIP or stop sharing. The window loads every icon in the bundle: it shows four rows and scrolls for the rest, with **+N more** under the grid. Thumbnails follow the theme, and **Force white** / **Force black** from the right-hand panel.
+- **Rename** (in the bundle window) gives a bundle your own name, which is also used as the ZIP's file name. Leave it empty to restore the default name.
+- The ZIP is built when the link is opened, so it follows renamed and moved icons and drops deleted ones. A bundle with no icons left is removed.
+- Bundles are stored in `icons/.icon-shelf-bundles.json`.
+- Single-icon links are stored in `icons/.icon-shelf-shares.json`.
 - For links to work outside your network, Icon Shelf itself must be reachable (reverse proxy / HTTPS).
 - Share links are unaffected by the password and 2FA.
 
@@ -123,9 +127,9 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 
 **Settings → Backup** offers two kinds of backup. Passwords and two-factor secrets are never included in either.
 
-- **Download full backup (.zip):** every icon file in its collection folder, empty collections, and your display settings, no-login-on-local-network setting and share links.
-- **Download settings backup (.json):** a small file with only the settings and share links.
-- **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings and share links are replaced by the backup's. Restoring a ZIP is limited to about 2 GB.
+- **Download full backup (.zip):** every icon file in its collection folder, empty collections, and your display settings, no-login-on-local-network setting, share links and ZIP bundles.
+- **Download settings backup (.json):** a small file with only the settings, share links and ZIP bundles.
+- **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings, share links and bundles are replaced by the backup's. Restoring a ZIP is limited to about 2 GB.
 
 ## Display settings
 
