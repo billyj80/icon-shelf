@@ -40,6 +40,48 @@ icons/
 
 In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
 
+Colour changes are covered in **Change icon colour** below.
+
+## Change icon colour
+
+Colour changes work on **SVG** icons only. The colour controls are hidden for other formats.
+
+**Read-only accounts** can use **Custom** (colour wheel, RGB, CMYK and HEX), **Black** and **White** too, but only as a preview. The label reads "Preview a colour (not saved).", **Save changes** is not shown, and the server never receives the change, so the icon file stays as it is. **Copy SVG** copies the recoloured source; **Download** still gives the original file. Closing the window or opening another icon discards the preview.
+
+### Show an icon in another colour (does not change the file)
+
+In the right-hand panel, the buttons above the preview change only how the icon is *shown*:
+
+- **✦ Smart:** single-colour icons show white on the dark theme and black on the light theme; coloured icons stay as they are.
+- **Original**, **Force white**, **Force black:** show the icon as it is, or all white, or all black.
+
+### Recolour the SVG file
+
+Open the ••• window. Under the large preview, **Custom**, **Black** and **White** rewrite the colours in the SVG source. The preview and the source update straight away (the preview ignores the main window's Force white / Force black setting), and nothing is stored until you press **Save changes**.
+
+- **Black** and **White** apply `#000000` or `#ffffff` at once and close the colour panel.
+- **Custom** opens the colour panel to the left of the preview (the window widens). Click **Custom** again to close it. The swatch on the button shows the current colour.
+- **Reset** (next to "Edit the icon colour.", shown after the first change) restores the source as it was when the window opened.
+
+### The custom colour panel
+
+| Control | What it does |
+|---|---|
+| **Colour wheel** | Click or drag to pick hue (angle) and saturation (distance from the centre). |
+| **Brightness** slider | 0–100%. The wheel darkens as you lower it. |
+| **RGB** (R, G, B) | Red, green and blue, each 0–255. |
+| **CMYK %** (C, M, Y, K) | Cyan, magenta, yellow and black, each 0–100%. A simple screen conversion, not an ICC print profile, so treat it as an approximation for print work. |
+| **HEX** | A colour such as `#3378ff`. The `#` is optional and short forms like `#37f` work. Nothing changes until the value is a valid colour. |
+
+All of these show the same colour. Change one and the others update. Values outside the range are clamped (for example 300 in a red box becomes 255).
+
+### What gets recoloured
+
+- Fills, strokes, gradient stops and other colours set as attributes, in `style` attributes or in `<style>` blocks all become the one chosen colour, so gradients become flat.
+- `none`, `transparent` and similar values are kept, masks and filters are left alone, and an icon with no fill at all gets the colour as its fill.
+- If the source is not valid SVG, a message says so and nothing changes.
+- The SVG source box grows to fill the window, so **Save changes**, **Trim outer whitespace** and **Crop to artwork** line up with the **Custom / Black / White** buttons.
+
 ## Select several icons
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
@@ -160,3 +202,17 @@ A page of icons loads many small images. Over plain HTTP the browser fetches abo
 ## Tips
 
 - AI files need to be PDF-compatible, and PSD files need "Maximize Compatibility" for previews to render.
+
+## User accounts and read-only access
+
+The administrator can give other people their own sign-in under **Settings → Users**.
+
+1. Type your administrator password at the top of the Users section. It is asked for on every change.
+2. Under **New account**, enter a username and a password of at least 12 characters.
+3. Leave **Read only (view icons only)** ticked to let that person look at icons without changing anything, or untick it for a standard account that can also add, edit, move, delete and share icons.
+4. For a read-only account, optionally tick **Only let this account see selected collections** and choose which collections it can open (subfolders are included).
+5. Press **Create account**.
+
+A read-only account limited to chosen collections only sees the icons in them; everything else is hidden and cannot be opened or downloaded. Use **Collections…** next to the account to change this.
+
+Read-only accounts can browse, search, preview, copy SVG and download icons, and can try colours on an SVG icon with **Custom**, **Black** and **White** as a preview that is never saved. They cannot upload, edit, rename, move, delete or share, and they do not see the Manage shared view or any public links. Standard accounts cannot open users, two-factor sign-in, access settings or backups. Use **Make read only / Allow editing**, **New password** or **Delete** next to an account to change it. Two-factor sign-in applies to the administrator account only.

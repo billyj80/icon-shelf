@@ -35,6 +35,8 @@ const SHARES_FILE = path.join(ICON_DIR, ".icon-shelf-shares.json");
 const BUNDLES_FILE = path.join(ICON_DIR, ".icon-shelf-bundles.json");
 const TRUSTED_FILE = path.join(ICON_DIR, ".icon-shelf-trusted.json");
 const SETTINGS_FILE = path.join(ICON_DIR, ".icon-shelf-settings.json");
+const USERS_FILE = path.join(ICON_DIR, ".icon-shelf-users.json");
+let users = []; // extra accounts made by the admin: { id, username, salt, hash, readOnly, collections, created }. collections: null = every collection, array = a read-only account may only see those collections (and their subfolders)
 let settings = { lanNoLogin: false }; // lanNoLogin: skip the sign-in screen for devices on the local network
 let shares = {}; // token -> icon path (relative to ICON_DIR)
 let bundles = {}; // token -> { files: [icon paths], created: ISO date } — public ZIP bundles of several icons
@@ -484,36 +486,115 @@ function isLanRequest(req) {
   if (PROXY_HEADERS.some(h => req.headers[h] !== undefined)) return false;
   return isLanAddress(req.socket.remoteAddress);
 }
-function startSession(req, res) {
+// ---- Extra user accounts (created by the admin in Settings → Users) ----
+// The account from ICON_SHELF_USERNAME / ICON_SHELF_PASSWORD is always the admin. Other accounts are either
+// "standard" (manage icons, nothing else) or "read only" (look at, search and download icons only).
+const MAX_USERS = 50;
+const scryptAsync = promisify(crypto.scrypt);
+async function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
+  const key = await scryptAsync(String(password), Buffer.from(salt, "hex"), 64);
+  return { salt, hash: key.toString("hex") };
+}
+let dummyCredential = null; // checked when a username does not exist, so a miss takes as long as a hit
+async function userPasswordMatches(user, password) {
+  const cred = user || (dummyCredential ||= await hashPassword(crypto.randomBytes(12).toString("hex")));
+  const { hash } = await hashPassword(password, cred.salt);
+  const a = Buffer.from(hash, "hex"), b = Buffer.from(cred.hash, "hex");
+  return Boolean(user) && a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const findUserByName = name => users.find(u => u.username.toLowerCase() === String(name || "").trim().toLowerCase());
+const publicUser = u => ({ id: u.id, username: u.username, readOnly: u.readOnly === true, collections: Array.isArray(u.collections) ? u.collections : null, created: u.created });
+// Which collections a read-only account may see: null = all of them. An empty list means none (never "all"), so a deleted collection can only ever narrow access.
+const allowedFor = u => (u.readOnly === true && Array.isArray(u.collections) ? u.collections : null);
+const inAllowed = (allowed, name) => allowed == null || allowed.some(c => name.startsWith(c + "/"));
+const canSee = (req, name) => inAllowed(req.allowed, name);
+// A collection folder is listed when it is allowed, inside an allowed one, or the parent of an allowed one (so the folder tree still has a root).
+const folderAllowed = (allowed, f) => allowed == null || allowed.some(c => f === c || f.startsWith(c + "/") || c.startsWith(f + "/"));
+function cleanCollectionList(input) {
+  if (input === null) return null;
+  if (!Array.isArray(input)) throw new Error("collections must be a list of collection names, or null for all collections.");
+  if (input.length > 500) throw new Error("Too many collections selected.");
+  const list = [...new Set(input.map(collectionName))];
+  if (!list.length) throw new Error("Choose at least one collection, or allow all collections.");
+  return list;
+}
+async function renameUserCollections(oldName, newName) {
+  let changed = false;
+  for (const u of users) {
+    if (!Array.isArray(u.collections)) continue;
+    const next = [...new Set(u.collections.map(c => c === oldName ? newName : c.startsWith(oldName + "/") ? newName + c.slice(oldName.length) : c))];
+    if (next.join("\n") !== u.collections.join("\n")) { u.collections = next; changed = true; }
+  }
+  if (changed) await saveUsers();
+}
+async function dropUserCollections(name) {
+  let changed = false;
+  for (const u of users) {
+    if (!Array.isArray(u.collections)) continue;
+    const next = u.collections.filter(c => c !== name && !c.startsWith(name + "/"));
+    if (next.length !== u.collections.length) { u.collections = next; changed = true; }
+  }
+  if (changed) await saveUsers();
+}
+async function loadUsers() {
+  try {
+    const parsed = JSON.parse(await fs.readFile(USERS_FILE, "utf8"));
+    if (Array.isArray(parsed?.users)) users = parsed.users.filter(u => u && typeof u.id === "string" && typeof u.username === "string" && typeof u.salt === "string" && typeof u.hash === "string");
+  } catch {}
+}
+let usersWrite = Promise.resolve();
+function saveUsers() {
+  const run = async () => {
+    const temp = `${USERS_FILE}.${process.pid}.tmp`;
+    await fs.writeFile(temp, JSON.stringify({ users }), { encoding: "utf8", mode: 0o600 });
+    await fs.rename(temp, USERS_FILE);
+  };
+  usersWrite = usersWrite.then(run, run);
+  return usersWrite;
+}
+function dropSessionsOf(userId) { for (const [token, sess] of sessions) if (sess.userId === userId) sessions.delete(token); }
+function startSession(req, res, identity = {}) {
   const token = crypto.randomBytes(32).toString("hex");
-  sessions.set(token, Date.now() + 7 * 24 * 60 * 60 * 1000);
+  sessions.set(token, { expires: Date.now() + 7 * 24 * 60 * 60 * 1000, userId: identity.userId || "" });
   res.append("Set-Cookie", `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800${secureCookie(req) ? "; Secure" : ""}`);
 }
 // App icon + manifest are public so the sign-in page can show them too
 app.get("/favicon.svg", (_req, res) => res.type("image/svg+xml").sendFile(path.join(PUBLIC_DIR, "favicon.svg")));
 app.get("/favicon.ico", (_req, res) => res.redirect(301, "/favicon.svg"));
 app.get("/manifest.webmanifest", (_req, res) => res.type("application/manifest+json").sendFile(path.join(PUBLIC_DIR, "manifest.webmanifest")));
-app.post("/api/login", (req, res) => {
-  if (!ACCESS_PASSWORD) return res.status(503).json({ error: "Password protection is not configured. Set ICON_SHELF_PASSWORD in docker-compose.yml and restart the container." });
-  const key = clientKey(req);
-  if (tooMany(key)) return res.status(429).json({ error: "Too many attempts. Please wait 15 minutes before trying again." });
-  // Evaluate both checks so timing never reveals which one failed.
-  const userOk = usernameMatches(req.body?.username), passOk = passwordMatches(req.body?.password);
-  if (!userOk || !passOk) { recordFailure(key); return res.status(401).json({ error: "Incorrect username or password. Please try again." }); }
-  if (twofa.enabled && isTrustedDevice(req)) {
+app.post("/api/login", async (req, res) => {
+  try {
+    if (!ACCESS_PASSWORD) return res.status(503).json({ error: "Password protection is not configured. Set ICON_SHELF_PASSWORD in docker-compose.yml and restart the container." });
+    const key = clientKey(req);
+    if (tooMany(key)) return res.status(429).json({ error: "Too many attempts. Please wait 15 minutes before trying again." });
+    // Evaluate both checks so timing never reveals which one failed.
+    const userOk = usernameMatches(req.body?.username), passOk = passwordMatches(req.body?.password);
+    if (!userOk || !passOk) {
+      // Not the admin: try the extra accounts. Always runs one scrypt, even for unknown names.
+      const account = findUserByName(req.body?.username);
+      if (await userPasswordMatches(account, req.body?.password)) {
+        loginAttempts.delete(key);
+        startSession(req, res, { userId: account.id });
+        return res.json({ ok: true, readOnly: account.readOnly === true });
+      }
+      recordFailure(key);
+      return res.status(401).json({ error: "Incorrect username or password. Please try again." });
+    }
+    if (twofa.enabled && isTrustedDevice(req)) {
+      loginAttempts.delete(key);
+      startSession(req, res);
+      return res.json({ ok: true, trusted: true });
+    }
+    if (twofa.enabled) {
+      for (const [id, c] of challenges) if (c.expires < Date.now()) challenges.delete(id);
+      const challenge = crypto.randomBytes(24).toString("hex");
+      challenges.set(challenge, { expires: Date.now() + 5 * 60 * 1000, tries: 0, trust: req.body?.trust === true });
+      return res.json({ twoFactor: true, challenge });
+    }
     loginAttempts.delete(key);
     startSession(req, res);
-    return res.json({ ok: true, trusted: true });
-  }
-  if (twofa.enabled) {
-    for (const [id, c] of challenges) if (c.expires < Date.now()) challenges.delete(id);
-    const challenge = crypto.randomBytes(24).toString("hex");
-    challenges.set(challenge, { expires: Date.now() + 5 * 60 * 1000, tries: 0, trust: req.body?.trust === true });
-    return res.json({ twoFactor: true, challenge });
-  }
-  loginAttempts.delete(key);
-  startSession(req, res);
-  res.json({ ok: true });
+    res.json({ ok: true });
+  } catch (error) { res.status(500).json({ error: error.message }); }
 });
 app.post("/api/login/2fa", async (req, res) => {
   try {
@@ -536,24 +617,52 @@ app.post("/api/logout", (req, res) => {
 });
 app.use((req, res, next) => {
   if (!ACCESS_PASSWORD) return res.status(503).send("Icon Shelf password protection is not configured. Set ICON_SHELF_PASSWORD in docker-compose.yml and restart the container.");
-  const token = getCookie(req, SESSION_COOKIE), expires = sessions.get(token);
-  if (expires && expires > Date.now()) { req.signedIn = true; return next(); }
+  const token = getCookie(req, SESSION_COOKIE), sess = sessions.get(token);
+  if (sess && sess.expires > Date.now()) {
+    if (!sess.userId) { req.signedIn = true; req.role = "admin"; req.username = ACCESS_USERNAME; return next(); }
+    // Look the account up on every request, so deleting it or changing its access takes effect immediately.
+    const account = users.find(u => u.id === sess.userId);
+    if (account) { req.signedIn = true; req.role = account.readOnly ? "viewer" : "user"; req.username = account.username; req.allowed = allowedFor(account); return next(); }
+  }
   if (token) sessions.delete(token);
-  if (settings.lanNoLogin && isLanRequest(req)) { req.viaLan = true; return next(); }
+  if (settings.lanNoLogin && isLanRequest(req)) { req.viaLan = true; req.role = "admin"; return next(); }
   if (req.path.startsWith("/api/")) return res.status(401).json({ error: "Please sign in to access Icon Shelf." });
   res.status(200).type("html").send(loginPage);
 });
+// ---- What each kind of account may do ----
+// admin    : everything (the ICON_SHELF_USERNAME account, and devices let in by "No login on local network")
+// user     : everything with icons and collections, but not users, two-factor, access settings or backups
+// viewer   : read only. GET requests plus the few POST requests that only read (ZIP download, titles, rescan)
+const ADMIN_ONLY = [/^\/api\/users(\/|$)/, /^\/api\/2fa(\/|$)/, /^\/api\/backup(\/|$)/];
+const VIEWER_POST_OK = new Set(["/api/icons-zip", "/api/icons/titles", "/api/icons/rescan"]);
+app.use((req, res, next) => {
+  const role = req.role || "admin";
+  if (role === "admin") return next();
+  let pathname = req.path;
+  try { pathname = decodeURIComponent(pathname); } catch {}
+  pathname = pathname.toLowerCase();
+  if (!pathname.startsWith("/api/")) return next();
+  if (ADMIN_ONLY.some(re => re.test(pathname)) || (pathname === "/api/settings" && req.method !== "GET"))
+    return res.status(403).json({ error: "Only the administrator can do that." });
+  if (role === "viewer" && req.method !== "GET" && req.method !== "HEAD" && !VIEWER_POST_OK.has(pathname))
+    return res.status(403).json({ error: "This account is read only." });
+  next();
+});
 // Serve the (large) app page pre-compressed: ~140 KB -> ~37 KB over the wire, rebuilt only when the file changes.
-let pageCache = null;
+const pageCaches = new Map(); // role -> compressed copies of the page
 async function servePage(req, res, next) {
   try {
     const file = path.join(PUBLIC_DIR, "index.html");
     const st = await fs.stat(file);
+    const role = req.role || "admin";
+    let pageCache = pageCaches.get(role);
     if (!pageCache || pageCache.mtime !== st.mtimeMs) {
-      const raw = await fs.readFile(file);
-      pageCache = { mtime: st.mtimeMs, raw, br: zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }), gz: zlib.gzipSync(raw, { level: 9 }), etag: `"${st.mtimeMs}-${st.size}"` };
+      let raw = await fs.readFile(file);
+      if (role !== "admin") raw = Buffer.from(raw.toString("utf8").replace("<body>", `<body class="role-${role}">`), "utf8");
+      pageCache = { mtime: st.mtimeMs, raw, br: zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }), gz: zlib.gzipSync(raw, { level: 9 }), etag: `"${st.mtimeMs}-${st.size}-${role}"` };
+      pageCaches.set(role, pageCache);
     }
-    res.set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ETag: pageCache.etag, Vary: "Accept-Encoding" });
+    res.set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache", ETag: pageCache.etag, Vary: "Accept-Encoding, Cookie" });
     if (req.headers["if-none-match"] === pageCache.etag) return res.status(304).end();
     const accept = req.headers["accept-encoding"] || "";
     if (/\bbr\b/.test(accept)) return res.set("Content-Encoding", "br").send(pageCache.br);
@@ -571,6 +680,66 @@ app.put("/api/settings", async (req, res) => {
     settings.lanNoLogin = req.body.lanNoLogin;
     await saveSettings();
     res.json({ lanNoLogin: settings.lanNoLogin });
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+app.get("/api/me", (req, res) => res.json({ role: req.role || "admin", username: req.username || ACCESS_USERNAME, readOnly: req.role === "viewer", collections: req.allowed || null }));
+// ---- User accounts (admin only; every change asks for the admin password again) ----
+function adminPasswordOk(req, res) {
+  const key = clientKey(req);
+  if (tooMany(key)) { res.status(429).json({ error: "Too many attempts. Please wait 15 minutes before trying again." }); return false; }
+  if (!passwordMatches(req.body?.adminPassword)) { recordFailure(key); res.status(401).json({ error: "Your administrator password is not correct." }); return false; }
+  return true;
+}
+function checkNewPassword(password) {
+  if (typeof password !== "string" || password.length < 12) return "The password must be at least 12 characters.";
+  if (password.length > 200) return "The password is too long (200 characters at most).";
+  return "";
+}
+app.get("/api/users", (_req, res) => res.json({ users: users.map(publicUser), max: MAX_USERS }));
+app.post("/api/users", async (req, res) => {
+  try {
+    if (!adminPasswordOk(req, res)) return;
+    const username = String(req.body?.username || "").trim();
+    if (!/^[A-Za-z0-9._@-]{3,32}$/.test(username)) return res.status(400).json({ error: "The username must be 3–32 characters: letters, numbers, dot, dash, underscore or @." });
+    if (username.toLowerCase() === ACCESS_USERNAME.toLowerCase() || findUserByName(username)) return res.status(409).json({ error: "That username is already taken." });
+    if (users.length >= MAX_USERS) return res.status(400).json({ error: `You can have up to ${MAX_USERS} extra accounts.` });
+    const problem = checkNewPassword(req.body?.password);
+    if (problem) return res.status(400).json({ error: problem });
+    const user = { id: crypto.randomBytes(8).toString("hex"), username, ...(await hashPassword(req.body.password)), readOnly: req.body?.readOnly === true, collections: req.body?.collections === undefined ? null : cleanCollectionList(req.body.collections), created: new Date().toISOString() };
+    users.push(user);
+    await saveUsers();
+    res.status(201).json({ user: publicUser(user) });
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+app.patch("/api/users/:id", async (req, res) => {
+  try {
+    if (!adminPasswordOk(req, res)) return;
+    const user = users.find(u => u.id === req.params.id);
+    if (!user) return res.status(404).json({ error: "That account no longer exists." });
+    if (req.body?.readOnly !== undefined) {
+      if (typeof req.body.readOnly !== "boolean") return res.status(400).json({ error: "readOnly must be true or false." });
+      user.readOnly = req.body.readOnly;
+    }
+    if (req.body?.collections !== undefined) user.collections = cleanCollectionList(req.body.collections);
+    if (req.body?.password !== undefined) {
+      const problem = checkNewPassword(req.body.password);
+      if (problem) return res.status(400).json({ error: problem });
+      Object.assign(user, await hashPassword(req.body.password));
+      dropSessionsOf(user.id); // a new password signs that account out everywhere
+    }
+    await saveUsers();
+    res.json({ user: publicUser(user) });
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+app.delete("/api/users/:id", async (req, res) => {
+  try {
+    if (!adminPasswordOk(req, res)) return;
+    const index = users.findIndex(u => u.id === req.params.id);
+    if (index < 0) return res.status(404).json({ error: "That account no longer exists." });
+    const [gone] = users.splice(index, 1);
+    dropSessionsOf(gone.id);
+    await saveUsers();
+    res.json({ ok: true });
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
 app.get("/api/2fa", (_req, res) => res.json({ enabled: twofa.enabled, recoveryRemaining: twofa.recovery.length, qrAvailable: Boolean(QRCode) }));
@@ -611,7 +780,8 @@ app.post("/api/2fa/disable", async (req, res) => {
     res.json({ enabled: false });
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
-app.get("/api/shares", (_req, res) => {
+app.get("/api/shares", (req, res) => {
+  if (req.role === "viewer") return res.json({ shares: {}, bundles: [] }); // read-only accounts never see the public links
   const byIcon = {};
   for (const [token, name] of Object.entries(shares)) byIcon[name] = token;
   const list = Object.entries(bundles).map(([token, b]) => ({ token, files: b.files, created: b.created, name: b.name || "" })).sort((a, b) => String(b.created).localeCompare(String(a.created)));
@@ -622,6 +792,7 @@ app.post("/api/icons-zip", async (req, res) => {
   try {
     const files = Array.isArray(req.body?.files) ? [...new Set(req.body.files.map(iconPath))] : [];
     if (!files.length) throw new Error("No icons were selected.");
+    if (files.some(f => !canSee(req, f))) return res.status(403).json({ error: "You do not have access to some of the selected icons." });
     const entries = await zipEntriesFor(files);
     if (!entries.length) return res.status(404).json({ error: "None of the selected icons exist any more." });
     await streamIconZip(res, entries, bundleZipName({ name: cleanBundleName(req.body?.name) }));
@@ -865,15 +1036,17 @@ function errorStatus(error) {
 app.get("/api/icons", async (req, res) => {
   try {
     const withTitles = req.query.includeTitles === "1";
-    const key = withTitles ? "t" : "n";
+    const key = (withTitles ? "t" : "n") + (req.allowed ? "|" + req.allowed.join("\n") : ""); // restricted accounts get their own cached copy
     let entry = listCache.get(key);
     if (!entry) {
-      const files = iconIndex.files.map(item => item.name);
+      const items = req.allowed ? iconIndex.files.filter(item => inAllowed(req.allowed, item.name)) : iconIndex.files;
+      const files = items.map(item => item.name);
       const folders = [...new Set(files.map(f => f.includes("/") ? f.slice(0, f.lastIndexOf("/")) : ""))].sort();
       const versions = {}, sizes = {};
-      for (const item of iconIndex.files) { versions[item.name] = Math.round(item.mtimeMs || 0); sizes[item.name] = item.size || 0; }
-      const titles = withTitles ? Object.fromEntries(iconIndex.files.filter(item => item.title).map(item => [item.name, item.title])) : undefined;
-      const raw = Buffer.from(JSON.stringify({ files, folders, collections: iconIndex.collections || [], versions, sizes, ...(titles ? { titles } : {}) }));
+      for (const item of items) { versions[item.name] = Math.round(item.mtimeMs || 0); sizes[item.name] = item.size || 0; }
+      const titles = withTitles ? Object.fromEntries(items.filter(item => item.title).map(item => [item.name, item.title])) : undefined;
+      const collections = (iconIndex.collections || []).filter(f => folderAllowed(req.allowed, f));
+      const raw = Buffer.from(JSON.stringify({ files, folders, collections, versions, sizes, ...(titles ? { titles } : {}) }));
       entry = { raw, gz: raw.length > 1024 ? zlib.gzipSync(raw) : null };
       listCache.set(key, entry);
     }
@@ -885,7 +1058,7 @@ app.get("/api/icons", async (req, res) => {
 
 
 // Force an immediate full re-scan of the icons folder (used by the Refresh button) and report what changed on disk.
-app.post("/api/icons/rescan", async (_req, res) => {
+app.post("/api/icons/rescan", async (req, res) => {
   try {
     const before = new Map(iconIndex.files.map(item => [item.name, `${item.size}:${item.mtimeMs}`]));
     const foldersBefore = new Set(iconIndex.collections || []);
@@ -899,6 +1072,7 @@ app.post("/api/icons/rescan", async (_req, res) => {
     }
     for (const name of before.keys()) if (!seen.has(name)) removed++;
     const folders = (iconIndex.collections || []).filter(c => !foldersBefore.has(c)).length + [...foldersBefore].filter(c => !(iconIndex.collections || []).includes(c)).length;
+    if (req.allowed) return res.set("Cache-Control", "no-store").json({ ok: true, added: 0, changed: 0, removed: 0, folders: 0, total: iconIndex.files.filter(item => inAllowed(req.allowed, item.name)).length }); // restricted accounts learn nothing about hidden icons
     res.set("Cache-Control", "no-store").json({ ok: true, added, changed, removed, folders, total: iconIndex.files.length });
   } catch (error) { res.status(500).json({ error: error.message }); }
 });
@@ -908,6 +1082,7 @@ function collectionName(input) {
   const name = (Array.isArray(input) ? input.join("/") : String(input ?? "")).trim().replaceAll("\\", "/");
   const parts = name.split("/");
   if (!name || name.length > 180 || parts.some(part => !part.trim() || part === "." || part === ".." || part.length > 80 || /[\0]/.test(part))) throw new Error("Enter a valid folder path (up to 180 characters; each level up to 80 characters).");
+  if (parts[0].toLowerCase().startsWith(".icon-shelf-")) throw new Error("That name is reserved by Icon Shelf.");
   return parts.join("/");
 }
 async function walkDirectories(dir, prefix = "") {
@@ -938,7 +1113,7 @@ app.put("/api/collections/{*folderpath}", async (req, res) => {
     const oldName = collectionName(req.params.folderpath), newName = collectionName(req.body?.name);
     if (!(await folderExists(oldName))) throw new Error("Collection not found.");
     if (oldName !== newName && await folderExists(newName)) throw new Error("A collection with that name already exists.");
-    if (oldName !== newName) { await fs.rename(path.join(ICON_DIR, oldName), path.join(ICON_DIR, newName)); await renameShares(oldName, newName); }
+    if (oldName !== newName) { await fs.rename(path.join(ICON_DIR, oldName), path.join(ICON_DIR, newName)); await renameShares(oldName, newName); await renameUserCollections(oldName, newName); }
     await refreshIconIndex();
     res.json({ name: newName });
   } catch (error) { res.status(error.code === "ENOENT" ? 404 : 400).json({ error: error.message }); }
@@ -962,6 +1137,7 @@ app.delete("/api/collections/{*folderpath}", async (req, res) => {
       await renameShares(`${name}/${rel}`, targetName);
     }
     await fs.rm(folder, { recursive: true, force: true });
+    await dropUserCollections(name);
     await refreshIconIndex();
     res.status(204).end();
   } catch (error) { res.status(error.code === "ENOENT" ? 404 : 400).json({ error: error.message }); }
@@ -1293,6 +1469,7 @@ const PREVIEW_EXTS = new Set([".eps", ".ai", ".psd", ".jxl"]);
 app.get("/api/icons-preview/{*filepath}", async (req, res) => {
   try {
     const name = iconPath(req.params.filepath), ext = path.extname(name).toLowerCase();
+    if (!canSee(req, name)) return res.status(404).json({ error: "Icon not found." });
     if (!PREVIEW_EXTS.has(ext)) return res.redirect(`/api/icons/${name.split("/").map(encodeURIComponent).join("/")}`);
     const abs = absolute(name), st = await fs.stat(abs), variant = req.query.size === "thumb" ? "thumb" : "full";
     const key = previewKey(name, st, variant), etag = `"${key}"`;
@@ -1311,7 +1488,9 @@ app.get("/api/icons-preview/{*filepath}", async (req, res) => {
 });
 app.get("/api/icon-info/{*filepath}", async (req, res) => {
   try {
-    const name = iconPath(req.params.filepath), stat = await fs.stat(absolute(name));
+    const name = iconPath(req.params.filepath);
+    if (!canSee(req, name)) return res.status(404).json({ error: "Icon not found." });
+    const stat = await fs.stat(absolute(name));
     const info = { name, size: stat.size, updatedAt: stat.mtime.toISOString(), format: (RASTER[path.extname(name).toLowerCase()]?.label || path.extname(name).slice(1).toUpperCase()) };
     const raster = RASTER[path.extname(name).toLowerCase()];
     if (raster) {
@@ -1330,6 +1509,7 @@ app.get("/api/icon-info/{*filepath}", async (req, res) => {
 app.get("/api/icons/{*filepath}", async (req, res) => {
   try {
     const name = iconPath(req.params.filepath), ext = path.extname(name).toLowerCase();
+    if (!canSee(req, name)) return res.status(404).json({ error: "Icon not found." });
     if (DOWNLOAD_ONLY.has(ext)) { res.type(downloadType(ext)).set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`).send(await fs.readFile(absolute(name))); return; }
     res.type(mimeFor(ext)).set("Cache-Control", req.query.v ? "private, max-age=31536000, immutable" : "private, max-age=600").send(await fs.readFile(absolute(name)));
   } catch (error) { res.status(errorStatus(error)).json({ error: error.message }); }
@@ -1337,13 +1517,14 @@ app.get("/api/icons/{*filepath}", async (req, res) => {
 app.post("/api/icons/titles", async (req, res) => {
   try {
     const requested = Array.isArray(req.body?.files) ? new Set(req.body.files.map(svgPath)) : null;
-    const titles = Object.fromEntries(iconIndex.files.filter(item => item.title && (!requested || requested.has(item.name))).map(item => [item.name, item.title]));
+    const titles = Object.fromEntries(iconIndex.files.filter(item => item.title && inAllowed(req.allowed, item.name) && (!requested || requested.has(item.name))).map(item => [item.name, item.title]));
     res.json({ titles });
   } catch (error) { res.status(400).json({ error: error.message }); }
 });
 app.get("/api/icons-source/{*filepath}", async (req, res) => {
   try {
     const name = svgPath(req.params.filepath);
+    if (!canSee(req, name)) return res.status(404).json({ error: "Icon not found." });
     res.json({ name, svg: await fs.readFile(absolute(name), "utf8") });
   } catch (error) { res.status(errorStatus(error)).json({ error: error.message }); }
 });
@@ -1449,6 +1630,7 @@ await loadBundles();
 await loadTrusted();
 await loadTwofa();
 await loadSettings();
+await loadUsers();
 pruneCache(); setInterval(pruneCache, 60 * 60 * 1000).unref();
 const hasCachedIndex = await loadCachedIndex();
 if (!hasCachedIndex) await refreshIconIndex();

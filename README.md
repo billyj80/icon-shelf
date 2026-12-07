@@ -1,8 +1,23 @@
 # Icon Shelf
 A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
 
+![Icon Shelf 1.0.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/1.0.0_ce.png)
+![Icon Shelf 1.0.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/1.0.0_ua.png)
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
+
+What's new in 1.0.0
+- **Edit icon colour:** in the ••• window, **Custom**, **Black** and **White** under the large preview recolour an SVG icon. **Custom** opens a colour panel with a **colour wheel**, a brightness slider and **RGB** (0–255), **CMYK** (0–100%) and **HEX** boxes that stay in step with each other. The preview and the SVG source change straight away, **Save changes** keeps the result and **Reset** undoes it before saving. Every colour in the icon becomes the one chosen colour, so gradients become flat. See **Change icon colour** in the guide below.
+- **Colour preview for read-only accounts:** read-only accounts now get **Custom** (colour wheel, **RGB**, **CMYK**, **HEX**), **Black** and **White** in the icon window. Everything is preview only: nothing can be saved, and the icon file is not changed.
+- **Smart colour button:** above **Original**, **Force white** and **Force black** in the right-hand panel, **✦ Smart** shows single-colour icons white on the dark theme and black on the light theme, and leaves coloured icons as they are. Like the other three it only changes how the icon is shown, not the file.
+- **Icon window layout:** the SVG source box now grows to fill the empty space, so **Save changes**, **Trim outer whitespace** and **Crop to artwork** sit level with **Custom**, **Black** and **White**. The box can no longer be resized by dragging its corner.
+- **User accounts:** the administrator (the `ICON_SHELF_USERNAME` / `ICON_SHELF_PASSWORD` account) can now create more accounts in **Settings → Users**. Each account has its own username and password and signs in on the normal sign-in screen.
+- **Read only option:** tick **Read only (view icons only)** when creating an account (it is on by default). A read-only account can browse, search, preview, copy SVG and download icons (including as a ZIP) and use favourites and recently viewed in its own browser. It cannot add, edit, rename, move, delete or share anything, cannot see public share links, and has no access to settings other than display options and sign out. The page hides those controls, and the server also refuses the requests, so a read-only account cannot get around it.
+- **Limit a read-only account to certain collections:** when creating a read-only account, tick **Only let this account see selected collections** and choose them (ticking a collection includes its subfolders). The account then only sees, opens and downloads icons in those collections; everything else is hidden. Change it later with **Collections…** next to the account. Renaming a collection keeps the access; deleting it removes it, and an account whose collections are all gone sees nothing (never everything).
+- **Standard accounts:** an account without the Read only tick can manage icons and collections (add, edit, move, delete, share) but not users, two-factor sign-in, **No login on local network** or backups. Those stay administrator-only.
+- **Managing accounts:** use **Make read only / Allow editing**, **New password** and **Delete**. Changes take effect immediately: deleting an account or changing its password signs it out, and switching an account to read only applies on its next click. Every change asks for the administrator password again.
+- **Passwords:** at least 12 characters, stored only as salted scrypt hashes in `icons/.icon-shelf-users.json` (up to 50 accounts). Accounts are not included in backups, and share links, 2FA and "No login on local network" behave as before. Two-factor sign-in applies to the administrator account only.
+- **Locked out of the administrator?** The administrator password still comes from `ICON_SHELF_PASSWORD`. To remove all extra accounts, stop the container and delete `icons/.icon-shelf-users.json`.
 
 What's new in 0.9.0
 - **Download all (zip):** with two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** and saves the icons as one ZIP. Icons from different collections that share a file name get " (2)", " (3)" added inside the ZIP.
@@ -139,6 +154,48 @@ icons/
 **Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
 
 In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
+
+Colour changes are covered in **Change icon colour** below.
+
+## Change icon colour
+
+Colour changes work on **SVG** icons only. The colour controls are hidden for other formats.
+
+**Read-only accounts** can use **Custom** (colour wheel, RGB, CMYK and HEX), **Black** and **White** too, but only as a preview. The label reads "Preview a colour (not saved).", **Save changes** is not shown, and the server never receives the change, so the icon file stays as it is. **Copy SVG** copies the recoloured source; **Download** still gives the original file. Closing the window or opening another icon discards the preview.
+
+### Show an icon in another colour (does not change the file)
+
+In the right-hand panel, the buttons above the preview change only how the icon is *shown*:
+
+- **✦ Smart:** single-colour icons show white on the dark theme and black on the light theme; coloured icons stay as they are.
+- **Original**, **Force white**, **Force black:** show the icon as it is, or all white, or all black.
+
+### Recolour the SVG file
+
+Open the ••• window. Under the large preview, **Custom**, **Black** and **White** rewrite the colours in the SVG source. The preview and the source update straight away (the preview ignores the main window's Force white / Force black setting), and nothing is stored until you press **Save changes**.
+
+- **Black** and **White** apply `#000000` or `#ffffff` at once and close the colour panel.
+- **Custom** opens the colour panel to the left of the preview (the window widens). Click **Custom** again to close it. The swatch on the button shows the current colour.
+- **Reset** (next to "Edit the icon colour.", shown after the first change) restores the source as it was when the window opened.
+
+### The custom colour panel
+
+| Control | What it does |
+|---|---|
+| **Colour wheel** | Click or drag to pick hue (angle) and saturation (distance from the centre). |
+| **Brightness** slider | 0–100%. The wheel darkens as you lower it. |
+| **RGB** (R, G, B) | Red, green and blue, each 0–255. |
+| **CMYK %** (C, M, Y, K) | Cyan, magenta, yellow and black, each 0–100%. A simple screen conversion, not an ICC print profile, so treat it as an approximation for print work. |
+| **HEX** | A colour such as `#3378ff`. The `#` is optional and short forms like `#37f` work. Nothing changes until the value is a valid colour. |
+
+All of these show the same colour. Change one and the others update. Values outside the range are clamped (for example 300 in a red box becomes 255).
+
+### What gets recoloured
+
+- Fills, strokes, gradient stops and other colours set as attributes, in `style` attributes or in `<style>` blocks all become the one chosen colour, so gradients become flat.
+- `none`, `transparent` and similar values are kept, masks and filters are left alone, and an icon with no fill at all gets the colour as its fill.
+- If the source is not valid SVG, a message says so and nothing changes.
+- The SVG source box grows to fill the window, so **Save changes**, **Trim outer whitespace** and **Crop to artwork** line up with the **Custom / Black / White** buttons.
 
 ## Select several icons
 
