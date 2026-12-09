@@ -152,7 +152,8 @@ const NCMP=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"}).compar
 let renderLimit=120, renderObserver=null;
 let pending=null, selectMode=false, picked=new Set(), lastPickedName="", formats=new Set();
 const FORMAT_ORDER=["SVG","PNG","JPEG","WebP","JPEG XL","ICO","EPS","AI","PSD","XML"],FORMAT_BY_EXT={svg:"SVG",png:"PNG",jpg:"JPEG",jpeg:"JPEG",webp:"WebP",jxl:"JPEG XL",ico:"ICO",eps:"EPS",ai:"AI",psd:"PSD",xml:"XML"};
-const fmtOf=n=>FORMAT_BY_EXT[n.split(".").pop().toLowerCase()]||"Other";
+const _fmtMemo=new Map();
+const fmtOf=n=>{let f=_fmtMemo.get(n);if(f===undefined){f=FORMAT_BY_EXT[n.split(".").pop().toLowerCase()]||"Other";if(_fmtMemo.size>200000)_fmtMemo.clear();_fmtMemo.set(n,f)}return f};
 /* Internal ids ("All", "Unsorted", "Other", category names) stay English; these turn them into display labels. */
 const fmtLabel=f=>f==="Other"?T("formats.unknown"):f;
 const CATEGORY_KEYS={All:"all",Other:"other",Arrows:"arrows",Interface:"interface",Files:"files",Media:"media",Communication:"communication",Commerce:"commerce",Devices:"devices",Maps:"maps"};
@@ -189,7 +190,9 @@ const categoryRules=[
  ["Devices",/(laptop|desktop|mobile|monitor|tablet|keyboard|mouse|printer|wifi|bluetooth)/i],
  ["Maps",/(map|pin|location|globe|compass|navigation)/i]
 ];
-function categoryOf(name){const folder=name.includes("/")?name.slice(0,name.lastIndexOf("/")).split("/").pop():"";const stem=name.split("/").pop().replace(/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl|xml)$/i,"");const hay=(folder+" "+stem).replace(/[-_]/g," ");for(const [label,re] of categoryRules)if(re.test(hay))return label;return folder?titleCase(folder):"Other"}
+const _catMemo=new Map();
+function categoryOf(name){let c=_catMemo.get(name);if(c===undefined){c=categoryOfRaw(name);if(_catMemo.size>200000)_catMemo.clear();_catMemo.set(name,c)}return c}
+function categoryOfRaw(name){const folder=name.includes("/")?name.slice(0,name.lastIndexOf("/")).split("/").pop():"";const stem=name.split("/").pop().replace(/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl|xml)$/i,"");const hay=(folder+" "+stem).replace(/[-_]/g," ");for(const [label,re] of categoryRules)if(re.test(hay))return label;return folder?titleCase(folder):"Other"}
 function titleCase(s){return s.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function encode(s){return s.split("/").map(encodeURIComponent).join("/")}
@@ -268,28 +271,36 @@ async function renameCollection(oldName){const name=((await uiPrompt(T("collecti
 async function deleteCollection(name){if(!await uiConfirm(T("collections.deleteMessage"),{title:T("collections.deleteTitle",{name}),ok:T("common.delete"),danger:true}))return;const prog=uiProgress(T("collections.deleting"));try{await api(`/api/collections/${encode(name)}`,{method:"DELETE"});if(mode==="collection"&&collection===name)setMode("all");await load();renderCollectionManager();toast(T("collections.deleted"))}catch(e){toast(e.message)}finally{await prog.close()}}
 function inCol(n,c){return c==="Unsorted"?!n.includes("/"):n.startsWith(c+"/")}
 function inColDirect(n,c){return c==="Unsorted"?!n.includes("/"):(n.startsWith(c+"/")&&!n.slice(c.length+1).includes("/"))}
-function inScopeCol(n){return colPick.size?[...colPick].some(c=>inColDirect(n,c)):inCol(n,collection)}
-function baseList(){let list=[...all];if(mode==="fav")list=list.filter(n=>favs.includes(n));else if(mode==="shared")list=list.filter(n=>!!shareMap[n]);else if(mode==="recent")list=recent.filter(n=>all.includes(n));else if(mode==="collection")list=list.filter(inScopeCol);const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(n=>n.toLowerCase().includes(q)||(svgTitles[n]||"").toLowerCase().includes(q));if(formats.size)list=list.filter(n=>formats.has(fmtOf(n)));if(category!=="All")list=list.filter(n=>categoryOf(n)===category);const byName=NCMP,sv=$("#sort").value;
+function inScopeCol(n){if(colPick.size){for(const c of colPick)if(inColDirect(n,c))return true;return false}return inCol(n,collection)}
+let _favRef=null,_favLen=-1,_favSet=null;
+function favSet(){if(_favRef!==favs||_favLen!==favs.length){_favRef=favs;_favLen=favs.length;_favSet=new Set(favs)}return _favSet}
+/* The library sorted by name once per change, instead of re-sorting thousands of names on every keystroke or filter click. */
+let _sortRef=null,_sortLen=-1,_sortedAll=null;
+function sortedByName(){if(_sortRef!==all||_sortLen!==all.length){_sortRef=all;_sortLen=all.length;_sortedAll=[...all].sort(NCMP)}return _sortedAll}
+function baseList(){const presorted=!["recent","nameDesc","modified","sizeDesc","format","favs"].includes($("#sort").value);let list=[...(presorted?sortedByName():all)];if(mode==="fav"){const fv=favSet();list=list.filter(n=>fv.has(n))}else if(mode==="shared")list=list.filter(n=>!!shareMap[n]);else if(mode==="recent")list=recent.filter(n=>all.includes(n));else if(mode==="collection")list=list.filter(inScopeCol);const q=$("#search").value.trim().toLowerCase();if(q)list=list.filter(n=>n.toLowerCase().includes(q)||(svgTitles[n]||"").toLowerCase().includes(q));if(formats.size)list=list.filter(n=>formats.has(fmtOf(n)));if(category!=="All")list=list.filter(n=>categoryOf(n)===category);const byName=NCMP,sv=$("#sort").value;
 if(sv==="recent"){const pos=new Map(all.map((n,i)=>[n,i]));list.sort((a,b)=>pos.get(b)-pos.get(a))}
 else if(sv==="nameDesc")list.sort((a,b)=>byName(b,a));
 else if(sv==="modified")list.sort((a,b)=>(iconVer[b]||0)-(iconVer[a]||0)||byName(a,b));
 else if(sv==="sizeDesc")list.sort((a,b)=>(iconBytes[b]||0)-(iconBytes[a]||0)||byName(a,b));
 else if(sv==="format"){const f=new Map(list.map(n=>[n,fmtOf(n)]));list.sort((a,b)=>f.get(a).localeCompare(f.get(b))||byName(a,b))}
 else if(sv==="favs"){const fs=new Set(favs);list.sort((a,b)=>(fs.has(b)-fs.has(a))||byName(a,b))}
-else list.sort(byName);
+else if(mode==="recent")list.sort(byName);
 return list}
-function renderCategories(list){const cats=["All",...new Set(list.map(categoryOf))].sort((a,b)=>a==="All"?-1:a.localeCompare(b));if(!cats.includes(category))category="All";$("#categories").innerHTML=cats.map(c=>`<button class="chip ${category===c?"active":""}" data-category="${esc(c)}">${esc(catLabel(c))}</button>`).join("");document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{category=b.dataset.category;resetRenderLimit();render()})}
+let _catsHtml="";
+function renderCategories(list){const cats=["All",...new Set(list.map(categoryOf))].sort((a,b)=>a==="All"?-1:a.localeCompare(b));if(!cats.includes(category))category="All";const html=cats.map(c=>`<button class="chip ${category===c?"active":""}" data-category="${esc(c)}">${esc(catLabel(c))}</button>`).join("");if(html===_catsHtml&&$("#categories").childElementCount)return;_catsHtml=html;$("#categories").innerHTML=html;document.querySelectorAll("[data-category]").forEach(b=>b.onclick=()=>{category=b.dataset.category;resetRenderLimit();render()})}
 $("#formats").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.formatAll)formats.clear();else if(b.dataset.format){const f=b.dataset.format;if(formats.has(f))formats.delete(f);else formats.add(f)}
  resetRenderLimit();render();
 });
 $("#collectionFilter").onchange=e=>{const v=e.target.value;if(v)openCollection(v);else setMode("all")};
-function card(n){const name=n.split("/").pop().replace(/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl|xml)$/i,""),displayName=showSvgTitles&&svgTitles[n]?svgTitles[n]:titleCase(name),fav=favs.includes(n);const previewSrc=previewUrl(n,"thumb");const isPicked=picked.has(n);return `<article class="card ${selected===n?"selected":""} ${isPicked?"picked":""}" data-open="${esc(n)}" draggable="true"><span class="pick" data-pick role="checkbox" aria-checked="${isPicked}" aria-label="${Ta("library.selectIcon",{name})}" title="${Ta("common.select")}"></span><div class="preview"><img loading="lazy" decoding="async" src="${previewSrc}" alt="${esc(name)}"></div><div class="filename" title="${esc(showSvgTitles&&svgTitles[n]?svgTitles[n]:n)}">${esc(displayName)}</div><div class="meta">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):T("common.unsorted"))}</div><button class="star ${fav?"on":""}" data-fav="${esc(n)}" title="${Ta("library.toggleFavorite")}">${`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.48 0 .91.28 1.12.72l2.18 4.57c.2.42.6.7 1.06.77l5.02.73c1.02.15 1.43 1.4.69 2.12l-3.63 3.54c-.34.33-.49.81-.41 1.27l.86 5c.18 1.02-.89 1.8-1.81 1.32l-4.49-2.36a1.3 1.3 0 0 0-1.22 0l-4.49 2.36c-.92.48-1.99-.3-1.81-1.32l.86-5c.08-.46-.07-.94-.41-1.27l-3.63-3.54c-.74-.72-.33-1.97.69-2.12l5.02-.73c.46-.07.86-.35 1.06-.77l2.18-4.57c.21-.44.64-.72 1.12-.72Z"/></svg>`}</button></article>`}
+function card(n){const name=n.split("/").pop().replace(/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl|xml)$/i,""),displayName=showSvgTitles&&svgTitles[n]?svgTitles[n]:titleCase(name),fav=favSet().has(n);const previewSrc=previewUrl(n,"thumb");const isPicked=picked.has(n);return `<article class="card ${selected===n?"selected":""} ${isPicked?"picked":""}" data-open="${esc(n)}" draggable="true"><span class="pick" data-pick role="checkbox" aria-checked="${isPicked}" aria-label="${Ta("library.selectIcon",{name})}" title="${Ta("common.select")}"></span><div class="preview"><img loading="lazy" decoding="async" src="${previewSrc}" alt="${esc(name)}"></div><div class="filename" title="${esc(showSvgTitles&&svgTitles[n]?svgTitles[n]:n)}">${esc(displayName)}</div><div class="meta">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):T("common.unsorted"))}</div><button class="star ${fav?"on":""}" data-fav="${esc(n)}" title="${Ta("library.toggleFavorite")}">${`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.8c.48 0 .91.28 1.12.72l2.18 4.57c.2.42.6.7 1.06.77l5.02.73c1.02.15 1.43 1.4.69 2.12l-3.63 3.54c-.34.33-.49.81-.41 1.27l.86 5c.18 1.02-.89 1.8-1.81 1.32l-4.49-2.36a1.3 1.3 0 0 0-1.22 0l-4.49 2.36c-.92.48-1.99-.3-1.81-1.32l.86-5c.08-.46-.07-.94-.41-1.27l-3.63-3.54c-.74-.72-.33-1.97.69-2.12l5.02-.73c.46-.07.86-.35 1.06-.77l2.18-4.57c.21-.44.64-.72 1.12-.72Z"/></svg>`}</button></article>`}
+let _fmtHtml="";
 function renderFormats(scope){
  const counts={};for(const n of scope){const f=fmtOf(n);counts[f]=(counts[f]||0)+1}
  const present=FORMAT_ORDER.filter(f=>counts[f]).concat(Object.keys(counts).filter(f=>!FORMAT_ORDER.includes(f)));
- $("#formats").innerHTML=`<button class="chip ${formats.size?"":"active"}" data-format-all="1">${Th("library.allFormats")}</button>`+present.map(f=>`<button class="chip ${formats.has(f)?"active":""}" data-format="${esc(f)}">${esc(fmtLabel(f))} <span class="chip-count">${counts[f]}</span></button>`).join("");
+ const fhtml=`<button class="chip ${formats.size?"":"active"}" data-format-all="1">${Th("library.allFormats")}</button>`+present.map(f=>`<button class="chip ${formats.has(f)?"active":""}" data-format="${esc(f)}">${esc(fmtLabel(f))} <span class="chip-count">${counts[f]}</span></button>`).join("");
+ if(fhtml!==_fmtHtml||!$("#formats").childElementCount){_fmtHtml=fhtml;$("#formats").innerHTML=fhtml}
  $(".fmt-group").hidden=present.length<2&&!formats.size;
 }
 function renderCollectionFilter(){
@@ -916,7 +927,7 @@ $("#binSelectAll").onclick=()=>{binPick=binPick.size===binItems.length?new Set()
 $("#binNav").onclick=async()=>{binPick=new Set();renderBin();$("#binDialog").showModal();await refreshBin();renderBin()};
 $("#closeBin").onclick=()=>$("#binDialog").close();
 const binPost=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
-$("#binRestore").onclick=async()=>{const ids=[...binPick];if(!ids.length)return;try{const r=await binPost("/api/bin/restore",{ids});binPick=new Set();await load();await refreshBin();renderBin();toast(T("bin.restored",{count:r.restored.length}))}catch(e){toast(e.message)}};
+$("#binRestore").onclick=async()=>{const ids=[...binPick];if(!ids.length)return;try{const r=await binPost("/api/bin/restore",{ids});binPick=new Set();await Promise.all([load(),refreshBin()]);renderBin();toast(T("bin.restored",{count:r.restored.length}))}catch(e){toast(e.message)}};
 $("#binDeleteForever").onclick=async()=>{const ids=[...binPick];if(!ids.length||!await uiConfirm(T("bin.deleteForeverMessage"),{title:T("bin.deleteForeverTitle",{count:ids.length}),ok:T("bin.deleteForever"),danger:true}))return;try{await binPost("/api/bin/delete",{ids});binPick=new Set();await refreshBin();renderBin();toast(T("bin.deletedForever"))}catch(e){toast(e.message)}};
 $("#binEmpty").onclick=async()=>{if(!binItems.length||!await uiConfirm(T("bin.emptyMessage"),{title:T("bin.emptyTitle"),ok:T("bin.emptyBin"),danger:true}))return;try{await binPost("/api/bin/delete",{all:true});binPick=new Set();await refreshBin();renderBin();toast(T("bin.emptied"))}catch(e){toast(e.message)}};
 function fillBinSelect(){const sel=$("#binDaysSelect");if(!sel)return;sel.innerHTML=[0,7,14,30,60,90,-1].map(v=>`<option value="${v}">${esc(v===0?T("settings.binOff"):v<0?T("settings.binKeep"):T("settings.binAfter",{count:v}))}</option>`).join("");sel.value=String(binDays)}

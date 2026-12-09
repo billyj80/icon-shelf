@@ -160,6 +160,27 @@ async function renameShares(oldName, newName) {
   }
   if (bundleChanged) await saveBundles();
 }
+// Run fn over items with a bounded number of operations in flight (much faster than one at a time, especially on network volumes).
+async function pmap(items, fn, limit = 16) {
+  const out = new Array(items.length); let next = 0;
+  const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); } };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+// Our own changes already update the index incrementally, so the folder watcher can skip the full re-scan they would trigger.
+// (The periodic safety-net rescan still catches anything changed outside Icon Shelf in that short window.)
+let watchQuietUntil = 0;
+const quietWatcher = ms => { watchQuietUntil = Math.max(watchQuietUntil, Date.now() + ms); };
+// Rename many files at once in the share and bundle lists: one pass and at most one save of each file.
+async function renameSharesMany(pairs) {
+  const map = new Map(pairs.map(p => [p.from, p.to]));
+  let changed = false;
+  for (const [token, n] of Object.entries(shares)) { const t = map.get(n); if (t) { shares[token] = t; changed = true; } }
+  if (changed) await saveShares();
+  let bundleChanged = false;
+  for (const b of Object.values(bundles)) b.files = b.files.map(n => { const t = map.get(n); if (t) { bundleChanged = true; return t; } return n; });
+  if (bundleChanged) await saveBundles();
+}
 async function removeShares(match) {
   let changed = false;
   for (const [token, n] of Object.entries(shares)) if (match(n)) { delete shares[token]; changed = true; }
@@ -1271,7 +1292,8 @@ function indexRemove(names) {
   indexRefresh = indexRefresh.then(run, run);
   return indexRefresh;
 }
-function entryFor(name) { const item = iconIndex.files.find(f => f.name === name); return { name, version: item ? Math.round(item.mtimeMs || 0) : 0, size: item ? item.size || 0 : 0 }; }
+let entryMap = null, entryMapSrc = null;
+function entryFor(name) { if (entryMapSrc !== iconIndex.files) { entryMap = new Map(iconIndex.files.map(f => [f.name, f])); entryMapSrc = iconIndex.files; } const item = entryMap.get(name); return { name, version: item ? Math.round(item.mtimeMs || 0) : 0, size: item ? item.size || 0 : 0 }; }
 function scheduleIndexRefresh() {
   clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => { refreshIconIndex().catch(error => console.error("Icon index refresh failed:", error)); }, 150);
@@ -1281,6 +1303,7 @@ function watchIconLibrary() {
     const watcher = fsSync.watch(ICON_DIR, { recursive: true }, (_event, filename) => {
       const changed = filename == null ? "" : filename.toString();
       if (changed.startsWith(".icon-shelf-")) return;
+      if (Date.now() < watchQuietUntil) return;
       scheduleIndexRefresh();
     });
     watcher.on("error", error => console.error("Icon library watcher error:", error.message));
@@ -1529,12 +1552,32 @@ app.get("/api/icon-info/{*filepath}", async (req, res) => {
   }
   catch (error) { res.status(errorStatus(error)).json(errBody(error)); }
 });
+const gzipAsync = promisify(zlib.gzip);
+const svgGzCache = new Map(); // "name|mtime|size" -> gzipped SVG
 app.get("/api/icons/{*filepath}", async (req, res) => {
   try {
     const name = iconPath(req.params.filepath), ext = path.extname(name).toLowerCase();
     if (!canSee(req, name)) return res.status(404).json(errBody("server.iconNotFound"));
     if (DOWNLOAD_ONLY.has(ext)) { res.type(downloadType(ext)).set("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(path.basename(name))}`).send(await fs.readFile(absolute(name))); return; }
-    res.type(mimeFor(ext)).set("Cache-Control", req.query.v ? "private, max-age=31536000, immutable" : "private, max-age=600").send(await fs.readFile(absolute(name)));
+    const cacheControl = req.query.v ? "private, max-age=31536000, immutable" : "private, max-age=600";
+    if (ext === ".svg") {
+      // Text compresses well, and plain-HTTP setups have no proxy to do it. Compressed copies are kept in a small cache.
+      res.set("Vary", "Accept-Encoding");
+      if (/\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+        const abs = absolute(name), st = await fs.stat(abs);
+        if (st.size > 1024) {
+          const key = `${name}|${st.mtimeMs}|${st.size}`;
+          let gz = svgGzCache.get(key);
+          if (!gz) {
+            gz = await gzipAsync(await fs.readFile(abs));
+            if (svgGzCache.size >= 500) svgGzCache.delete(svgGzCache.keys().next().value);
+            svgGzCache.set(key, gz);
+          }
+          return res.type(mimeFor(ext)).set({ "Cache-Control": cacheControl, "Content-Encoding": "gzip" }).send(gz);
+        }
+      }
+    }
+    res.type(mimeFor(ext)).set("Cache-Control", cacheControl).send(await fs.readFile(absolute(name)));
   } catch (error) { res.status(errorStatus(error)).json(errBody(error)); }
 });
 app.post("/api/icons/titles", async (req, res) => {
@@ -1597,6 +1640,7 @@ app.post("/api/icons", async (req, res) => {
 });
 // Bulk move: { files: [...], destination: "" (main library) | "Collection/sub" }
 app.post("/api/icons-move", async (req, res) => {
+  quietWatcher(5000);
   try {
     const files = Array.isArray(req.body?.files) ? [...new Set(req.body.files.map(iconPath))] : [];
     if (!files.length) throw new I18nError("server.noIconsSelected");
@@ -1604,22 +1648,26 @@ app.post("/api/icons-move", async (req, res) => {
     const destination = rawDest ? collectionName(rawDest) : "";
     if (destination) await fs.mkdir(path.join(ICON_DIR, destination), { recursive: true });
     const moved = [], conflicts = [], missing = [];
-    let unchanged = 0;
+    let unchanged = 0, failure = null;
+    const claimed = new Set(), jobs = [];
     for (const from of files) {
       const to = (destination ? destination + "/" : "") + path.posix.basename(from);
       if (to === from) { unchanged++; continue; }
-      try {
-        let exists = true;
-        try { await fs.access(absolute(to)); } catch { exists = false; }
-        if (exists) { conflicts.push(from); continue; }
-        await fs.rename(absolute(from), absolute(to));
-        await renameShares(from, to);
-        moved.push({ from, to });
-      } catch (error) { if (error.code === "ENOENT") missing.push(from); else throw error; }
+      if (claimed.has(to)) { conflicts.push(from); continue; } // two files with the same name going to one place: only the first moves
+      claimed.add(to); jobs.push({ from, to });
     }
-    if (moved.length) await indexMove(moved, destination);
+    await pmap(jobs, async ({ from, to }) => {
+      try {
+        if (await fs.access(absolute(to)).then(() => true, () => false)) { conflicts.push(from); return; }
+        await fs.rename(absolute(from), absolute(to));
+        moved.push({ from, to });
+      } catch (error) { if (error.code === "ENOENT") missing.push(from); else failure ||= error; }
+    });
+    if (moved.length) { await renameSharesMany(moved); await indexMove(moved, destination); }
+    if (failure) throw failure;
     res.json({ moved, conflicts, missing, unchanged });
   } catch (error) { res.status(errorStatus(error)).json(errBody(error)); }
+  finally { quietWatcher(1500); }
 });
 // ---- Bin: deleted icons are kept here until restored, deleted for good, or older than the auto-delete period ----
 let bin = { items: [] }; // { id, name (original path), deleted (ISO date), size }
@@ -1643,25 +1691,26 @@ function saveBin() {
   return binWrite;
 }
 // Moves one icon into the bin (or deletes it at once when the bin is switched off). Call saveBin() after a batch.
-async function discardIcon(name) {
+async function discardIcon(name, binReady = false) {
   const abs = absolute(name);
   if (settings.binDays === 0) { await fs.unlink(abs); return; }
   const st = await fs.stat(abs);
   if (!st.isFile()) throw new Error("not a file");
   const item = { id: crypto.randomBytes(8).toString("hex"), name, deleted: new Date().toISOString(), size: st.size };
-  await fs.mkdir(BIN_DIR, { recursive: true });
+  if (!binReady) await fs.mkdir(BIN_DIR, { recursive: true });
   await fs.rename(abs, binFile(item));
   bin.items.push(item);
 }
 const binExpires = item => settings.binDays > 0 ? new Date(Date.parse(item.deleted) + settings.binDays * 86400000).toISOString() : null;
 async function purgeBin() {
   const cutoff = settings.binDays > 0 ? Date.now() - settings.binDays * 86400000 : null;
-  const keep = [];
-  for (const item of bin.items) {
+  const flags = await pmap(bin.items, async item => {
     let gone = cutoff !== null && Date.parse(item.deleted) < cutoff;
     if (!gone) { try { await fs.access(binFile(item)); } catch { gone = true; } } // file vanished: drop the entry
-    if (gone) await fs.rm(binFile(item), { force: true }); else keep.push(item);
-  }
+    if (gone) await fs.rm(binFile(item), { force: true });
+    return gone;
+  });
+  const keep = bin.items.filter((_, i) => !flags[i]);
   if (keep.length !== bin.items.length) { bin.items = keep; await saveBin(); }
 }
 const binIds = body => Array.isArray(body?.ids) ? [...new Set(body.ids.map(String).filter(id => BIN_ID.test(id)))] : [];
@@ -1686,26 +1735,34 @@ app.get("/api/bin/file/:id", async (req, res) => {
   } catch { res.status(404).end(); }
 });
 app.post("/api/bin/restore", async (req, res) => {
+  quietWatcher(5000);
   try {
     if (noViewer(req, res)) return;
     const ids = binIds(req.body); if (!ids.length) throw new I18nError("server.noIconsSelected");
-    const restored = [], failed = [];
+    const byId = new Map(bin.items.map(i => [i.id, i]));
+    const restored = [], failed = [], jobs = [], claimed = new Set();
+    // Step 1 (in order): pick a free name for each icon, so two icons with the same name never collide.
     for (const id of ids) {
-      const item = bin.items.find(i => i.id === id); if (!item) { failed.push(id); continue; }
+      const item = byId.get(id); if (!item) { failed.push(id); continue; }
       try {
         const ext = path.extname(item.name), stem = item.name.slice(0, item.name.length - ext.length);
         let name = item.name;
-        for (let n = 2; await fs.access(absolute(name)).then(() => true, () => false); n++) name = `${stem} (${n})${ext}`;
-        await fs.mkdir(path.dirname(absolute(name)), { recursive: true });
-        await fs.rename(binFile(item), absolute(name));
-        bin.items = bin.items.filter(i => i.id !== id);
-        restored.push({ id, name });
+        for (let n = 2; claimed.has(name) || await fs.access(absolute(name)).then(() => true, () => false); n++) name = `${stem} (${n})${ext}`;
+        claimed.add(name); jobs.push({ id, item, name });
       } catch { failed.push(id); }
     }
+    // Step 2 (in parallel): create the folders and move the files back.
+    const dirs = [...new Set(jobs.map(j => path.dirname(absolute(j.name))))];
+    await pmap(dirs, dir => fs.mkdir(dir, { recursive: true }).catch(() => {}));
+    await pmap(jobs, async ({ id, item, name }) => {
+      try { await fs.rename(binFile(item), absolute(name)); restored.push({ id, name }); } catch { failed.push(id); }
+    });
+    if (restored.length) { const back = new Set(restored.map(r => r.id)); bin.items = bin.items.filter(i => !back.has(i.id)); }
     await saveBin();
     if (restored.length) await indexUpsert(restored.map(r => r.name));
     res.json({ restored, failed });
   } catch (error) { res.status(400).json(errBody(error)); }
+  finally { quietWatcher(1500); }
 });
 // { ids: [...] } deletes those for good; { all: true } empties the bin.
 app.post("/api/bin/delete", async (req, res) => {
@@ -1714,7 +1771,7 @@ app.post("/api/bin/delete", async (req, res) => {
     const ids = req.body?.all === true ? bin.items.map(i => i.id) : binIds(req.body);
     if (!ids.length) throw new I18nError("server.noIconsSelected");
     const set = new Set(ids), removed = bin.items.filter(i => set.has(i.id));
-    for (const item of removed) await fs.rm(binFile(item), { force: true });
+    await pmap(removed, item => fs.rm(binFile(item), { force: true }));
     bin.items = bin.items.filter(i => !set.has(i.id));
     await saveBin();
     res.json({ deleted: removed.map(i => i.id) });
@@ -1722,21 +1779,25 @@ app.post("/api/bin/delete", async (req, res) => {
 });
 // Bulk delete: { files: [...] }
 app.post("/api/icons-delete", async (req, res) => {
+  quietWatcher(5000);
   try {
     const files = Array.isArray(req.body?.files) ? [...new Set(req.body.files.map(iconPath))] : [];
     if (!files.length) throw new I18nError("server.noIconsSelected");
     const deleted = [], failed = [];
-    for (const name of files) {
-      try { await discardIcon(name); deleted.push(name); } catch (error) { failed.push(name); }
-    }
+    if (settings.binDays !== 0) await fs.mkdir(BIN_DIR, { recursive: true });
+    await pmap(files, async name => {
+      try { await discardIcon(name, true); deleted.push(name); } catch (error) { failed.push(name); }
+    });
     await saveBin();
     const gone = new Set(deleted);
     await removeShares(n => gone.has(n));
     await indexRemove(deleted);
     res.json({ deleted, failed });
   } catch (error) { res.status(errorStatus(error)).json(errBody(error)); }
+  finally { quietWatcher(1500); }
 });
 app.put("/api/icons/{*filepath}", async (req, res) => {
+  quietWatcher(3000);
   try {
     const oldName = iconPath(req.params.filepath);
     const newName = iconPath(req.body?.name);
@@ -1744,11 +1805,13 @@ app.put("/api/icons/{*filepath}", async (req, res) => {
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.rename(absolute(oldName), target);
     await renameShares(oldName, newName);
-    await refreshIconIndex();
+    const dir = path.posix.dirname(newName);
+    await indexMove([{ from: oldName, to: newName }], dir === "." ? "" : dir);
     res.json({ name: newName });
   } catch (error) { res.status(errorStatus(error)).json(errBody(error)); }
 });
 app.delete("/api/icons/{*filepath}", async (req, res) => {
+  quietWatcher(3000);
   try {
     const name = iconPath(req.params.filepath);
     await discardIcon(name);
