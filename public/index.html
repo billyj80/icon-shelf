@@ -927,9 +927,42 @@ $("#binSelectAll").onclick=()=>{binPick=binPick.size===binItems.length?new Set()
 $("#binNav").onclick=async()=>{binPick=new Set();renderBin();$("#binDialog").showModal();await refreshBin();renderBin()};
 $("#closeBin").onclick=()=>$("#binDialog").close();
 const binPost=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
-$("#binRestore").onclick=async()=>{const ids=[...binPick];if(!ids.length)return;try{const r=await binPost("/api/bin/restore",{ids});binPick=new Set();await Promise.all([load(),refreshBin()]);renderBin();toast(T("bin.restored",{count:r.restored.length}))}catch(e){toast(e.message)}};
-$("#binDeleteForever").onclick=async()=>{const ids=[...binPick];if(!ids.length||!await uiConfirm(T("bin.deleteForeverMessage"),{title:T("bin.deleteForeverTitle",{count:ids.length}),ok:T("bin.deleteForever"),danger:true}))return;try{await binPost("/api/bin/delete",{ids});binPick=new Set();await refreshBin();renderBin();toast(T("bin.deletedForever"))}catch(e){toast(e.message)}};
-$("#binEmpty").onclick=async()=>{if(!binItems.length||!await uiConfirm(T("bin.emptyMessage"),{title:T("bin.emptyTitle"),ok:T("bin.emptyBin"),danger:true}))return;try{await binPost("/api/bin/delete",{all:true});binPick=new Set();await refreshBin();renderBin();toast(T("bin.emptied"))}catch(e){toast(e.message)}};
+/* Send a long list of bin ids to a bin endpoint in batches so progress can be shown (at most ~50 requests). */
+async function binBatches(url,ids,prog,merge){
+ const size=Math.max(20,Math.ceil(ids.length/50));let done=0;
+ for(let i=0;i<ids.length;i+=size){
+  if(prog.cancelled)break;
+  const part=ids.slice(i,i+size);
+  merge(await binPost(url,{ids:part}));
+  done+=part.length;prog.update(done);
+ }
+ return done;
+}
+$("#binRestore").onclick=async()=>{
+ const ids=[...binPick];if(!ids.length)return;
+ const prog=uiProgress(T("bin.restoring",{count:ids.length}),ids.length,{cancellable:true});
+ let n=0,err=null;
+ try{await binBatches("/api/bin/restore",ids,prog,r=>{n+=r.restored.length})}catch(e){err=e}
+ await prog.close();
+ try{if(n)await Promise.all([load(),refreshBin()]);else await refreshBin();renderBin();toast(err?err.message:T("bin.restored",{count:n}))}catch(e){toast(e.message)}
+};
+$("#binDeleteForever").onclick=async()=>{
+ const ids=[...binPick];if(!ids.length||!await uiConfirm(T("bin.deleteForeverMessage"),{title:T("bin.deleteForeverTitle",{count:ids.length}),ok:T("bin.deleteForever"),danger:true}))return;
+ const prog=uiProgress(T("bin.deletingForever",{count:ids.length}),ids.length,{cancellable:true});
+ let n=0,err=null;
+ try{await binBatches("/api/bin/delete",ids,prog,r=>{n+=r.deleted.length})}catch(e){err=e}
+ const cancelled=prog.cancelled;await prog.close();
+ try{await refreshBin();renderBin();toast(err?err.message:cancelled?T("bulk.deleted",{count:n}):T("bin.deletedForever"))}catch(e){toast(e.message)}
+};
+$("#binEmpty").onclick=async()=>{
+ if(!binItems.length||!await uiConfirm(T("bin.emptyMessage"),{title:T("bin.emptyTitle"),ok:T("bin.emptyBin"),danger:true}))return;
+ const ids=binItems.map(i=>i.id);
+ const prog=uiProgress(T("bin.emptying"),ids.length,{cancellable:true});
+ let n=0,err=null;
+ try{await binBatches("/api/bin/delete",ids,prog,r=>{n+=r.deleted.length})}catch(e){err=e}
+ const cancelled=prog.cancelled;await prog.close();
+ try{await refreshBin();renderBin();toast(err?err.message:cancelled?T("bulk.deleted",{count:n}):T("bin.emptied"))}catch(e){toast(e.message)}
+};
 function fillBinSelect(){const sel=$("#binDaysSelect");if(!sel)return;sel.innerHTML=[0,7,14,30,60,90,-1].map(v=>`<option value="${v}">${esc(v===0?T("settings.binOff"):v<0?T("settings.binKeep"):T("settings.binAfter",{count:v}))}</option>`).join("");sel.value=String(binDays)}
 $("#binDaysSelect").onchange=async e=>{const sel=e.currentTarget,v=Number(sel.value);try{const d=await api("/api/settings",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({binDays:v})});binDays=d.binDays;toast(T("settings.binSaved"));refreshBin()}catch(err){toast(err.message);sel.value=String(binDays)}};
 if(READONLY)$("#binNav").style.display="none";

@@ -769,6 +769,15 @@
     "selectAll": "Select all",
     "selectNone": "Select none",
     "emptied": "Bin emptied",
-    "deletedForever": "Deleted forever"
+    "deletedForever": "Deleted forever",
+    "restoring": {
+      "one": "Restoring {count} icon…",
+      "other": "Restoring {count} icons…"
+    },
+    "deletingForever": {
+      "one": "Deleting {count} icon forever…",
+      "other": "Deleting {count} icons forever…"
+    },
+    "emptying": "Emptying the bin…"
   }
 }

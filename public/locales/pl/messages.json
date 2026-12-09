@@ -849,6 +849,19 @@
     "selectAll": "Zaznacz wszystko",
     "selectNone": "Odznacz wszystko",
     "emptied": "Kosz opróżniony",
-    "deletedForever": "Usunięto na stałe"
+    "deletedForever": "Usunięto na stałe",
+    "restoring": {
+      "one": "Przywracanie {count} ikony…",
+      "few": "Przywracanie {count} ikon…",
+      "many": "Przywracanie {count} ikon…",
+      "other": "Przywracanie {count} ikony…"
+    },
+    "deletingForever": {
+      "one": "Usuwanie {count} ikony na stałe…",
+      "few": "Usuwanie {count} ikon na stałe…",
+      "many": "Usuwanie {count} ikon na stałe…",
+      "other": "Usuwanie {count} ikony na stałe…"
+    },
+    "emptying": "Opróżnianie kosza…"
   }
 }
