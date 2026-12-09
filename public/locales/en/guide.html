@@ -1,0 +1,450 @@
+<h1 id="icon-shelf--quick-guide">Icon Shelf — Quick Guide</h1>
+<p>Icon Shelf is a self-hosted icon library manager. Your icons stay as
+plain files in a folder, so there is no database. It supports SVG, PNG,
+JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD and Android XML (vector drawables).</p>
+<h2 id="add-icons">Add icons</h2>
+<ul>
+<li><strong>Upload button</strong> in the top bar, or <strong>drag
+files</strong> anywhere onto the page.</li>
+<li><strong>Paste SVG</strong> from the clipboard, via the right-hand
+panel. If the browser blocks clipboard access, a dialog opens where you
+paste the markup with Ctrl/Cmd+V.</li>
+<li><strong>Drop files into the <code>icons/</code> folder</strong> on
+the server, then press <strong>Refresh</strong> (or
+<code>R</code>).</li>
+</ul>
+<h2 id="collections">Collections</h2>
+<p>Each folder inside <code>icons/</code> is a collection. Nested
+folders and filename keywords feed the category filters. Icon files
+placed directly in <code>icons/</code> appear under
+<strong>Unsorted</strong>.</p>
+<pre><code>icons/
+  Marketing/
+    arrows/
+    social/
+  Dashboard/
+    navigation/</code></pre>
+<ul>
+<li>Create or delete collections from the sidebar. Deleting a collection
+moves its icons to the main library; it does not delete them.</li>
+<li><strong>Drag icons onto a collection</strong> in the sidebar to move
+them.</li>
+<li>Click the <strong>Collections</strong> heading to collapse or expand the whole list. The <strong>Expand all / Collapse all</strong> button above it opens or closes every collection that has subfolders. Both choices are remembered.</li>
+<li>Click a collection’s name to see its icons including those in its subfolders. Tick the small <strong>checkbox</strong> on a collection to combine several collections in one view: this shows only the icons directly inside each ticked collection, so tick a subfolder’s checkbox as well to include its icons.</li>
+<li>Use the <strong>category and format filters</strong> above the grid
+to narrow things down.</li>
+<li>Sidebar views: <strong>All icons</strong>,
+<strong>Favorites</strong>, <strong>Shared</strong> and <strong>Bin</strong> (the bin is hidden from read-only accounts).</li>
+</ul>
+<h2 id="find-and-browse">Find and browse</h2>
+<ul>
+<li>Press <code>/</code> to search, and use the <strong>×</strong>
+button to clear.</li>
+<li>Switch between <strong>grid</strong> (<code>G</code>) and
+<strong>list</strong> (<code>L</code>) view.</li>
+<li>Click an icon to see details in the right-hand panel. Open the
+preview window for a larger view; it zooms up to 1000%, with preset
+buttons for 150, 200, 250, 500, 750 and 1000%. When the icon is larger
+than the window, drag it with the mouse to move it; double-click
+recentres it.</li>
+<li>Press <code>F</code> in the preview to favorite it.</li>
+<li>See <strong>Keyboard shortcuts</strong> below for the full
+list.</li>
+</ul>
+<h2 id="work-with-icons">Work with icons</h2>
+<p><strong>Download, rename, favorite, copy SVG, delete</strong> from the right-hand panel or the ••• window. Deleting moves the icon to the <strong>Bin</strong>, where you can restore it (see <strong>Bin</strong> below).</p>
+<p>In the ••• window you can also edit the SVG source. <strong>Trim
+outer whitespace</strong> removes blank space around the markup, and
+<strong>Crop to artwork</strong> shrinks the viewBox to the visible
+artwork (tick <strong>Keep square</strong> to keep a square canvas).
+Press <strong>Save changes</strong> to keep either edit.</p>
+<p>Colour changes are covered in <strong>Change icon colour</strong> below.</p>
+<h3>Android XML icons</h3>
+<p>Android vector drawables (<code>.xml</code> files with a <code>&lt;vector&gt;</code> root, such as <code>ic_launcher_foreground.xml</code>) can be uploaded, browsed, previewed, downloaded, renamed, favourited and shared like any other icon.</p>
+<ul>
+<li>Previews are drawn on the server, including gradients, group transforms, clip paths, strokes and even-odd fills. Colour or theme references (<code>@color/…</code>, <code>?attr/…</code>) are shown in black, and sweep gradients use their middle colour.</li>
+<li>The original file is always kept and downloaded unchanged. Files that are not vector drawables are refused on upload.</li>
+<li>Select an XML icon and press <strong>Convert to SVG</strong> in the right-hand panel to add a real SVG copy next to it. The XML is kept, and if the name is taken, “-2” is added instead of overwriting. Read-only accounts do not see this button.</li>
+</ul>
+<h2 id="change-icon-colour">Change icon colour</h2>
+<p>Colour changes work on SVG icons only, and are hidden for other formats. Read-only accounts can use <strong>Custom</strong>, <strong>Black</strong> and <strong>White</strong> as a preview only: <strong>Save changes</strong> is not shown, nothing is sent to the server and the icon file stays as it is.</p>
+<h3>Show an icon in another colour</h3>
+<p>In the right-hand panel, <strong>✦ Smart</strong>, <strong>Original</strong>, <strong>Force white</strong> and <strong>Force black</strong> only change how the icon is shown; the file is not changed. <strong>Smart</strong> shows single-colour icons white on the dark theme and black on the light theme, and leaves coloured icons as they are.</p>
+<h3>Recolour the SVG file</h3>
+<p>In the ••• window, <strong>Custom</strong>, <strong>Black</strong> and <strong>White</strong> (under the large preview) rewrite the colours in the SVG source. The preview and source update straight away, ignoring the main window’s Force white / Force black setting, and nothing is stored until you press <strong>Save changes</strong>. <strong>Black</strong> and <strong>White</strong> apply at once and close the colour panel. <strong>Custom</strong> opens the colour panel to the left of the preview; click it again to close it. <strong>Reset</strong> restores the source as it was when the window opened.</p>
+<h3>The custom colour panel</h3>
+<ul>
+<li><strong>Colour wheel:</strong> click or drag to pick hue and saturation.</li>
+<li><strong>Brightness:</strong> a 0–100% slider.</li>
+<li><strong>RGB:</strong> red, green and blue, each 0–255.</li>
+<li><strong>CMYK %:</strong> cyan, magenta, yellow and black, each 0–100%. A simple screen conversion, not an ICC print profile.</li>
+<li><strong>HEX:</strong> for example <code>#3378ff</code>. The <code>#</code> is optional and short forms like <code>#37f</code> work.</li>
+</ul>
+<p>All of these show the same colour, so changing one updates the others. Out-of-range numbers are clamped.</p>
+<h3>What gets recoloured</h3>
+<ul>
+<li>Fills, strokes, gradient stops and other colours become the one chosen colour (gradients become flat).</li>
+<li><code>none</code> and <code>transparent</code> are kept, and masks and filters are left alone.</li>
+<li>If the source is not valid SVG, a message says so and nothing changes.</li>
+<li>The source box grows to fill the window, so <strong>Save changes</strong> lines up with the colour buttons.</li>
+</ul>
+<h2 id="select-several-icons">Select several icons</h2>
+<ol type="1">
+<li>Click the select button, or Ctrl/Cmd+Click or Shift+Click an
+icon.</li>
+<li>Shift+Click picks a range; <code>Ctrl/Cmd+A</code> selects
+everything shown.</li>
+<li>Use the bar to <strong>move, delete, share or stop sharing</strong>
+the selection. In <strong>Favorites</strong>, the bar shows
+<strong>Unfavourite</strong> instead of share and stop sharing. Delete and move ask you to confirm first (deleted icons go to the <strong>Bin</strong>), and long jobs show a progress bar
+with <strong>Cancel</strong>. With two or more icons selected, the blue
+<strong>Download</strong> button in the right-hand panel becomes
+<strong>Download all (N)</strong> (one ZIP) and <strong>Share</strong>
+becomes <strong>Share bundle (N)</strong> (one public link that
+downloads them as a ZIP). Icons from different collections that share a
+file name get ” (2)“,” (3)” and so on added inside the ZIP.</li>
+<li>Press <code>Esc</code> to leave select mode.</li>
+</ol>
+<h2 id="bin">Bin</h2>
+<p>Deleting an icon moves it to the bin instead of removing it. Open <strong>Bin</strong> in the sidebar (it shows how many icons are in it).</p>
+<ul>
+<li>Click an icon, or focus it and press <code>Space</code> or <code>Enter</code>, to tick it. <strong>Select all</strong> / <strong>Select none</strong> ticks or clears every icon.</li>
+<li><strong>Restore</strong> puts the selected icons back in their original collection, with “ (2)” added if the name is taken.</li>
+<li><strong>Delete forever</strong> removes the selected icons, and <strong>Empty bin</strong> removes everything. Both ask you to confirm and cannot be undone.</li>
+<li>Each icon shows how many days it has left before it is deleted automatically.</li>
+<li>The administrator chooses the period under <strong>Settings → Display → Bin</strong>: delete after 7, 14, 30 (default), 60 or 90 days, keep until the bin is emptied by hand, or <strong>Don’t use the bin</strong> (deleting removes icons at once). Icons already in the bin can still be restored when the bin is switched off. Expired icons are removed automatically, checked hourly and at start-up.</li>
+<li>Read-only accounts cannot see the bin.</li>
+<li>Binned files are kept in a hidden <code>icons/.icon-shelf-bin</code> folder. They are not part of the library, share links or full backups. A share link of a deleted icon stops working and is not brought back by a restore.</li>
+<li>Rebuild the container after updating to 1.1.0.</li>
+</ul>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<h3 id="global">Global</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+<th>When it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>Focus the search box</td>
+<td>Not while typing in a text field</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>Switch to grid view</td>
+<td>No preview/dialog open</td>
+</tr>
+<tr class="odd">
+<td><code>L</code></td>
+<td>Switch to list view</td>
+<td>No preview/dialog open</td>
+</tr>
+<tr class="even">
+<td><code>R</code></td>
+<td>Refresh the library</td>
+<td>No preview/dialog open; not with Ctrl/Cmd held</td>
+</tr>
+<tr class="odd">
+<td><code>F</code></td>
+<td>Favorite / unfavorite the open icon</td>
+<td>Only while the preview dialog is open</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + Shift + C</code></td>
+<td>Download the selected icon</td>
+<td>Whenever an icon is selected</td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code></td>
+<td>Close the preview dialog</td>
+<td>A dialog is open</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Close the mobile menu drawer and bottom sheet</td>
+<td>No dialog open</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multi-select-mode">Multi-select mode</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl/Cmd + A</code></td>
+<td>Select all icons currently shown; deselects them if all are already
+selected (not while typing in a field)</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Cancel a pending move/delete confirmation; if nothing is pending,
+exit select mode</td>
+</tr>
+<tr class="odd">
+<td>Click</td>
+<td>Add or remove a single icon</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + Click</code></td>
+<td>Toggle an icon and enter select mode, even from normal mode</td>
+</tr>
+<tr class="odd">
+<td><code>Shift + Click</code></td>
+<td>Select the range from the last clicked icon</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dialogs-and-forms">Dialogs and forms</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Enter</code></td>
+<td>Confirm rename and prompt dialogs</td>
+</tr>
+<tr class="even">
+<td><code>Enter</code></td>
+<td>Submit the 2FA setup code</td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code></td>
+<td>Cancel confirm and prompt dialogs (backdrop click does the
+same)</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + V</code></td>
+<td>Paste SVG markup in the “Paste SVG” dialog (native browser
+paste)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bin-window">Bin window</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Tab</code> / <code>Shift + Tab</code></td>
+<td>Move between the icons and buttons</td>
+</tr>
+<tr class="even">
+<td><code>Space</code> or <code>Enter</code></td>
+<td>Tick or untick the focused icon</td>
+</tr>
+<tr class="odd">
+<td>Click</td>
+<td>Tick or untick an icon</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Close the Bin window (or cancel a confirmation)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl/Cmd + A</code> does not work here; use the <strong>Select all</strong> button.</p>
+<h3 id="mouse-and-drag">Mouse and drag</h3>
+<ul>
+<li>Drag files anywhere on the page to upload them.</li>
+<li>Drag icons onto a collection in the sidebar to move them.</li>
+<li>Mouse wheel over the preview window zooms in and out. When the icon
+is larger than the window, drag it with the mouse to move it;
+double-click recentres it.</li>
+</ul>
+<h2 id="public-share-links">Public share links</h2>
+<p>In the right-hand panel, <strong>Share</strong> creates a public link
+(and opens the device share sheet where supported) and <strong>Copy
+link</strong> copies it. In the ••• window, <strong>Share</strong> does
+the same and shows the link with a blue <strong>Copy link</strong>
+button and <strong>Stop sharing</strong>. Links look like
+<code>https://your-host/s/&lt;token&gt;/icon.svg</code>.</p>
+<ul>
+<li>Anyone with the link can view that one icon without signing in.
+Nothing else is exposed.</li>
+<li>Tokens are random and unguessable. <strong>Stop sharing</strong>, or
+<strong>Manage shared</strong>, revokes them.</li>
+<li>Links follow an icon when it is renamed or moved. When it is deleted, the link stops working, and restoring the icon from the bin does not bring it back.</li>
+<li>For a shared icon, the switch in the top right corner of the
+right-hand preview swaps the icon for a <strong>QR code</strong> of its
+link and back. The choice is remembered per browser. The QR code is made
+on the server, so rebuild the container after updating to 0.9.0 (it
+needs the <code>qrcode</code> package).</li>
+<li>A <strong>ZIP bundle</strong> (<strong>Share bundle (N)</strong> in
+the right-hand panel) takes the full width of the panel, hides
+<strong>Copy link</strong>, creates one public link and copies it.
+Choosing the same set of icons again reuses the existing link.</li>
+<li>Bundles are listed first in <strong>Shared</strong> and in
+<strong>Manage shared</strong>, with a bundle icon and the number of
+icons. Open one to see a QR code of the link, copy the link (shown in
+full, wrapped over several lines), download the ZIP or stop sharing. The
+window loads every icon in the bundle: it shows four rows and scrolls
+for the rest, with <strong>+N more</strong> under the grid. Thumbnails
+follow the theme, and <strong>Force white</strong> / <strong>Force
+black</strong> from the right-hand panel.</li>
+<li><strong>Rename</strong> (in the bundle window) gives a bundle your
+own name, which is also used as the ZIP’s file name. Leave it empty to
+restore the default name.</li>
+<li>The ZIP is built when the link is opened, so it follows renamed and
+moved icons and drops deleted ones. A bundle with no icons left is
+removed.</li>
+<li>Bundles are stored in
+<code>icons/.icon-shelf-bundles.json</code>.</li>
+<li>Single-icon links are stored in
+<code>icons/.icon-shelf-shares.json</code>.</li>
+<li>For links to work outside your network, Icon Shelf itself must be
+reachable (reverse proxy / HTTPS).</li>
+<li>Share links are unaffected by the password and 2FA.</li>
+</ul>
+<h2 id="two-factor-authentication">Two-factor authentication</h2>
+<p>Go to <strong>Settings → Two-factor authentication → Set up
+2FA</strong>, scan the QR code with a TOTP app, and enter the 6-digit
+code. Save the 8 recovery codes you are shown.</p>
+<ul>
+<li>Sign-in then needs the password and a 6-digit (or recovery)
+code.</li>
+<li>Disable it in Settings with your password and a current or recovery
+code.</li>
+<li>Stored in <code>icons/.icon-shelf-2fa.json</code>.</li>
+<li><strong>Locked out?</strong> Stop the container, delete that file,
+and start again. Password-only sign-in returns.</li>
+<li><strong>Trust this device for 48 hours</strong> (sign-in checkbox)
+skips the 2FA code on that browser; the password is still required.
+Cleared whenever 2FA is turned on or off.</li>
+</ul>
+<h2 id="no-login-on-the-local-network-optional">No login on the local
+network (optional)</h2>
+<p><strong>Settings → Access → No login on local network</strong> (off
+by default). Devices on private addresses (<code>10.x</code>,
+<code>172.16–31.x</code>, <code>192.168.x</code>, <code>127.x</code>,
+IPv6 equivalents) skip sign-in. Everyone else still needs the password
+and 2FA.</p>
+<ul>
+<li>Requests with proxy headers (<code>X-Forwarded-For</code>,
+<code>X-Real-IP</code>, <code>Forwarded</code>,
+<code>CF-Connecting-IP</code>, …) are never treated as local.</li>
+<li>Do not enable it if you port-forward to the internet and Docker
+hides visitors’ real IPs.</li>
+<li>Stored in <code>icons/.icon-shelf-settings.json</code>; delete it to
+turn the setting off.</li>
+<li><code>ICON_SHELF_PASSWORD</code> is still required to start the
+container.</li>
+</ul>
+<h2 id="backup-and-restore">Backup and restore</h2>
+<p><strong>Settings → Backup</strong> offers two kinds of backup.
+Passwords and two-factor secrets are never included in either.</p>
+<ul>
+<li><strong>Download full backup (.zip):</strong> every icon file in its
+collection folder, empty collections, and your display settings, no-login-on-local-network setting, share links and ZIP bundles. Icons in the bin are not included.</li>
+<li><strong>Download settings backup (.json):</strong> a small file with
+only the settings, share links and ZIP bundles.</li>
+<li><strong>Restore from backup…:</strong> accepts either file. For a
+ZIP, icons are added and same-named icons are replaced (nothing is
+deleted); settings, share links and bundles are replaced by the
+backup’s. Restoring a ZIP is limited to about 2 GB.</li>
+</ul>
+<h2 id="display-settings">Display settings</h2>
+<p><strong>Settings → Display</strong> has these options. Choices are
+stored in the browser and included in backups.</p>
+<ul>
+<li><strong>Language:</strong> choose a language for the whole interface, including this guide and the shortcuts window, or leave it on <strong>Automatic (browser)</strong> to follow your browser. English and Polish are included, and anything not yet translated falls back to English. More languages can be added as a folder in <code>public/locales/</code> (see <code>public/locales/TRANSLATING.md</code>). The choice is remembered in a cookie.</li>
+<li><strong>Grid icon size:</strong> how large the cards appear in grid
+view. Options: <strong>Compact</strong>, <strong>Default</strong>.</li>
+<li><strong>Icon size:</strong> make the icon itself larger inside its
+tile (the area that turns blue when selected). Options:
+<strong>Default</strong>, <strong>Large</strong>, <strong>Extra
+large</strong>.</li>
+<li><strong>Two columns in list view:</strong> show list view in two
+columns on wider screens.</li>
+<li><strong>Native JPEG XL:</strong> show JPEG XL images directly in the
+browser instead of converting them on the server.</li>
+<li><strong>Bin (administrator only):</strong> how long deleted icons stay in the bin: 7, 14, 30 (default), 60 or 90 days, until you empty it, or never (<strong>Don’t use the bin</strong>). See <strong>Bin</strong> above.</li>
+</ul>
+<h2 id="information-and-support">Information and support</h2>
+<p><strong>Settings → Information</strong> has a
+<strong>Shortcuts</strong> button (keyboard shortcuts) and a
+<strong>User Guide</strong> button, which open inside Icon Shelf.
+<strong>Settings → Support</strong> has a yellow <strong>Buy me a
+coffee</strong> button that opens https://buymeacoffee.com/billyj in a
+new tab.</p>
+<h2 id="performance-settings">Performance settings</h2>
+<ul>
+<li><code>ICON_SHELF_RESCAN_SECONDS</code> (default <code>300</code>,
+minimum <code>30</code>, <code>0</code> = off): how often the whole
+library is re-read as a safety net for changes made outside Icon Shelf.
+Icon Shelf’s own uploads, moves, renames and deletes update instantly
+regardless. Lower it if you edit the icons folder by hand on a mount
+that doesn’t report changes.</li>
+</ul>
+<h2 id="faster-loading-with-http2-optional">Faster loading with HTTP/2
+(optional)</h2>
+<p>A page of icons loads many small images. Over plain HTTP the browser
+fetches about 6 at a time; over HTTPS with HTTP/2 it fetches them in
+parallel.</p>
+<ul>
+<li>Use your existing reverse proxy (Caddy, Nginx Proxy Manager,
+Traefik) with HTTP/2 enabled, <strong>or</strong> use the bundled Caddy
+front end:
+<code>docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build</code>,
+then open <code>https://&lt;your-host&gt;:3322</code>.</li>
+<li>The bundled proxy uses its own certificate, so the browser shows a
+warning until you trust Caddy’s local CA (or you use a proxy with a real
+certificate).</li>
+<li>Any proxy adds <code>X-Forwarded-*</code> headers, so <strong>No
+login on local network</strong> will not apply to requests that come
+through it.</li>
+<li>The bundled files are untested on ZimaOS; the ZimaOS app definition
+(<code>IconShelf.yml</code>) is unchanged.</li>
+</ul>
+<h2 id="user-accounts">User accounts and read-only access</h2>
+<p>The administrator (the <code>ICON_SHELF_USERNAME</code> /
+<code>ICON_SHELF_PASSWORD</code> account) can give other people their own
+sign-in under <strong>Settings → Users</strong>.</p>
+<ol>
+<li>Type your administrator password at the top of the Users section. It
+is asked for on every change.</li>
+<li>Under <strong>New account</strong>, enter a username and a password of
+at least 12 characters.</li>
+<li>Leave <strong>Read only (view icons only)</strong> ticked to let that
+person look at icons without changing anything, or untick it for a
+standard account that can also add, edit, move, delete and share
+icons.</li>
+<li>For a read-only account, optionally tick <strong>Only let this account see selected collections</strong> and choose which collections it can open.</li>
+<li>Press <strong>Create account</strong>.</li>
+</ol>
+<ul>
+<li><strong>Read-only</strong> accounts can browse, search, preview, copy
+SVG and download icons (including as a ZIP), and can try colours on an SVG icon as a preview that is never saved. They cannot upload, edit,
+rename, move, delete or share, and they do not see <strong>Manage shared</strong>, the <strong>Bin</strong> or any public links.</li>
+<li><strong>Standard</strong> accounts can use the bin, but cannot open users, two-factor
+sign-in, access settings or backups.</li>
+<li>A read-only account limited to chosen collections only sees the icons in those collections and their subfolders. Everything else is hidden and cannot be opened or downloaded. Use <strong>Collections…</strong> next to the account to change this later; renaming a collection keeps the access, deleting it removes it.</li>
+<li>Use <strong>Make read only / Allow editing</strong>, <strong>New
+password</strong> or <strong>Delete</strong> next to an account to change
+it. Changes apply straight away, and a new password or deletion signs
+that account out.</li>
+<li>Two-factor sign-in applies to the administrator account only.
+Accounts are not included in backups and are stored in
+<code>icons/.icon-shelf-users.json</code>.</li>
+</ul>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>AI files need to be PDF-compatible, and PSD files need “Maximize
+Compatibility” for previews to render.</li>
+</ul>

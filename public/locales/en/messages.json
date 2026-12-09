@@ -1,0 +1,774 @@
+{
+  "meta": {
+    "name": "English",
+    "locale": "en",
+    "dir": "ltr"
+  },
+  "app": {
+    "title": "Icon Shelf — Your icon workspace"
+  },
+  "common": {
+    "allIcons": "All icons",
+    "cancel": "Cancel",
+    "cancelled": "Cancelled",
+    "close": "Close",
+    "copy": "Copy",
+    "copyLink": "Copy link",
+    "copySvg": "Copy SVG",
+    "create": "Create",
+    "default": "Default",
+    "delete": "Delete",
+    "details": "Details",
+    "download": "Download",
+    "failedCount": "{count} failed",
+    "favorites": "Favorites",
+    "format": "Format",
+    "iconsCount": {
+      "one": "{count} icon",
+      "other": "{count} icons"
+    },
+    "listSeparator": ", ",
+    "manageCollections": "Manage collections",
+    "manageShared": "Manage shared",
+    "newCollection": "New collection",
+    "ok": "OK",
+    "open": "Open",
+    "password": "Password",
+    "pasteSvg": "Paste SVG",
+    "readOnly": "Read only",
+    "recentlyViewed": "Recently viewed",
+    "rename": "Rename",
+    "save": "Save",
+    "select": "Select",
+    "selectAll": "Select all",
+    "settings": "Settings",
+    "share": "Share",
+    "shared": "Shared",
+    "someSkipped": "Some icons were skipped",
+    "stopSharing": "Stop sharing",
+    "stop": "Stop",
+    "unsorted": "Unsorted",
+    "username": "Username"
+  },
+  "sidebar": {
+    "collections": "Collections",
+    "combineHint": "Click to add/remove this collection from a combined view",
+    "library": "Library",
+    "expandCollections": "Expand collections",
+    "collapseCollections": "Collapse collections",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all"
+  },
+  "toolbar": {
+    "addIcon": "Add icon",
+    "category": "Category",
+    "clearSearch": "Clear search",
+    "displaySvgTextInsteadOf": "Display SVG <title> text instead of filenames",
+    "favouritesFirst": "Favourites first",
+    "filterByCollection": "Filter by collection",
+    "gridView": "Grid view",
+    "gridViewG": "Grid view (G)",
+    "libraryCollections": "Library & collections",
+    "listView": "List view",
+    "listViewL": "List view (L)",
+    "name": "Name",
+    "nameAZ": "Name A–Z",
+    "nameZA": "Name Z–A",
+    "openMenu": "Open menu",
+    "recentlyAdded": "Recently added",
+    "recentlyModified": "Recently modified",
+    "refreshLibrary": "Refresh library",
+    "refreshLibraryR": "Refresh library (R)",
+    "renameFilenamesUsingSvg": "Rename filenames using SVG <title>",
+    "renameFilenamesUsingSvgTitles": "Rename filenames using SVG titles",
+    "searchYourIconLibrary": "Search your icon library…",
+    "selectSeveralIcons": "Select several icons",
+    "selectSeveralIconsShiftCtrl": "Select several icons (Shift/Ctrl-click also works)",
+    "settingsAndClipboard": "Settings and clipboard",
+    "sizeLargestFirst": "Size (largest first)",
+    "sortIcons": "Sort icons",
+    "svgTitles": "SVG titles",
+    "switchAppearance": "Switch appearance",
+    "thisAccountCanOnlyView": "This account can only view icons"
+  },
+  "library": {
+    "aTidyHomeForEvery": "A tidy home for every icon in your projects.",
+    "addIcons": "Add icons",
+    "allCollections": "All collections",
+    "allFormats": "All formats",
+    "collectionSubtitle": "A collection for this project.",
+    "collectionsCount": {
+      "one": "{count} collection",
+      "other": "{count} collections"
+    },
+    "emptyLibrary": "Add SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD or Android XML files, or choose another collection to get started.",
+    "emptySearch": "Try another search, or clear your filters.",
+    "emptyShared": "No icons are shared yet. Open an icon and choose Share to create a public link.",
+    "emptyTitle": "Nothing here just yet",
+    "favoritesSubtitle": "Your hand-picked icons, all in one place.",
+    "loadFailed": "Could not load the icon library.<br>{error}<br><br>Check that the icons folder is mounted.",
+    "loadingMore": "Loading more icons…",
+    "recentSubtitle": "Pick up where you left off.",
+    "selectIcon": "Select {name}",
+    "sharedSubtitle": "Icons that currently have a public link.",
+    "showingFrom": "Showing icons from: {names}",
+    "stats": {
+      "collections": {
+        "one": "<b>{count}</b> collection",
+        "other": "<b>{count}</b> collections"
+      },
+      "favorites": {
+        "one": "<b>{count}</b> favorite",
+        "other": "<b>{count}</b> favorites"
+      },
+      "icons": {
+        "one": "<b>{count}</b> icon",
+        "other": "<b>{count}</b> icons"
+      }
+    },
+    "toggleFavorite": "Toggle favorite",
+    "yourDesignAssets": "Your design assets"
+  },
+  "categories": {
+    "all": "All",
+    "arrows": "Arrows",
+    "commerce": "Commerce",
+    "communication": "Communication",
+    "devices": "Devices",
+    "files": "Files",
+    "interface": "Interface",
+    "maps": "Maps",
+    "media": "Media",
+    "other": "Other"
+  },
+  "formats": {
+    "unknown": "Other"
+  },
+  "select": {
+    "clear": "Clear",
+    "count": {
+      "one": "{count} selected",
+      "other": "{count} selected"
+    },
+    "createPublicLinksForThe": "Create public links for the selected icons and copy them",
+    "deselectAll": "Deselect all",
+    "disableThePublicLinksOf": "Disable the public links of the selected icons",
+    "exit": "Exit",
+    "moveTo": "Move to…",
+    "noneSelected": "None selected",
+    "removeTheSelectedIconsFrom": "Remove the selected icons from Favorites",
+    "selectAllCount": "Select all ({count})",
+    "stopSharingCount": "Stop sharing ({count})",
+    "stopCount": "Stop ({count})",
+    "unfavourite": "Unfavourite",
+    "unfavouriteCount": "Unfavourite ({count})"
+  },
+  "bulk": {
+    "cancelledEarly": "cancelled early",
+    "copyBlocked": "Your browser blocked automatic copying, so copy the link from here.",
+    "deleteCancelled": {
+      "one": "Cancelled · {count} icon deleted before stopping",
+      "other": "Cancelled · {count} icons deleted before stopping"
+    },
+    "deleteMessage": "This removes the files from the mounted library and cannot be undone.",
+    "deleteTitle": {
+      "one": "Delete {count} icon?",
+      "other": "Delete {count} icons?"
+    },
+    "deleted": {
+      "one": "Deleted {count} icon",
+      "other": "Deleted {count} icons"
+    },
+    "deleting": {
+      "one": "Deleting {count} icon…",
+      "other": "Deleting {count} icons…"
+    },
+    "downloadAll": "Download all ({count})",
+    "downloadHint": "Download the selected icons as one ZIP",
+    "downloadOrShare": "Download or share them as one ZIP",
+    "iconsSelected": {
+      "one": "{count} icon selected",
+      "other": "{count} icons selected"
+    },
+    "linksCopied": {
+      "one": "{count} public link copied",
+      "other": "{count} public links copied"
+    },
+    "linksReady": {
+      "one": "{count} public link is ready{note}. Your browser blocked automatic copying, so copy it from here.",
+      "other": "{count} public links are ready{note}. Your browser blocked automatic copying, so copy them from here."
+    },
+    "nothingShared": "Nothing was shared",
+    "preparingZip": "Preparing ZIP…",
+    "publicLinks": "Public links",
+    "shareBundle": "Share bundle ({count})",
+    "shareBundleHint": "Create one public link that downloads the selected icons as a ZIP, and copy it",
+    "shareFailed": "Could not share the selected icons",
+    "sharing": {
+      "one": "Sharing {count} icon…",
+      "other": "Sharing {count} icons…"
+    },
+    "stopMessage": "Their public links will stop working.",
+    "stopped": {
+      "one": "Stopped sharing {count} icon",
+      "other": "Stopped sharing {count} icons"
+    },
+    "stopping": {
+      "one": "Stopping {count} link…",
+      "other": "Stopping {count} links…"
+    },
+    "unfavourited": {
+      "one": "{count} icon removed from Favorites",
+      "other": "{count} icons removed from Favorites"
+    },
+    "zipDownloaded": {
+      "one": "{count} icon downloaded as a ZIP",
+      "other": "{count} icons downloaded as a ZIP"
+    },
+    "zipLinkCopied": {
+      "one": "ZIP link for {count} icon copied",
+      "other": "ZIP link for {count} icons copied"
+    },
+    "zipLinkReady": "ZIP link ready",
+    "deleteMessageBin": "The icons will be moved to the bin, where you can restore them."
+  },
+  "inspector": {
+    "bitDepth": "Bit depth",
+    "bits": "{bits}-bit",
+    "bytes": "{bytes} Bytes",
+    "chooseAnIconToInspect": "Choose an icon to inspect its details",
+    "collection": "Collection",
+    "color": "Color",
+    "colorMode": "Color mode",
+    "colorOverrideHint": "Colour override affects previews only; the SVG file is unchanged.",
+    "copyAsReact": "Copy as React",
+    "copySelectedSvg": "Copy selected SVG",
+    "customization": "Customization",
+    "deleteIcon": "Delete icon",
+    "deleteNamed": "Delete {name}",
+    "dimensions": "Dimensions",
+    "forceBlack": "Force black",
+    "forceWhite": "Force white",
+    "iconColour": "Icon colour",
+    "iconDetails": "Icon details",
+    "layers": "Layers",
+    "noIconSelected": "No icon selected",
+    "openPreview": "Open preview",
+    "convertToSvg": "Convert to SVG",
+    "convertedToSvg": "Converted to {name}",
+    "original": "Original",
+    "pasteHint": "Paste SVG from clipboard",
+    "ppi": "{dpi} ppi",
+    "qrOfLink": "QR code of the public link",
+    "qrSwitch": "Show icon or QR code",
+    "renameThisFile": "Rename this file",
+    "resolution": "Resolution",
+    "selectAnIcon": "Select an icon",
+    "showIcon": "Show the icon",
+    "showQr": "Show the QR code",
+    "showQrTitle": "Show the QR code of the public link",
+    "smart": "Smart",
+    "smartHint": "Single-colour icons: white on the dark theme, black on the light theme. Coloured icons stay original.",
+    "updated": "Updated"
+  },
+  "color": {
+    "black": "Black",
+    "brightness": "Brightness",
+    "custom": "Custom",
+    "editGroup": "Edit icon colour",
+    "editHint": "Edit the icon colour.",
+    "invalidSvg": "Could not change the colour: the SVG source is not valid SVG/XML",
+    "previewOnly": "Preview a colour (not saved).",
+    "reset": "Reset",
+    "wheel": "Colour wheel",
+    "white": "White"
+  },
+  "edit": {
+    "alreadyTight": "Already tight to the artwork",
+    "cropHint": "Shrink the viewBox to the visible artwork",
+    "cropToArtwork": "Crop to artwork",
+    "cropped": "Cropped viewBox {from} → {to} — press Save changes to keep it",
+    "invalidXml": "The SVG source is not valid XML",
+    "keepSquare": "Keep square",
+    "noSvgElement": "No <svg> element found",
+    "noViewBox": "SVG has no viewBox or size to crop",
+    "nothingVisible": "Nothing visible to crop",
+    "renderFailed": "Could not render this SVG to measure it",
+    "saveChanges": "Save changes",
+    "saved": "SVG saved",
+    "sourceHint": "Edit the SVG source above, then save your changes.",
+    "svgSource": "SVG source",
+    "trimWhitespace": "Trim outer whitespace",
+    "trimmed": "Outer whitespace trimmed — SVG content preserved"
+  },
+  "icon": {
+    "deleteMessage": "{name}\n\nThis removes the file from the mounted library.",
+    "deleteTitle": "Delete icon?",
+    "deleted": "Icon deleted",
+    "renamePrompt": "Enter a new filename or a relative path (for example Collection/name.svg).",
+    "renameTitle": "Rename icon",
+    "renamed": "Icon renamed",
+    "deleteMessageBin": "{name}\n\nThis moves the file to the bin, where you can restore it."
+  },
+  "titles": {
+    "conflicts": "Some icons were skipped because their target filename already exists.",
+    "found": {
+      "one": "Showing SVG titles · {count} title found",
+      "other": "Showing SVG titles · {count} titles found"
+    },
+    "nothingToRename": "There are no SVG icons to rename",
+    "readFailed": "Could not read SVG titles: {error}",
+    "reading": "Reading SVG titles…",
+    "renameMessage": "Read the <title> element from every SVG in the library and rename its filename to match.\n\nIcons without a usable title will be skipped. Existing files will not be overwritten.",
+    "renameTitle": "Rename files from SVG titles?",
+    "renamed": "Renamed {renamed} icons · skipped {skipped}",
+    "renaming": "Renaming files from SVG titles…",
+    "showingHint": "Showing SVG <title> text — click to show filenames"
+  },
+  "preview": {
+    "enlargedIconPreview": "Enlarged icon preview",
+    "iconPreview": "Icon preview",
+    "resetZoom": "Reset zoom",
+    "useTheControlsOrMouse": "Use the controls or mouse wheel to zoom · drag to move when zoomed in",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "dialog": {
+    "enterValue": "Enter a value",
+    "notice": "Notice",
+    "pleaseConfirm": "Please confirm"
+  },
+  "progress": {
+    "cancelling": "Cancelling…",
+    "done": "Done",
+    "of": "{done} of {total}",
+    "working": "Working…"
+  },
+  "upload": {
+    "dropSvgsIntoYourShelf": "Drop SVGs into your shelf",
+    "theyLlBeAddedTo": "They’ll be added to the selected collection",
+    "unsupported": "Choose SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD or Android XML files",
+    "uploaded": {
+      "one": "Uploaded {count} file",
+      "other": "Uploaded {count} files"
+    }
+  },
+  "paste": {
+    "addToLibrary": "Add to library",
+    "clickInTheBoxThen": "Click in the box, then press Ctrl/Cmd+V to paste the SVG markup.",
+    "svgMarkupToAdd": "SVG markup to add"
+  },
+  "clipboard": {
+    "addFailed": "Could not add SVG",
+    "added": "SVG added from clipboard",
+    "addedNamed": "Added {name} from clipboard.",
+    "blocked": "Clipboard access was blocked. Allow browser permission and try again.",
+    "blockedHttp": "Clipboard is blocked on plain HTTP. Turn on “HTTP clipboard support” in Settings.",
+    "copied": "Copied to clipboard",
+    "empty": "Clipboard is empty",
+    "filenamePrompt": "Choose a filename for the SVG from your clipboard.",
+    "notSvg": "Clipboard does not contain SVG markup",
+    "readBlocked": "Clipboard reading was blocked. Allow browser permission when prompted.",
+    "readBlockedHttp": "Clipboard reading is blocked on plain HTTP. Turn on “HTTP clipboard support” in Settings.",
+    "readUnavailable": "Clipboard reading is not available here",
+    "saveTitle": "Save pasted SVG",
+    "selectFirst": "Select an icon first",
+    "svgCopied": "SVG copied to clipboard.",
+    "unavailable": "Clipboard access unavailable in this browser"
+  },
+  "collections": {
+    "created": "Collection created",
+    "deleteMessage": "Its icons will be moved to the main library, not deleted.",
+    "deleteTitle": "Delete collection “{name}”?",
+    "deleted": "Collection deleted; icons moved to All icons",
+    "deleting": "Deleting collection…",
+    "empty": "No collections yet. Create one to organize your icons.",
+    "namePlaceholder": "Collection name",
+    "newPrompt": "Give the new collection a name.",
+    "newSubfolder": "New subfolder",
+    "renamePrompt": "Enter a new name for this collection.",
+    "renameTitle": "Rename collection",
+    "renamed": "Collection renamed",
+    "subfolder": "Subfolder",
+    "subfolderCreated": "Subfolder created",
+    "subfolderPlaceholder": "Subfolder name",
+    "subfolderPrompt": "Create a subfolder inside “{parent}”.",
+    "useSubfolderToCreateNested": "Use ＋ Subfolder to create nested categories. Deleting a collection moves its SVGs into the main library, so no icon files are lost."
+  },
+  "move": {
+    "alreadyThere": "Already in that location",
+    "cancelled": {
+      "one": "Cancelled · {count} icon moved before stopping",
+      "other": "Cancelled · {count} icons moved before stopping"
+    },
+    "chooseWhereToPutThem": "Choose where to put them. Icons keep their filenames; any that would overwrite a file with the same name are skipped.",
+    "confirm": {
+      "one": "{count} icon will be moved to “{where}”.",
+      "other": "{count} icons will be moved to “{where}”."
+    },
+    "confirmNew": {
+      "one": "{count} icon will be moved to “{where}” (a new collection will be created).",
+      "other": "{count} icons will be moved to “{where}” (a new collection will be created)."
+    },
+    "confirmTitle": {
+      "one": "Move {count} icon?",
+      "other": "Move {count} icons?"
+    },
+    "conflicts": {
+      "one": "{count} icon was skipped because a file with the same name already exists in {where}.",
+      "other": "{count} icons were skipped because a file with the same name already exists in {where}."
+    },
+    "mainLibrary": "Main library (Unsorted)",
+    "move": "Move",
+    "moveIcons": "Move icons",
+    "moved": {
+      "one": "Moved {count} icon to {where}",
+      "other": "Moved {count} icons to {where}"
+    },
+    "moving": {
+      "one": "Moving {count} icon…",
+      "other": "Moving {count} icons…"
+    },
+    "newCollection": "New collection…",
+    "newPrompt": "Use / for a subfolder, e.g. Marketing/social.",
+    "theMainLibrary": "the main library",
+    "title": {
+      "one": "Move {count} icon",
+      "other": "Move {count} icons"
+    }
+  },
+  "share": {
+    "boxHint": "Anyone with this link can view or use this icon without signing in. Only this icon is exposed.",
+    "copied": "Public link copied — anyone with it can view this icon",
+    "copySharedLink": "Copy shared link",
+    "createHint": "Create a public link and share it",
+    "created": "Public link created",
+    "createdUseCopy": "Public link created — use Copy link to copy it",
+    "linkDisabled": "Link disabled",
+    "publicLink": "Public link",
+    "qrUnavailable": "QR code unavailable",
+    "sharingOn": "Sharing on",
+    "stop": "Stop",
+    "stopHint": "Stop sharing — disables the public link"
+  },
+  "shared": {
+    "allDisabled": "All links disabled",
+    "anyoneWithALinkCan": "Anyone with a link can view or use that icon without signing in. Only the shared icon is exposed. Stopping sharing disables its link immediately.",
+    "bundlesCount": {
+      "one": "{count} ZIP bundle",
+      "other": "{count} ZIP bundles"
+    },
+    "empty": "No icons are shared yet. Open an icon and choose “Share link” to create a public link.",
+    "stopAllMessage": "All their public links will stop working.",
+    "stopAllTitle": {
+      "one": "Stop sharing {count} icon?",
+      "other": "Stop sharing {count} icons?"
+    },
+    "stopAllTitleWithBundles": "Stop sharing {icons} and {bundles}?",
+    "stopSharingAll": "Stop sharing all",
+    "stopAll": "Stop all"
+  },
+  "bundle": {
+    "bundle": "Bundle",
+    "cardHint": "ZIP bundle — click to copy the link or stop sharing",
+    "cardLabel": "{name}, ZIP bundle",
+    "defaultName": {
+      "one": "Bundle · {count} icon",
+      "other": "Bundle · {count} icons"
+    },
+    "downloadZip": "Download zip",
+    "hint": "Anyone with this link downloads a ZIP of these icons without signing in. The ZIP is built when the link is opened, so it follows renames and moves, and deleted icons drop out of it.",
+    "more": "+{count} more",
+    "publicLink": "Public ZIP link",
+    "qrLabel": "QR code of the public ZIP link",
+    "renamePrompt": "Give this bundle a name. Leave it empty to use the default name.",
+    "renameTitle": "Rename bundle",
+    "renamed": "Bundle renamed"
+  },
+  "docs": {
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "loadFailed": "Could not load this page.",
+    "loading": "Loading…",
+    "userGuide": "User guide"
+  },
+  "settings": {
+    "access": "Access",
+    "account": "Account",
+    "backup": "Backup",
+    "buyMeACoffee": "Buy me a coffee",
+    "checkingStatus": "Checking status…",
+    "chooseHowLargeTheCards": "Choose how large the cards appear in grid view.",
+    "clipboard": "Clipboard",
+    "compact": "Compact",
+    "createAccount": "Create account",
+    "createAccountsForOtherPeople": "Create accounts for other people. <b>Read only</b> accounts can browse, search, preview, copy and download icons, but cannot add, change, move, delete or share anything. You can also limit a read-only account to chosen collections. Other accounts can manage icons and collections, but not users, two-factor sign-in, access settings or backups. Two-factor sign-in applies to the administrator account only.",
+    "devicesOnYourHomeNetwork": "Devices on your home network (private IP addresses) can open Icon Shelf without a username or password. Anyone else, including visitors coming through a reverse proxy or the internet, still has to sign in. Leave this off if Icon Shelf is reachable from outside your network.",
+    "display": "Display",
+    "downloadFullBackupZip": "Download full backup (.zip)",
+    "downloadSettingsBackupJson": "Download settings backup (.json)",
+    "extraLarge": "Extra large",
+    "fullBackupZipContainsEvery": "<b>Full backup (.zip)</b> contains every icon file and empty collection, plus your settings and shared-icon links. <b>Settings backup (.json)</b> is a small file with only the settings and share links. Passwords and two-factor secrets are never included. Restore accepts either file.",
+    "gridIconSize": "Grid icon size",
+    "httpClipboardSupport": "HTTP clipboard support",
+    "iconSize": "Icon size",
+    "ifIconShelfIsUseful": "If Icon Shelf is useful to you, you can support its development.",
+    "information": "Information",
+    "version": "Version",
+    "jxlChecking": "Checking browser support…",
+    "jxlSupported": "This browser can display JPEG XL natively.",
+    "jxlUnsupported": "This browser did not report JPEG XL support, so previews will usually fall back to the server. In Chrome you may need to enable JPEG XL under chrome://flags.",
+    "language": "Language",
+    "languageAuto": "Automatic (browser)",
+    "languageHint": "Automatic follows your browser’s language. Missing translations fall back to English.",
+    "large": "Large",
+    "letsCopyAndPasteWork": "Lets copy and paste work when Icon Shelf is opened over plain HTTP (for example a LAN address). Pasting opens a box where you press Ctrl/Cmd+V.",
+    "makeTheIconItselfLarger": "Make the icon itself larger inside its tile (the area that turns blue when selected).",
+    "nativeJpegXlSupport": "Native JPEG XL support",
+    "newAccount": "New account",
+    "noLoginOnLocalNetwork": "No login on local network",
+    "password12Characters": "Password (12+ characters)",
+    "restoreFromBackup": "Restore from backup…",
+    "shortcuts": "Shortcuts",
+    "showJpegXlImagesDirectly": "Show JPEG XL images directly in the browser instead of converting them on the server. Works in browsers that can display JPEG XL (for example recent Chrome). If an image fails to decode, Icon Shelf falls back to the server preview automatically.",
+    "showListViewInTwo": "Show list view in two columns on wider screens.",
+    "signOut": "Sign out",
+    "signOutFailed": "Could not sign out",
+    "support": "Support",
+    "twoColumnsInListView": "Two columns in list view",
+    "twoFactorAuthentication": "Two-factor authentication",
+    "userGuide": "User Guide",
+    "users": "Users",
+    "yourAdministratorPasswordNeededFor": "Your administrator password (needed for every change)",
+    "bin": "Bin",
+    "binHint": "Deleted icons go to the bin first. Choose how long they stay before they are deleted automatically.",
+    "binOff": "Don’t use the bin (delete at once)",
+    "binKeep": "Keep until I empty the bin",
+    "binAfter": {
+      "one": "Delete after {count} day",
+      "other": "Delete after {count} days"
+    },
+    "binSaved": "Bin setting saved"
+  },
+  "account": {
+    "roleAdmin": "administrator",
+    "roleReadOnly": "read only (view icons only)",
+    "roleReadOnlyLimited": {
+      "one": "read only (view icons only, limited to {count} collection)",
+      "other": "read only (view icons only, limited to {count} collections)"
+    },
+    "roleStandard": "standard account",
+    "signedInAs": "Signed in as {name} — {role}."
+  },
+  "access": {
+    "allow": "Allow",
+    "lanMessage": "Only turn this on if Icon Shelf is not reachable from the internet.",
+    "lanOff": "Login required for everyone again",
+    "lanOn": "Login no longer required on your local network",
+    "lanTitle": "Allow anyone on your local network to open Icon Shelf without a password?"
+  },
+  "users": {
+    "accessUpdated": "Access updated",
+    "accountUpdated": "Account updated",
+    "adminPasswordFirst": "Enter your administrator password first",
+    "allowEditing": "Allow editing",
+    "change": "Change",
+    "collectionsButton": "Collections…",
+    "created": "Created {date}",
+    "createdToast": "Account “{name}” created",
+    "deleteMessage": "They will be signed out straight away. Their icons are not affected.",
+    "deleteTitle": "Delete account “{name}”?",
+    "deleted": "Account deleted",
+    "enterBoth": "Enter a username and a password",
+    "limitToCollections": "Only let this account see selected collections",
+    "loadFailed": "Could not load accounts.",
+    "makeReadOnly": "Make read only",
+    "newPassword": "New password",
+    "noCollections": "There are no collections yet.",
+    "none": "No extra accounts yet.",
+    "passwordChanged": "Password changed",
+    "passwordPrompt": "At least 12 characters. This account will be signed out everywhere.",
+    "readOnlyViewOnly": "Read only (view icons only)",
+    "saveAccess": "Save access",
+    "sees": "Sees: {list}",
+    "seesAll": "Sees: all collections",
+    "seesNothing": "Sees: nothing",
+    "standard": "Standard",
+    "subfoldersIncluded": "Ticking a collection also includes its subfolders.",
+    "tickOne": "Tick at least one collection, or untick the limit"
+  },
+  "twofa": {
+    "copyCodes": "Copy codes",
+    "disable": "Disable",
+    "disable2fa": "Disable 2FA",
+    "disableHint": "Confirm with your password and a current code (or a recovery code).",
+    "disabled": "Two-factor authentication disabled",
+    "enabled": "Two-factor authentication enabled",
+    "enabledStatus": {
+      "one": "Enabled — sign-in needs a code from your authenticator app. {count} recovery code left.",
+      "other": "Enabled — sign-in needs a code from your authenticator app. {count} recovery codes left."
+    },
+    "loadFailed": "Could not load two-factor status.",
+    "manualKey": "Can’t scan? Enter this key manually (time-based, 6 digits):",
+    "offStatus": "Off — add a second step to sign-in using an authenticator app (Google Authenticator, Authy, 1Password, Microsoft Authenticator…).",
+    "qrUnavailable": "QR code unavailable — enter the key manually.",
+    "saveCodes": "<b>Save these recovery codes now.</b> Each works once if you lose your phone. They will not be shown again.",
+    "setup": "Set up 2FA",
+    "step1": "<b>1.</b> Scan this QR code with your authenticator app.",
+    "step2": "<b>2.</b> Enter the 6-digit code the app shows to finish.",
+    "verifyEnable": "Verify & enable"
+  },
+  "backup": {
+    "added": "{count} added",
+    "applyingSettings": "Applying settings…",
+    "cancelled": "Backup cancelled",
+    "createFailed": "Could not create backup",
+    "creatingFull": "Creating full backup…",
+    "downloaded": "Backup downloaded",
+    "fullDownloaded": "Full backup downloaded",
+    "iconsProgress": "{done} of {total} icons",
+    "networkError": "Network error while uploading the backup",
+    "notBackup": "This is not an Icon Shelf backup file.",
+    "preparing": "Preparing…",
+    "replaced": "{count} replaced",
+    "restore": "Restore",
+    "restoreCancelled": "Restore cancelled",
+    "restoreFailed": "Could not restore backup",
+    "restoreFullMessage": "Icons in the backup are added to your library; icons with the same name are replaced and nothing is deleted. Your settings and shared-icon links are replaced by the ones in the backup.",
+    "restoreFullTitle": "Restore this full backup?",
+    "restoreSettingsMessage": {
+      "one": "Your current settings and shared-icon links will be replaced ({count} shared link in the backup).",
+      "other": "Your current settings and shared-icon links will be replaced ({count} shared links in the backup)."
+    },
+    "restoreSettingsTitle": "Restore this backup?",
+    "restored": "Restored: {summary}",
+    "restoredPlain": "Restored",
+    "restoredSkipped": {
+      "one": "Restored ({count} link skipped: icon missing)",
+      "other": "Restored ({count} links skipped: icon missing)"
+    },
+    "restoring": "Restoring backup…",
+    "restoringIcons": "Restoring icons…",
+    "savingFile": "Saving the file…",
+    "skipped": "{count} skipped",
+    "unpacking": "Unpacking the backup…",
+    "uploading": "Uploading… {done} of {total} MB"
+  },
+  "refresh": {
+    "added": "{count} added",
+    "failed": "Could not refresh the library",
+    "foldersChanged": "folders changed",
+    "modified": "{count} modified",
+    "refreshed": "Library refreshed: {changes}",
+    "removed": "{count} removed",
+    "upToDate": "Library is up to date"
+  },
+  "server": {
+    "accountGone": "That account no longer exists.",
+    "adminOnly": "Only the administrator can do that.",
+    "aiNoPreview": "This Illustrator file has no embedded PDF preview. Save it with “Create PDF Compatible File” enabled.",
+    "badAdminPassword": "Your administrator password is not correct.",
+    "badCode": "That code is not valid. Check your authenticator app and try again.",
+    "badLogin": "Incorrect username or password. Please try again.",
+    "badPasswordOrCode": "Password or code is incorrect.",
+    "bundleGone": "This bundle no longer exists.",
+    "chooseCollection": "Choose at least one collection, or allow all collections.",
+    "collectionExists": "A collection with that name already exists.",
+    "collectionNotFound": "Collection not found.",
+    "collectionsInvalid": "collections must be a list of collection names, or null for all collections.",
+    "fileDisappeared": "{name} disappeared during the backup; try again.",
+    "fileInvalid": "{name} is not a valid {format} file",
+    "xmlNotVector": "{name} is not an Android vector drawable, so it cannot be previewed",
+    "iconNotFound": "Icon not found.",
+    "invalidFolder": "Enter a valid folder path (up to 180 characters; each level up to 80 characters).",
+    "invalidPath": "Invalid path",
+    "lanNoLoginInvalid": "lanNoLogin must be true or false.",
+    "linkUnavailable": "This link is not available.",
+    "needDjxl": "JPEG XL preview requires djxl (libjxl-tools), which is not available.",
+    "needGhostscript": "{format} preview requires Ghostscript, which is not available.",
+    "needImageMagick": "PSD preview requires ImageMagick, which is not available.",
+    "noAccessToSome": "You do not have access to some of the selected icons.",
+    "noBackupFile": "No backup file was received.",
+    "noIconsSelected": "No icons were selected.",
+    "noPreview": "No preview could be rendered.",
+    "noSupportedFiles": "No supported files were supplied.",
+    "noneExist": "None of the selected icons exist any more.",
+    "notBackup": "This is not an Icon Shelf backup file.",
+    "notConfigured": "Password protection is not configured. Set ICON_SHELF_PASSWORD in docker-compose.yml and restart the container.",
+    "notFullBackup": "This is not an Icon Shelf full backup.",
+    "notSvg": "The uploaded content does not look like SVG",
+    "nothingToEncode": "Nothing to encode.",
+    "onlySvg": "Only SVG files are supported",
+    "passwordTooLong": "The password is too long (200 characters at most).",
+    "passwordTooShort": "The password must be at least 12 characters.",
+    "qrMissing": "QR codes are not available: the qrcode package is missing. Rebuild the container.",
+    "readOnly": "This account is read only.",
+    "readOnlyInvalid": "readOnly must be true or false.",
+    "reservedName": "That name is reserved by Icon Shelf.",
+    "signInExpired": "Sign-in expired. Please start again.",
+    "signInRequired": "Please sign in to access Icon Shelf.",
+    "tooManyAttempts": "Too many attempts. Please wait 15 minutes before trying again.",
+    "tooManyCodes": "Too many wrong codes. Please start again.",
+    "tooManyCollections": "Too many collections selected.",
+    "tooManyUsers": "You can have up to {count} extra accounts.",
+    "twofaAlreadyOn": "Two-factor authentication is already enabled.",
+    "twofaSetupExpired": "Setup expired. Start again to get a new QR code.",
+    "unsupportedType": "Only SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD and Android XML (vector drawable) files are supported",
+    "usernameInvalid": "The username must be 3–32 characters: letters, numbers, dot, dash, underscore or @.",
+    "usernameTaken": "That username is already taken.",
+    "zip64": "ZIP64 archives are not supported.",
+    "zipCompression": "Unsupported compression method in {name}.",
+    "zipDamaged": "The ZIP file is damaged.",
+    "zipEncrypted": "Encrypted ZIP files are not supported.",
+    "zipEntryTooLarge": "{name} is too large.",
+    "zipFileTooLarge": "{name} is too large for a ZIP backup (4 GB limit).",
+    "zipIntegrity": "{name} failed its integrity check.",
+    "zipInvalid": "This is not a valid ZIP file.",
+    "zipNeedsTwo": "Select at least two icons to share as a ZIP.",
+    "zipNeedsTwoExisting": "Select at least two icons that still exist.",
+    "zipTooManyFiles": "Too many files for one ZIP backup (65,535 limit).",
+    "binDaysInvalid": "Choose a valid auto-delete period for the bin"
+  },
+  "login": {
+    "pageTitle": "Icon Shelf · Sign in",
+    "switchAppearance": "Switch appearance",
+    "welcome": "Welcome back",
+    "intro": "Sign in to access your icon library.",
+    "username": "Username",
+    "password": "Password",
+    "trust": "Trust this device for 48 hours",
+    "submit": "Unlock Icon Shelf",
+    "failed": "Unable to sign in",
+    "twoFactorTitle": "Two-factor check",
+    "twoFactorIntro": "Enter the 6-digit code from your authenticator app, or a recovery code.",
+    "verify": "Verify"
+  },
+  "bin": {
+    "title": "Bin",
+    "hintDays": "Deleted icons stay here for {days} days and are then deleted automatically.",
+    "hintKeep": "Deleted icons stay here until you delete them for good or empty the bin.",
+    "hintOff": "The bin is switched off, so deleting an icon removes it at once. Anything still in here can be restored.",
+    "empty": "The bin is empty.",
+    "daysLeft": {
+      "one": "{count} day left",
+      "other": "{count} days left"
+    },
+    "restore": "Restore",
+    "restored": {
+      "one": "Restored {count} icon",
+      "other": "Restored {count} icons"
+    },
+    "deleteForever": "Delete forever",
+    "deleteForeverTitle": {
+      "one": "Delete {count} icon forever?",
+      "other": "Delete {count} icons forever?"
+    },
+    "deleteForeverMessage": "This cannot be undone.",
+    "emptyBin": "Empty bin",
+    "emptyTitle": "Empty the bin?",
+    "emptyMessage": "Everything in the bin will be deleted for good. This cannot be undone.",
+    "selectAll": "Select all",
+    "selectNone": "Select none",
+    "emptied": "Bin emptied",
+    "deletedForever": "Deleted forever"
+  }
+}

@@ -1,10 +1,20 @@
 # Icon Shelf
-A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
+A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD and Android XML (vector drawable) files. Icons stay as plain files in the mounted `./icons` folder; no database is needed.
 
 ![Icon Shelf 1.0.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/1.0.0_ce.png)
 ![Icon Shelf 1.0.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/1.0.0_ua.png)
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
+
+What's new in 1.1.0
+- **Language support:** the whole interface, including the user guide and shortcuts pages, can be shown in another language. Choose one under **Settings → Display → Language**, or leave it on **Automatic** to follow the browser. Polish is included, and anything not yet translated falls back to English. Each language is a folder in `public/locales/`, so more can be added (see `public/locales/TRANSLATING.md`).
+- **Bin with auto-delete:** deleting an icon now moves it to a bin instead of removing it. Open **Bin** in the sidebar (it shows how many icons are in it) to select icons and **Restore** them, **Delete forever**, or **Empty bin**. Each icon shows how many days it has left. Restored icons go back to their original collection, with " (2)" added if the name is taken. The administrator chooses what happens under **Settings → Bin**: delete after 7, 14, 30 (default), 60 or 90 days, keep until the bin is emptied by hand, or turn the bin off so deleting removes icons at once. Expired icons are removed automatically (checked hourly and at start-up). Read-only accounts cannot see the bin. Binned files are kept in a hidden `icons/.icon-shelf-bin` folder and are not part of the library, share links or full backups. Rebuild the container after updating.
+- **Android XML icons:** upload, browse, preview, download, rename, favourite and share Android vector drawables (`.xml` files with a `<vector>` root, such as `ic_launcher_foreground.xml`). Previews are drawn on the server, including gradients, group transforms, clip paths, strokes and even-odd fills, and the original file is always kept and downloaded unchanged. Files that are not vector drawables are refused on upload.
+- **Convert to SVG:** select an XML icon and press **Convert to SVG** in the right-hand panel to add a real SVG copy next to it. The XML is kept, and an existing name gets "-2" added instead of being overwritten.
+- **Collapsible Collections:** click the **Collections** heading in the sidebar to collapse or expand the whole list. Your choice is remembered, and it is included in the settings backup.
+- **Expand all / Collapse all:** a button above **Collections** opens or closes every collection that has subfolders in one click.
+- **Ticking a collection shows only its own icons:** ticking a collection's checkbox now shows only the icons directly inside that collection. Tick a subfolder's checkbox to include its icons too. Clicking the collection's name still shows its subfolders as before.
+- **UI changes:** added a share icon to the Share buttons, and updated the app icon in the light theme, other tweaks.
 
 What's new in 1.0.0
 - **Edit icon colour:** in the ••• window, **Custom**, **Black** and **White** under the large preview recolour an SVG icon. **Custom** opens a colour panel with a **colour wheel**, a brightness slider and **RGB** (0–255), **CMYK** (0–100%) and **HEX** boxes that stay in step with each other. The preview and the SVG source change straight away, **Save changes** keeps the result and **Reset** undoes it before saving. Every colour in the icon becomes the one chosen colour, so gradients become flat. See **Change icon colour** in the guide below.
@@ -51,6 +61,8 @@ What's new in 0.7.0
 - **Restore from a ZIP:** **Restore from backup…** now accepts the full ZIP as well as the small settings `.json`. Icons in the ZIP are added; icons with the same name are replaced; nothing is deleted. Settings and share links are replaced by the backup's. The old JSON backup is now labelled **Download settings backup (.json)**.
 - **Restore progress:** **Restore from backup…** with a full ZIP shows a progress bar: first the upload (MB sent, with a **Cancel** button), then the icons restored so far. Like the backup progress, this needs the updated server, so rebuild the container after updating.
 - **Adobe AI and PSD:** upload, browse, preview, download, rename, favorite and share Illustrator (`.ai`) and Photoshop (`.psd`) files. AI files must be PDF-compatible (Illustrator's default "Create PDF Compatible File" option, or legacy PostScript-based AI); they are rendered to PNG on the server with Ghostscript. PSD files are rendered from their flattened composite (Photoshop's "Maximize Compatibility" option) with ImageMagick. The Docker image now installs `imagemagick`, so **rebuild the image** after updating. Downloads and share links serve the original file.
+- **Android XML icons:** upload, browse, preview, download, rename, favorite and share Android vector drawables (`.xml` with a `<vector>` root, e.g. `ic_launcher_foreground.xml`). Previews are converted to SVG on the server, including gradients (`aapt:attr`), group transforms, clip paths, strokes and even-odd fills. The original file is always kept and downloaded unchanged. Select an XML icon and press **Convert to SVG** to add a real SVG copy next to it (the XML is kept; an existing name gets a `-2` suffix). Colour or theme references (`@color/…`, `?attr/…`) are shown in black, and sweep gradients use their middle colour. No extra tools are needed.
+- **Bin with auto-delete:** deleting an icon now moves it to a bin (the **Bin** entry in the sidebar) instead of removing it. Open the bin to restore icons (to their original collection, with a `(2)` suffix if the name is taken), delete them for good, or empty the bin. Deleted icons are removed automatically after a set time: the administrator picks 7, 14, 30 (default), 60 or 90 days, keep until emptied, or no bin at all (delete at once) under Settings → Bin. Binned files live in a hidden `.icon-shelf-bin` folder inside the icons folder and are not part of the library, share links or the full backup. Share links of a deleted icon stop working and are not brought back by a restore.
 - **Faster Adobe previews:** rendered AI, PSD, EPS and JPEG XL previews are cached on disk (keyed by file name, size and modified time, so edits refresh automatically). The grid uses small 320 px thumbnails and the inspector and preview window use a 1024 px image; the browser also caches both. Identical requests share one render, and at most 3 renders run at once.
 - **Accurate colour:** CMYK PSD files are converted to sRGB through an ICC profile (Ghostscript's bundled CMYK profile by default) instead of a naive conversion, and RGB PSDs with an embedded profile such as Adobe RGB are converted to sRGB. AI files are colour-managed by Ghostscript. If no profile is found it falls back to a basic conversion.
 - **More file details:** the inspector now shows **Dimensions** for AI files (artboard size) and, for PSD files, **Color mode**, **Bit depth**, **Resolution** (ppi) and **Layers**. The Docker image now also installs `poppler-utils`, so **rebuild the image**.
@@ -97,7 +109,7 @@ name: icon-shelf
 
 # Quick Guide
 
-Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
+Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD and Android XML.
 
 ## Start it
 
@@ -314,3 +326,8 @@ A page of icons loads many small images. Over plain HTTP the browser fetches abo
   
 ## License
 Icon Shelf is released under the MIT License. See [LICENSE](LICENSE). The license file is also included in the Docker image at `/app/LICENSE`.
+
+
+## Translations
+
+The interface can be translated: each language is a folder in `public/locales/`. See `public/locales/TRANSLATING.md`. Check a translation with `node scripts/i18n-check.mjs <lang>`.

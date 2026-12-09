@@ -1,6 +1,6 @@
 # Icon Shelf — Quick Guide
 
-Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI and PSD.
+Icon Shelf is a self-hosted icon library manager. Your icons stay as plain files in a folder, so there is no database. It supports SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD and Android XML.
 
 ## Add icons
 
@@ -23,8 +23,10 @@ icons/
 
 - Create or delete collections from the sidebar. Deleting a collection moves its icons to the main library; it does not delete them.
 - **Drag icons onto a collection** in the sidebar to move them.
+- Click the **Collections** heading to collapse or expand the whole list. The **Expand all / Collapse all** button above it opens or closes every collection that has subfolders. Both choices are remembered.
+- Click a collection's name to see its icons including those in its subfolders. Tick the small **checkbox** on a collection to combine several collections in one view: this shows only the icons directly inside each ticked collection, so tick a subfolder's checkbox as well to include its icons.
 - Use the **category and format filters** above the grid to narrow things down.
-- Sidebar views: **All icons**, **Favorites**, **Shared**.
+- Sidebar views: **All icons**, **Favorites**, **Shared** and **Bin** (the bin is hidden from read-only accounts).
 
 ## Find and browse
 
@@ -36,11 +38,19 @@ icons/
 
 ## Work with icons
 
-**Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
+**Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window. Deleting moves the icon to the **Bin**, where you can restore it (see **Bin** below).
 
 In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
 
 Colour changes are covered in **Change icon colour** below.
+
+### Android XML icons
+
+Android vector drawables (`.xml` files with a `<vector>` root, such as `ic_launcher_foreground.xml`) can be uploaded, browsed, previewed, downloaded, renamed, favourited and shared like any other icon.
+
+- Previews are drawn on the server, including gradients, group transforms, clip paths, strokes and even-odd fills. Colour or theme references (`@color/…`, `?attr/…`) are shown in black, and sweep gradients use their middle colour.
+- The original file is always kept and downloaded unchanged. Files that are not vector drawables are refused on upload.
+- Select an XML icon and press **Convert to SVG** in the right-hand panel to add a real SVG copy next to it. The XML is kept, and if the name is taken, "-2" is added instead of overwriting. Read-only accounts do not see this button.
 
 ## Change icon colour
 
@@ -86,8 +96,21 @@ All of these show the same colour. Change one and the others update. Values outs
 
 1. Click the select button, or Ctrl/Cmd+Click or Shift+Click an icon.
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
-3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**. With two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** (one ZIP) and **Share** becomes **Share bundle (N)** (one public link that downloads them as a ZIP). Icons from different collections that share a file name get " (2)", " (3)" and so on added inside the ZIP.
+3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first (deleted icons go to the **Bin**), and long jobs show a progress bar with **Cancel**. With two or more icons selected, the blue **Download** button in the right-hand panel becomes **Download all (N)** (one ZIP) and **Share** becomes **Share bundle (N)** (one public link that downloads them as a ZIP). Icons from different collections that share a file name get " (2)", " (3)" and so on added inside the ZIP.
 4. Press `Esc` to leave select mode.
+
+## Bin
+
+Deleting an icon moves it to the bin instead of removing it. Open **Bin** in the sidebar (it shows how many icons are in it).
+
+- Click an icon, or focus it and press `Space` or `Enter`, to tick it. **Select all** / **Select none** ticks or clears every icon.
+- **Restore** puts the selected icons back in their original collection, with " (2)" added if the name is taken.
+- **Delete forever** removes the selected icons, and **Empty bin** removes everything. Both ask you to confirm and cannot be undone.
+- Each icon shows how many days it has left before it is deleted automatically.
+- The administrator chooses the period under **Settings → Display → Bin**: delete after 7, 14, 30 (default), 60 or 90 days, keep until the bin is emptied by hand, or **Don’t use the bin** (deleting removes icons at once). Icons already in the bin can still be restored when the bin is switched off. Expired icons are removed automatically, checked hourly and at start-up.
+- Read-only accounts cannot see the bin.
+- Binned files are kept in a hidden `icons/.icon-shelf-bin` folder. They are not part of the library, share links or full backups. A share link of a deleted icon stops working and is not brought back by a restore.
+- Rebuild the container after updating to 1.1.0.
 
 ## Keyboard shortcuts
 
@@ -123,6 +146,17 @@ All of these show the same colour. Change one and the others update. Values outs
 | `Esc` | Cancel confirm and prompt dialogs (backdrop click does the same) |
 | `Ctrl/Cmd + V` | Paste SVG markup in the "Paste SVG" dialog (native browser paste) |
 
+### Bin window
+
+| Input | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Move between the icons and buttons |
+| `Space` or `Enter` | Tick or untick the focused icon |
+| Click | Tick or untick an icon |
+| `Esc` | Close the Bin window (or cancel a confirmation) |
+
+`Ctrl/Cmd + A` does not work here; use the **Select all** button.
+
 ### Mouse and drag
 
 - Drag files anywhere on the page to upload them.
@@ -135,7 +169,7 @@ In the right-hand panel, **Share** creates a public link (and opens the device s
 
 - Anyone with the link can view that one icon without signing in. Nothing else is exposed.
 - Tokens are random and unguessable. **Stop sharing**, or **Manage shared**, revokes them.
-- Links follow an icon when it is renamed or moved, and are removed when it is deleted.
+- Links follow an icon when it is renamed or moved. When it is deleted, the link stops working, and restoring the icon from the bin does not bring it back.
 - For a shared icon, the switch in the top right corner of the right-hand preview swaps the icon for a **QR code** of its link and back. The choice is remembered per browser. The QR code is made on the server, so rebuild the container after updating to 0.9.0 (it needs the `qrcode` package).
 - A **ZIP bundle** (**Share bundle (N)** in the right-hand panel) takes the full width of the panel, hides **Copy link**, creates one public link and copies it. Choosing the same set of icons again reuses the existing link.
 - Bundles are listed first in **Shared** and in **Manage shared**, with a bundle icon and the number of icons. Open one to see a QR code of the link, copy the link (shown in full, wrapped over several lines), download the ZIP or stop sharing. The window loads every icon in the bundle: it shows four rows and scrolls for the rest, with **+N more** under the grid. Thumbnails follow the theme, and **Force white** / **Force black** from the right-hand panel.
@@ -169,7 +203,7 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 
 **Settings → Backup** offers two kinds of backup. Passwords and two-factor secrets are never included in either.
 
-- **Download full backup (.zip):** every icon file in its collection folder, empty collections, and your display settings, no-login-on-local-network setting, share links and ZIP bundles.
+- **Download full backup (.zip):** every icon file in its collection folder, empty collections, and your display settings, no-login-on-local-network setting, share links and ZIP bundles. Icons in the bin are not included.
 - **Download settings backup (.json):** a small file with only the settings, share links and ZIP bundles.
 - **Restore from backup…:** accepts either file. For a ZIP, icons are added and same-named icons are replaced (nothing is deleted); settings, share links and bundles are replaced by the backup's. Restoring a ZIP is limited to about 2 GB.
 
@@ -177,10 +211,12 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 
 **Settings → Display** has these options. Choices are stored in the browser and included in backups.
 
+- **Language:** choose a language for the whole interface, including this guide and the shortcuts window, or leave it on **Automatic (browser)** to follow your browser. English and Polish are included, and anything not yet translated falls back to English. More languages can be added as a folder in `public/locales/` (see `public/locales/TRANSLATING.md`). The choice is remembered in a cookie.
 - **Grid icon size:** how large the cards appear in grid view. Options: **Compact**, **Default**.
 - **Icon size:** make the icon itself larger inside its tile (the area that turns blue when selected). Options: **Default**, **Large**, **Extra large**.
 - **Two columns in list view:** show list view in two columns on wider screens.
 - **Native JPEG XL:** show JPEG XL images directly in the browser instead of converting them on the server.
+- **Bin (administrator only):** how long deleted icons stay in the bin: 7, 14, 30 (default), 60 or 90 days, until you empty it, or never (**Don’t use the bin**). See **Bin** above.
 
 ## Information and support
 
@@ -215,4 +251,4 @@ The administrator can give other people their own sign-in under **Settings → U
 
 A read-only account limited to chosen collections only sees the icons in them; everything else is hidden and cannot be opened or downloaded. Use **Collections…** next to the account to change this.
 
-Read-only accounts can browse, search, preview, copy SVG and download icons, and can try colours on an SVG icon with **Custom**, **Black** and **White** as a preview that is never saved. They cannot upload, edit, rename, move, delete or share, and they do not see the Manage shared view or any public links. Standard accounts cannot open users, two-factor sign-in, access settings or backups. Use **Make read only / Allow editing**, **New password** or **Delete** next to an account to change it. Two-factor sign-in applies to the administrator account only.
+Read-only accounts can browse, search, preview, copy SVG and download icons, and can try colours on an SVG icon with **Custom**, **Black** and **White** as a preview that is never saved. They cannot upload, edit, rename, move, delete or share, and they do not see the Manage shared view, the Bin or any public links. Standard accounts can use the bin, but cannot open users, two-factor sign-in, access settings or backups. Use **Make read only / Allow editing**, **New password** or **Delete** next to an account to change it. Two-factor sign-in applies to the administrator account only.

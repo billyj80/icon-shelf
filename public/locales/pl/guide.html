@@ -1,0 +1,313 @@
+<h1 id="icon-shelf--quick-guide">Icon Shelf — Szybki przewodnik</h1>
+<p>Icon Shelf to samodzielnie hostowany menedżer biblioteki ikon. Twoje ikony są przechowywane jako zwykłe pliki w folderze, więc aplikacja nie wymaga bazy danych. Obsługuje formaty SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, PSD oraz XML z Androida (vector drawable).</p>
+<h2 id="add-icons">Dodawanie ikon</h2>
+<ul>
+<li><strong>Przycisk Dodaj ikonę</strong> na górnym pasku lub <strong>przeciągnięcie plików</strong> w dowolne miejsce na stronie.</li>
+<li><strong>Wklej SVG</strong> ze schowka za pomocą panelu po prawej stronie. Jeśli przeglądarka blokuje dostęp do schowka, otworzy się okno dialogowe, w którym można wkleić kod skrótem Ctrl/Cmd+V.</li>
+<li><strong>Umieść pliki w folderze <code>icons/</code></strong> na serwerze, a następnie naciśnij <strong>Odśwież bibliotekę</strong> (lub klawisz <code>R</code>).</li>
+</ul>
+<h2 id="collections">Kolekcje</h2>
+<p>Każdy folder wewnątrz <code>icons/</code> to osobna kolekcja. Zagnieżdżone foldery oraz słowa kluczowe w nazwach plików zasilają filtry kategorii. Pliki ikon umieszczone bezpośrednio w <code>icons/</code> pojawiają się w sekcji <strong>Nieposortowane</strong>.</p>
+<pre><code>icons/
+  Marketing/
+    arrows/
+    social/
+  Dashboard/
+    navigation/</code></pre>
+<ul>
+<li>Twórz lub usuwaj kolekcje z poziomu paska bocznego. Usunięcie kolekcji przenosi jej ikony do głównej biblioteki — nie powoduje ich usunięcia.</li>
+<li><strong>Przeciągnij ikony na kolekcję</strong> na pasku bocznym, aby je przenieść.</li>
+<li>Kliknij nagłówek <strong>Kolekcje</strong>, aby zwinąć lub rozwinąć całą listę. Przycisk <strong>Rozwiń wszystkie / Zwiń wszystkie</strong> nad nim otwiera lub zamyka wszystkie kolekcje z podfolderami. Oba wybory są zapamiętywane.</li>
+<li>Kliknij nazwę kolekcji, aby zobaczyć jej ikony wraz z ikonami z podfolderów. Zaznacz małe <strong>pole wyboru</strong> przy kolekcji, aby połączyć kilka kolekcji w jednym widoku: pokazuje to tylko ikony znajdujące się bezpośrednio w każdej zaznaczonej kolekcji, więc zaznacz także pole podfolderu, aby dołączyć jego ikony.</li>
+<li>Użyj <strong>filtrów kategorii i formatu</strong> nad siatką, aby zawęzić wyniki.</li>
+<li>Widoki paska bocznego: <strong>Wszystkie ikony</strong>, <strong>Ulubione</strong>, <strong>Udostępnione</strong> i <strong>Kosz</strong> (kosz jest ukryty dla kont tylko do odczytu).</li>
+</ul>
+<h2 id="find-and-browse">Wyszukiwanie i przeglądanie</h2>
+<ul>
+<li>Naciśnij <code>/</code>, aby wyszukać, oraz użyj przycisku <strong>×</strong>, aby wyczyścić pole.</li>
+<li>Przełączaj się między widokiem <strong>siatki</strong> (<code>G</code>) a widokiem <strong>listy</strong> (<code>L</code>).</li>
+<li>Kliknij ikonę, aby zobaczyć jej szczegóły w panelu po prawej stronie. Otwórz okno podglądu, aby uzyskać większy widok; obsługuje ono powiększenie do 1000% z gotowymi przyciskami 150, 200, 250, 500, 750 i 1000%. Gdy ikona jest większa niż okno, przeciągnij ją myszą, aby ją przesunąć; dwukrotne kliknięcie wyśrodkowuje widok.</li>
+<li>Naciśnij <code>F</code> w oknie podglądu, aby dodać ikonę do ulubionych.</li>
+<li>Pełną listę skrótów znajdziesz w sekcji <strong>Skróty klawiszowe</strong> poniżej.</li>
+</ul>
+<h2 id="work-with-icons">Praca z ikonami</h2>
+<p><strong>Pobieraj, zmieniaj nazwę, dodawaj do ulubionych, kopiuj SVG i usuwaj</strong> z poziomu prawego panelu lub okna •••. Usunięcie przenosi ikonę do <strong>Kosza</strong>, z którego można ją przywrócić (zob. sekcja <strong>Kosz</strong> poniżej).</p>
+<p>W oknie ••• możesz również edytować kod źródłowy SVG. Opcja <strong>Przytnij zewnętrzne puste miejsce</strong> usuwa wolną przestrzeń wokół kodu, a <strong>Przytnij do grafiki</strong> dopasowuje atrybut viewBox do widocznej zawartości (zaznacz <strong>Zachowaj kwadrat</strong>, aby zachować kwadratowe płótno). Naciśnij <strong>Zapisz zmiany</strong>, aby zachować wybraną edycję.</p>
+<p>Zmiany kolorów opisano w sekcji <strong>Zmiana koloru ikony</strong> poniżej.</p>
+<h3>Ikony XML z Androida</h3>
+<p>Android vector drawable (pliki <code>.xml</code> z elementem głównym <code>&lt;vector&gt;</code>, np. <code>ic_launcher_foreground.xml</code>) można przesyłać, przeglądać, wyświetlać w podglądzie, pobierać, zmieniać im nazwy, dodawać do ulubionych i udostępniać tak jak każdą inną ikonę.</p>
+<ul>
+<li>Podglądy są rysowane na serwerze, łącznie z gradientami, transformacjami grup, ścieżkami przycinania, obrysami i wypełnieniami even-odd. Odwołania do kolorów lub motywu (<code>@color/…</code>, <code>?attr/…</code>) są pokazywane na czarno, a gradienty kątowe (sweep) używają koloru środkowego.</li>
+<li>Oryginalny plik jest zawsze zachowywany i pobierany bez zmian. Pliki, które nie są vector drawable, są odrzucane przy przesyłaniu.</li>
+<li>Zaznacz ikonę XML i naciśnij <strong>Konwertuj na SVG</strong> w prawym panelu, aby dodać obok niej prawdziwą kopię SVG. Plik XML zostaje, a jeśli nazwa jest zajęta, dopisywane jest „-2” zamiast nadpisania. Konta tylko do odczytu nie widzą tego przycisku.</li>
+</ul>
+<h2 id="change-icon-colour">Zmiana koloru ikony</h2>
+<p>Zmiany kolorów działają wyłącznie dla ikon SVG i są ukryte dla innych formatów. Konta tylko do odczytu mogą używać opcji <strong>Własny</strong>, <strong>Czarny</strong> i <strong>Biały</strong> wyłącznie w ramach podglądu: przycisk <strong>Zapisz zmiany</strong> nie jest wyświetlany, nic nie jest wysyłane na serwer, a plik ikony pozostaje niezmieniony.</p>
+<h3>Wyświetlanie ikony w innym kolorze</h3>
+<p>W prawym panelu opcje <strong>✦ Inteligentny</strong>, <strong>Oryginalny</strong>, <strong>Wymuś biel</strong> oraz <strong>Wymuś czerń</strong> zmieniają tylko sposób wyświetlania ikony; sam plik nie jest modyfikowany. Tryb <strong>Inteligentny</strong> wyświetla ikony jednokolorowe na biało w ciemnym motywie i na czarno w jasnym motywie, pozostawiając ikony wielokolorowe bez zmian.</p>
+<h3>Ponowne kolorowanie pliku SVG</h3>
+<p>W oknie ••• przyciski <strong>Własny</strong>, <strong>Czarny</strong> i <strong>Biały</strong> (pod dużym podglądem) nadpisują kolory w kodzie źródłowym SVG. Podgląd i kod aktualizują się natychmiast, ignorując ustawienie Wymuś biel / Wymuś czerń z głównego okna, ale nic nie jest zapisywane, dopóki nie klikniesz <strong>Zapisz zmiany</strong>. Przyciski <strong>Czarny</strong> i <strong>Biały</strong> działają od razu i zamykają panel kolorów. Przycisk <strong>Własny</strong> otwiera panel kolorów po lewej stronie podglądu; ponowne kliknięcie zamyka go. <strong>Resetuj</strong> przywraca kod źródłowy do stanu z chwili otwarcia okna.</p>
+<h3>Panel własnego koloru</h3>
+<ul>
+<li><strong>Koło kolorów:</strong> kliknij lub przeciągnij, aby wybrać odcień i nasycenie.</li>
+<li><strong>Jasność:</strong> suwak w zakresie 0–100%.</li>
+<li><strong>RGB:</strong> czerwony, zielony i niebieski, każdy w zakresie 0–255.</li>
+<li><strong>CMYK %:</strong> cyjan, magenta, żółty i czarny, każdy w zakresie 0–100%. Jest to prosta konwersja ekranowa, a nie profil druku ICC.</li>
+<li><strong>HEX:</strong> na przykład <code>#3378ff</code>. Znak <code>#</code> jest opcjonalny, działają też skrócone formy, takie jak <code>#37f</code>.</li>
+</ul>
+<p>Wszystkie te pola reprezentują ten sam kolor, więc zmiana jednego aktualizuje pozostałe. Wartości spoza zakresu są automatycznie przycinane do dopuszczalnych granic.</p>
+<h3>Co podlega zmianie koloru</h3>
+<ul>
+<li>Wypełnienia (fill), obrysy (stroke), punkty gradientów i inne kolory przyjmują wybrany kolor (gradienty stają się jednolite).</li>
+<li>Wartości <code>none</code> oraz <code>transparent</code> są zachowywane, a maski i filtry pozostają nietknięte.</li>
+<li>Jeśli kod źródłowy nie jest prawidłowym plikiem SVG, pojawi się odpowiedni komunikat i nic nie ulegnie zmianie.</li>
+<li>Pole kodu źródłowego rozciąga się, aby wypełnić okno, dzięki czemu przycisk <strong>Zapisz zmiany</strong> zrównuje się z przyciskami kolorów.</li>
+</ul>
+<h2 id="select-several-icons">Zaznaczanie wielu ikon</h2>
+<ol type="1">
+<li>Kliknij przycisk zaznaczania lub użyj Ctrl/Cmd + kliknięcie albo Shift + kliknięcie na ikonie.</li>
+<li>Shift + kliknięcie zaznacza zakres; <code>Ctrl/Cmd+A</code> zaznacza wszystkie widoczne ikony.</li>
+<li>Użyj paska akcji, aby <strong>przenieść, usunąć, udostępnić lub zatrzymać udostępnianie</strong> zaznaczenia. W widoku <strong>Ulubione</strong> pasek wyświetla przycisk <strong>Usuń z ulubionych</strong> zamiast opcji udostępniania. Usunięcie i przeniesienie wymagają wcześniejszego potwierdzenia (usunięte ikony trafiają do <strong>Kosza</strong>), a długie operacje wyświetlają pasek postępu z przyciskiem <strong>Anuluj</strong>. Po zaznaczeniu co najmniej dwóch ikon niebieski przycisk <strong>Pobierz</strong> w prawym panelu zmienia się w <strong>Pobierz wszystko (N)</strong> (jedno archiwum ZIP), a <strong>Udostępnij</strong> w <strong>Udostępnij paczkę (N)</strong> (jeden publiczny link pobierający je jako ZIP). Ikony z różnych kolekcji o tej samej nazwie pliku otrzymują w archiwum ZIP dopisek „ (2)”, „ (3)” itd.</li>
+<li>Naciśnij <code>Esc</code>, aby opuścić tryb zaznaczania.</li>
+</ol>
+<h2 id="bin">Kosz</h2>
+<p>Usunięcie ikony przenosi ją do kosza zamiast kasować od razu. Otwórz <strong>Kosz</strong> na pasku bocznym (pokazuje, ile ikon w nim jest).</p>
+<ul>
+<li>Kliknij ikonę albo ustaw na niej fokus i naciśnij <code>Spacja</code> lub <code>Enter</code>, aby ją zaznaczyć. <strong>Zaznacz wszystko</strong> / <strong>Odznacz wszystko</strong> zaznacza lub odznacza wszystkie ikony.</li>
+<li><strong>Przywróć</strong> odkłada zaznaczone ikony do ich pierwotnej kolekcji, z dopiskiem „ (2)”, jeśli nazwa jest zajęta.</li>
+<li><strong>Usuń na stałe</strong> usuwa zaznaczone ikony, a <strong>Opróżnij kosz</strong> usuwa wszystko. Obie operacje wymagają potwierdzenia i nie można ich cofnąć.</li>
+<li>Przy każdej ikonie widać, ile dni zostało do jej automatycznego usunięcia.</li>
+<li>Administrator wybiera okres w <strong>Ustawienia → Wyświetlanie → Kosz</strong>: usuń po 7, 14, 30 (domyślnie), 60 lub 90 dniach, zachowaj, dopóki kosz nie zostanie opróżniony ręcznie, albo <strong>Nie używaj kosza (usuwaj od razu)</strong>. Ikony, które już są w koszu, można nadal przywrócić po wyłączeniu kosza. Ikony po upływie terminu są usuwane automatycznie (sprawdzanie co godzinę i przy starcie).</li>
+<li>Konta tylko do odczytu nie widzą kosza.</li>
+<li>Pliki z kosza są przechowywane w ukrytym folderze <code>icons/.icon-shelf-bin</code>. Nie należą do biblioteki, linków udostępniania ani pełnych kopii zapasowych. Link udostępniania usuniętej ikony przestaje działać i nie jest odtwarzany po jej przywróceniu.</li>
+<li>Po aktualizacji do wersji 1.1.0 przebuduj kontener.</li>
+</ul>
+<h2 id="keyboard-shortcuts">Skróty klawiszowe</h2>
+<h3 id="global">Globalne</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Klawisz</th>
+<th>Działanie</th>
+<th>Kiedy działa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>Ustaw fokus na polu wyszukiwania</td>
+<td>Gdy nie piszesz w polu tekstowym</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>Przełącz na widok siatki</td>
+<td>Gdy nie jest otwarte okno podglądu ani dialog</td>
+</tr>
+<tr class="odd">
+<td><code>L</code></td>
+<td>Przełącz na widok listy</td>
+<td>Gdy nie jest otwarte okno podglądu ani dialog</td>
+</tr>
+<tr class="even">
+<td><code>R</code></td>
+<td>Odśwież bibliotekę</td>
+<td>Gdy nie jest otwarte okno podglądu ani dialog; bez wciśniętego Ctrl/Cmd</td>
+</tr>
+<tr class="odd">
+<td><code>F</code></td>
+<td>Dodaj lub usuń otwartą ikonę z ulubionych</td>
+<td>Tylko gdy otwarte jest okno podglądu</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + Shift + C</code></td>
+<td>Pobierz zaznaczoną ikonę</td>
+<td>Zawsze, gdy zaznaczona jest ikona</td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code></td>
+<td>Zamknij okno podglądu</td>
+<td>Gdy otwarte jest okno dialogowe</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Zamknij mobilną szufladę menu i dolny panel</td>
+<td>Gdy nie jest otwarte okno dialogowe</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multi-select-mode">Tryb wielokrotnego zaznaczania</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Skrót / akcja</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Ctrl/Cmd + A</code></td>
+<td>Zaznacz wszystkie aktualnie wyświetlane ikony; odznacza je, jeśli wszystkie są już zaznaczone (nie działa podczas pisania w polu tekstowym)</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Anuluj oczekujące potwierdzenie przeniesienia/usunięcia; jeśli nic nie oczekuje, wyjdź z trybu zaznaczania</td>
+</tr>
+<tr class="odd">
+<td>Kliknięcie</td>
+<td>Dodaj lub usuń pojedynczą ikonę</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + kliknięcie</code></td>
+<td>Przełącz zaznaczenie ikony i wejdź w tryb zaznaczania (nawet z trybu zwykłego)</td>
+</tr>
+<tr class="odd">
+<td><code>Shift + kliknięcie</code></td>
+<td>Zaznacz zakres od ostatnio klikniętej ikony</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dialogs-and-forms">Okna dialogowe i formularze</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Skrót / akcja</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Enter</code></td>
+<td>Potwierdź okna zmiany nazwy i wprowadzania danych</td>
+</tr>
+<tr class="even">
+<td><code>Enter</code></td>
+<td>Zatwierdź kod konfiguracji 2FA</td>
+</tr>
+<tr class="odd">
+<td><code>Esc</code></td>
+<td>Anuluj okna potwierdzenia i wprowadzania danych (kliknięcie w tło działa tak samo)</td>
+</tr>
+<tr class="even">
+<td><code>Ctrl/Cmd + V</code></td>
+<td>Wklej kod SVG w oknie „Wklej SVG” (natywne wklejanie przeglądarki)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bin-window">Okno kosza</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Skrót / akcja</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Tab</code> / <code>Shift + Tab</code></td>
+<td>Przechodzenie między ikonami i przyciskami</td>
+</tr>
+<tr class="even">
+<td><code>Spacja</code> lub <code>Enter</code></td>
+<td>Zaznacz lub odznacz ikonę z fokusem</td>
+</tr>
+<tr class="odd">
+<td>Kliknięcie</td>
+<td>Zaznacz lub odznacz ikonę</td>
+</tr>
+<tr class="even">
+<td><code>Esc</code></td>
+<td>Zamknij okno kosza (lub anuluj potwierdzenie)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Ctrl/Cmd + A</code> nie działa w tym oknie; użyj przycisku <strong>Zaznacz wszystko</strong>.</p>
+<h3 id="mouse-and-drag">Mysz i przeciąganie</h3>
+<ul>
+<li>Przeciągnij pliki w dowolne miejsce na stronie, aby je przesłać.</li>
+<li>Przeciągnij ikony na kolekcję na pasku bocznym, aby je przenieść.</li>
+<li>Kółko myszy nad oknem podglądu powiększa i pomniejsza obraz. Gdy ikona jest większa niż okno, przeciągnij ją myszą, aby ją przesunąć; dwukrotne kliknięcie wyśrodkowuje widok.</li>
+</ul>
+<h2 id="public-share-links">Publiczne linki udostępniania</h2>
+<p>W prawym panelu przycisk <strong>Udostępnij</strong> tworzy link publiczny (i otwiera systemowe okno udostępniania, jeśli jest obsługiwane), a <strong>Kopiuj link</strong> kopiuje go do schowka. W oknie ••• przycisk <strong>Udostępnij</strong> działa tak samo i wyświetla link wraz z niebieskim przyciskiem <strong>Kopiuj link</strong> oraz opcją <strong>Zatrzymaj udostępnianie</strong>. Linki mają postać <code>https://twoj-host/s/&lt;token&gt;/icon.svg</code>.</p>
+<ul>
+<li>Każdy, kto dysponuje linkiem, może wyświetlić tę jedną ikonę bez logowania. Żadne inne zasoby nie są ujawniane.</li>
+<li>Tokeny są losowe i niemożliwe do odgadnięcia. Przycisk <strong>Zatrzymaj udostępnianie</strong> lub opcja <strong>Zarządzaj udostępnionymi</strong> unieważnia je.</li>
+<li>Linki podążają za ikoną po zmianie jej nazwy lub przeniesieniu. Po usunięciu ikony link przestaje działać, a przywrócenie jej z kosza go nie odtwarza.</li>
+<li>Dla udostępnionej ikony przełącznik w prawym górnym rogu podglądu w panelu bocznym pozwala przełączać widok między ikoną a <strong>kodem QR</strong> jej linku. Wybór jest zapamiętywany w przeglądarce. Kod QR jest generowany po stronie serwera, dlatego po aktualizacji do wersji 0.9.0 należy przebudować kontener (wymagany jest pakiet <code>qrcode</code>).</li>
+<li><strong>Paczka ZIP</strong> (przycisk <strong>Udostępnij paczkę (N)</strong> w prawym panelu) zajmuje całą szerokość panelu, ukrywa przycisk <strong>Kopiuj link</strong>, tworzy jeden link publiczny i kopiuje go. Ponowne wybranie tego samego zestawu ikon używa istniejącego linku.</li>
+<li>Paczki są wyświetlane na początku widoku <strong>Udostępnione</strong> oraz w oknie <strong>Zarządzaj udostępnionymi</strong> z ikoną paczki i liczbą elementów. Otwórz paczkę, aby zobaczyć kod QR linku, skopiować link (wyświetlany w całości w kilku wierszach), pobrać archiwum ZIP lub zatrzymać udostępnianie. Okno wczytuje wszystkie ikony z paczki: wyświetla cztery wiersze i umożliwia przewijanie reszty, pokazując informację <strong>+N więcej</strong> pod siatką. Miniatury dopasowują się do motywu oraz ustawień <strong>Wymuś biel</strong> / <strong>Wymuś czerń</strong> z prawego panelu.</li>
+<li>Przycisk <strong>Zmień nazwę</strong> (w oknie paczki) pozwala nadać paczce własną nazwę, która jest również używana jako nazwa pliku ZIP. Pozostawienie pustego pola przywraca nazwę domyślną.</li>
+<li>Archiwum ZIP jest tworzone w chwili otwarcia linku, dzięki czemu uwzględnia zmiany nazw i przeniesienia ikon oraz pomija te usunięte. Paczka bez żadnych pozostałych ikon jest automatycznie usuwana.</li>
+<li>Paczki są zapisywane w pliku <code>icons/.icon-shelf-bundles.json</code>.</li>
+<li>Linki pojedynczych ikon są zapisywane w pliku <code>icons/.icon-shelf-shares.json</code>.</li>
+<li>Aby linki działały poza siecią lokalną, sama aplikacja Icon Shelf musi być dostępna z zewnątrz (reverse proxy / HTTPS).</li>
+<li>Linki udostępniania działają niezależnie od hasła i uwierzytelniania dwuskładnikowego (2FA).</li>
+</ul>
+<h2 id="two-factor-authentication">Uwierzytelnianie dwuskładnikowe</h2>
+<p>Przejdź do <strong>Ustawienia → Uwierzytelnianie dwuskładnikowe → Skonfiguruj 2FA</strong>, zeskanuj kod QR za pomocą aplikacji TOTP i wpisz 6-cyfrowy kod. Zapisz wyświetlonych 8 kodów zapasowych.</p>
+<ul>
+<li>Logowanie wymaga wówczas podania hasła oraz 6-cyfrowego kodu (lub kodu zapasowego).</li>
+<li>Możesz wyłączyć tę funkcję w Ustawieniach, podając hasło oraz bieżący kod lub kod zapasowy.</li>
+<li>Konfiguracja jest zapisywana w pliku <code>icons/.icon-shelf-2fa.json</code>.</li>
+<li><strong>Brak dostępu do konta?</strong> Zatrzymaj kontener, usuń ten plik i uruchom kontener ponownie. Przywróci to logowanie samym hasłem.</li>
+<li>Pole wyboru <strong>Zaufaj temu urządzeniu przez 48 godzin</strong> (na ekranie logowania) pomija konieczność podawania kodu 2FA w danej przeglądarce; hasło jest nadal wymagane. Zaufanie jest czyszczone przy każdym włączeniu lub wyłączeniu 2FA.</li>
+</ul>
+<h2 id="no-login-on-the-local-network-optional">Brak logowania w sieci lokalnej (opcjonalnie)</h2>
+<p><strong>Ustawienia → Dostęp → Brak logowania w sieci lokalnej</strong> (domyślnie wyłączone). Urządzenia z prywatnych podsieci (<code>10.x</code>, <code>172.16–31.x</code>, <code>192.168.x</code>, <code>127.x</code> oraz odpowiedniki IPv6) pomijają ekran logowania. Wszyscy pozostali nadal muszą podać hasło i kod 2FA.</p>
+<ul>
+<li>Żądania zawierające nagłówki proxy (<code>X-Forwarded-For</code>, <code>X-Real-IP</code>, <code>Forwarded</code>, <code>CF-Connecting-IP</code>, …) nigdy nie są traktowane jako lokalne.</li>
+<li>Nie włączaj tej opcji, jeśli przekierowujesz porty z internetu, a Docker ukrywa prawdziwe adresy IP odwiedzających.</li>
+<li>Ustawienie jest zapisywane w pliku <code>icons/.icon-shelf-settings.json</code>; usunięcie go wyłącza tę funkcję.</li>
+<li>Zmienna <code>ICON_SHELF_PASSWORD</code> jest nadal wymagana do uruchomienia kontenera.</li>
+</ul>
+<h2 id="backup-and-restore">Kopia zapasowa i przywracanie</h2>
+<p><strong>Ustawienia → Kopia zapasowa</strong> oferuje dwa rodzaje kopii zapasowych. Hasła ani sekrety uwierzytelniania dwuskładnikowego nigdy nie są uwzględniane w żadnej z nich.</p>
+<ul>
+<li><strong>Pobierz pełną kopię zapasową (.zip):</strong> zawiera każdy plik ikony w odpowiadającym mu folderze kolekcji, puste kolekcje oraz ustawienia wyświetlania, ustawienie braku logowania w sieci lokalnej, linki udostępniania i paczki ZIP. Ikony z kosza nie są uwzględniane.</li>
+<li><strong>Pobierz kopię ustawień (.json):</strong> niewielki plik zawierający wyłącznie ustawienia, linki udostępniania i paczki ZIP.</li>
+<li><strong>Przywróć z kopii zapasowej…:</strong> akceptuje oba rodzaje plików. W przypadku archiwum ZIP ikony są dodawane, a ikony o tej samej nazwie są zastępowane (nic nie jest usuwane); ustawienia, linki udostępniania i paczki są zastępowane tymi z kopii zapasowej. Rozmiar przywracanego pliku ZIP jest ograniczony do około 2 GB.</li>
+</ul>
+<h2 id="display-settings">Ustawienia wyświetlania</h2>
+<p>Sekcja <strong>Ustawienia → Wyświetlanie</strong> zawiera następujące opcje. Wybory są zapisywane w przeglądarce i dołączane do kopii zapasowych.</p>
+<ul>
+<li><strong>Język:</strong> wybierz język całego interfejsu, w tym tej instrukcji i okna skrótów, albo zostaw <strong>Automatyczny (przeglądarka)</strong>, aby używany był język przeglądarki. Dołączone są angielski i polski, a teksty, które nie zostały jeszcze przetłumaczone, są wyświetlane po angielsku. Kolejne języki można dodać jako folder w <code>public/locales/</code> (zob. <code>public/locales/TRANSLATING.md</code>). Wybór jest zapamiętywany w ciasteczku.</li>
+<li><strong>Rozmiar kart w siatce:</strong> określa wielkość kart w widoku siatki. Opcje: <strong>Kompaktowy</strong>, <strong>Domyślny</strong>.</li>
+<li><strong>Rozmiar ikony:</strong> powiększa samą ikonę wewnątrz jej kafelka (obszaru podświetlanego na niebiesko po zaznaczeniu). Opcje: <strong>Domyślny</strong>, <strong>Duży</strong>, <strong>Bardzo duży</strong>.</li>
+<li><strong>Dwie kolumny w widoku listy:</strong> wyświetla widok listy w dwóch kolumnach na szerszych ekranach.</li>
+<li><strong>Natywna obsługa JPEG XL:</strong> wyświetla obrazy JPEG XL bezpośrednio w przeglądarce zamiast konwertować je na serwerze.</li>
+<li><strong>Kosz (tylko administrator):</strong> jak długo usunięte ikony zostają w koszu: 7, 14, 30 (domyślnie), 60 lub 90 dni, do czasu opróżnienia kosza albo wcale (<strong>Nie używaj kosza</strong>). Zob. sekcja <strong>Kosz</strong> powyżej.</li>
+</ul>
+<h2 id="information-and-support">Informacje i wsparcie</h2>
+<p>Sekcja <strong>Ustawienia → Informacje</strong> zawiera przycisk <strong>Skróty</strong> (skróty klawiszowe) oraz przycisk <strong>Instrukcja obsługi</strong>, które otwierają się wewnątrz aplikacji Icon Shelf. Sekcja <strong>Ustawienia → Wsparcie</strong> zawiera żółty przycisk <strong>Postaw mi kawę</strong>, który otwiera stronę https://buymeacoffee.com/billyj w nowej karcie.</p>
+<h2 id="performance-settings">Ustawienia wydajności</h2>
+<ul>
+<li><code>ICON_SHELF_RESCAN_SECONDS</code> (domyślnie <code>300</code>, minimum <code>30</code>, <code>0</code> = wyłączone): określa, jak często cała biblioteka jest ponownie skanowana jako zabezpieczenie na wypadek zmian dokonanych poza aplikacją Icon Shelf. Własne operacje przesyłania, przenoszenia, zmiany nazw i usuwania w Icon Shelf aktualizują widok natychmiast. Zmniejsz tę wartość, jeśli ręcznie edytujesz folder ikon na udziale sieciowym, który nie zgłasza zmian plików.</li>
+</ul>
+<h2 id="faster-loading-with-http2-optional">Szybsze ładowanie dzięki HTTP/2 (opcjonalnie)</h2>
+<p>Strona z ikonami wczytuje wiele małych obrazów. Przez zwykły protokół HTTP przeglądarka pobiera około 6 plików jednocześnie; przez HTTPS z HTTP/2 pobiera je równolegle.</p>
+<ul>
+<li>Użyj istniejącego odwrotnego proxy (Caddy, Nginx Proxy Manager, Traefik) z włączoną obsługą HTTP/2 <strong>lub</strong> skorzystaj z dołączonego front-endu Caddy: <code>docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build</code>, a następnie otwórz <code>https://&lt;twoj-host&gt;:3322</code>.</li>
+<li>Dołączone proxy korzysta z własnego certyfikatu, więc przeglądarka wyświetli ostrzeżenie, dopóki nie zaufasz lokalnemu urzędowi certyfikacji Caddy (lub nie użyjesz proxy z prawdziwym certyfikatem).</li>
+<li>Każde proxy dodaje nagłówki <code>X-Forwarded-*</code>, więc opcja <strong>Brak logowania w sieci lokalnej</strong> nie będzie miała zastosowania do żądań przechodzących przez proxy.</li>
+<li>Dołączone pliki nie były testowane na ZimaOS; definicja aplikacji ZimaOS (<code>IconShelf.yml</code>) pozostaje bez zmian.</li>
+</ul>
+<h2 id="user-accounts">Konta użytkowników i dostęp tylko do odczytu</h2>
+<p>Administrator (konto <code>ICON_SHELF_USERNAME</code> / <code>ICON_SHELF_PASSWORD</code>) może utworzyć innym osobom własne konta logowania w sekcji <strong>Ustawienia → Użytkownicy</strong>.</p>
+<ol>
+<li>Wpisz hasło administratora na górze sekcji Użytkownicy. Jest ono wymagane przy każdej zmianie.</li>
+<li>W sekcji <strong>Nowe konto</strong> wpisz nazwę użytkownika oraz hasło składające się z co najmniej 12 znaków.</li>
+<li>Pozostaw zaznaczoną opcję <strong>Tylko do odczytu (wyłącznie przeglądanie ikon)</strong>, aby pozwolić danej osobie przeglądać ikony bez możliwości wprowadzania zmian, lub odznacz ją, aby utworzyć konto standardowe, które może również dodawać, edytować, przenosić, usuwać i udostępniać ikony.</li>
+<li>W przypadku konta tylko do odczytu możesz opcjonalnie zaznaczyć <strong>Zezwalaj temu kontu tylko na przeglądanie wybranych kolekcji</strong> i wskazać, które kolekcje może otwierać.</li>
+<li>Naciśnij <strong>Utwórz konto</strong>.</li>
+</ol>
+<ul>
+<li>Konta <strong>tylko do odczytu</strong> mogą przeglądać, wyszukiwać, wyświetlać podgląd, kopiować kod SVG oraz pobierać ikony (w tym jako archiwum ZIP), a także testować kolory na ikonie SVG w ramach podglądu, który nigdy nie jest zapisywany. Nie mogą przesyłać, edytować, zmieniać nazw, przenosić, usuwać ani udostępniać ikon i nie widzą sekcji <strong>Zarządzaj udostępnionymi</strong>, kosza ani żadnych linków publicznych.</li>
+<li>Konta <strong>standardowe</strong> mogą korzystać z kosza, ale nie mają dostępu do zarządzania użytkownikami, logowania dwuskładnikowego, ustawień dostępu ani kopii zapasowych.</li>
+<li>Konto tylko do odczytu ograniczone do wybranych kolekcji widzi wyłącznie ikony znajdujące się w tych kolekcjach oraz ich podfolderach. Wszystko inne jest ukryte i nie można tego otworzyć ani pobrać. Użyj przycisku <strong>Kolekcje…</strong> obok konta, aby zmienić to później; zmiana nazwy kolekcji zachowuje dostęp, a jej usunięcie odbiera go.</li>
+<li>Użyj przycisków <strong>Ustaw jako tylko do odczytu / Zezwól na edycję</strong>, <strong>Nowe hasło</strong> lub <strong>Usuń</strong> obok konta, aby je zmodyfikować. Zmiany działają natychmiast, a ustawienie nowego hasła lub usunięcie konta wylogowuje danego użytkownika.</li>
+<li>Logowanie dwuskładnikowe dotyczy wyłącznie konta administratora. Konta nie są uwzględniane w kopiach zapasowych i są przechowywane w pliku <code>icons/.icon-shelf-users.json</code>.</li>
+</ul>
+<h2 id="tips">Wskazówki</h2>
+<ul>
+<li>Pliki AI muszą być zapisane jako zgodne z PDF, a pliki PSD wymagają włączonej opcji „Maksymalizuj zgodność”, aby ich podglądy mogły zostać wyrenderowane.</li>
+</ul>

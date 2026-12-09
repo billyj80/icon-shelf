@@ -1,3 +1,4 @@
+import { I18nError } from "./i18n.js";
 // Minimal streaming ZIP writer and a small ZIP reader, built on node:zlib only (no extra packages).
 // Writer: sequential entries with data descriptors, so files are streamed and never held in memory.
 // Reader: reads a whole archive from a Buffer. ZIP64 is not supported (archives must stay under 4 GB / 65,535 entries).
@@ -73,14 +74,14 @@ export class ZipWriter {
     if (method === 8) stages.push(zlib.createDeflateRaw({ level: 6 }));
     const packed = pipeline(...stages, () => {}); // errors surface through the async iteration below
     for await (const chunk of packed) { csize += chunk.length; await this._write(chunk); }
-    if (csize > 0xffffffff || usize > 0xffffffff) throw new Error(`${name} is too large for a ZIP backup (4 GB limit).`);
+    if (csize > 0xffffffff || usize > 0xffffffff) throw new I18nError("server.zipFileTooLarge", { name });
     const d = Buffer.alloc(16);
     d.writeUInt32LE(0x08074b50, 0); d.writeUInt32LE(crc, 4); d.writeUInt32LE(csize, 8); d.writeUInt32LE(usize, 12);
     await this._write(d);
     this.entries.push({ nameBuf, method, time, crc, csize, usize, offset, flags: 8 });
   }
   async finish() {
-    if (this.entries.length > 0xffff) throw new Error("Too many files for one ZIP backup (65,535 limit).");
+    if (this.entries.length > 0xffff) throw new I18nError("server.zipTooManyFiles");
     const start = this.offset;
     for (const e of this.entries) {
       const c = Buffer.alloc(46);
@@ -101,13 +102,13 @@ export class ZipWriter {
 export function readZip(buf, { maxEntryBytes = 256 * 1024 * 1024 } = {}) {
   let eocd = -1;
   for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error("This is not a valid ZIP file.");
+  if (eocd < 0) throw new I18nError("server.zipInvalid");
   const count = buf.readUInt16LE(eocd + 10);
   let pos = buf.readUInt32LE(eocd + 16);
-  if (count === 0xffff || pos === 0xffffffff) throw new Error("ZIP64 archives are not supported.");
+  if (count === 0xffff || pos === 0xffffffff) throw new I18nError("server.zip64");
   const entries = [];
   for (let n = 0; n < count; n++) {
-    if (pos + 46 > buf.length || buf.readUInt32LE(pos) !== 0x02014b50) throw new Error("The ZIP file is damaged.");
+    if (pos + 46 > buf.length || buf.readUInt32LE(pos) !== 0x02014b50) throw new I18nError("server.zipDamaged");
     const flags = buf.readUInt16LE(pos + 8), method = buf.readUInt16LE(pos + 10), crc = buf.readUInt32LE(pos + 16);
     const csize = buf.readUInt32LE(pos + 20), usize = buf.readUInt32LE(pos + 24);
     const nameLen = buf.readUInt16LE(pos + 28), extraLen = buf.readUInt16LE(pos + 30), commentLen = buf.readUInt16LE(pos + 32);
@@ -117,16 +118,16 @@ export function readZip(buf, { maxEntryBytes = 256 * 1024 * 1024 } = {}) {
     entries.push({
       name, dir: name.endsWith("/"), size: usize,
       read() {
-        if (flags & 1) throw new Error("Encrypted ZIP files are not supported.");
-        if (usize > maxEntryBytes) throw new Error(`${name} is too large.`);
-        if (local + 30 > buf.length || buf.readUInt32LE(local) !== 0x04034b50) throw new Error("The ZIP file is damaged.");
+        if (flags & 1) throw new I18nError("server.zipEncrypted");
+        if (usize > maxEntryBytes) throw new I18nError("server.zipEntryTooLarge", { name });
+        if (local + 30 > buf.length || buf.readUInt32LE(local) !== 0x04034b50) throw new I18nError("server.zipDamaged");
         const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
         const raw = buf.subarray(start, start + csize);
         let data;
         if (method === 0) data = Buffer.from(raw);
         else if (method === 8) data = zlib.inflateRawSync(raw, { maxOutputLength: Math.max(usize, 1) });
-        else throw new Error(`Unsupported compression method in ${name}.`);
-        if (data.length !== usize || crc32(data) !== crc) throw new Error(`${name} failed its integrity check.`);
+        else throw new I18nError("server.zipCompression", { name });
+        if (data.length !== usize || crc32(data) !== crc) throw new I18nError("server.zipIntegrity", { name });
         return data;
       }
     });
