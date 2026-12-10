@@ -38,7 +38,7 @@ main{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#
 .content{max-width:none;width:100%;padding:0 18px 24px;overflow:auto}.heading{display:none}.stats{display:none}.toolbar{margin:0 0 13px;min-height:31px}.toolbar-label{display:none}#categories{gap:6px!important}.chip{background:#242422;border-color:transparent;color:#aaa9a2;padding:6px 12px}.chip.active{background:#1e2a42;color:#a9c7ff}.sort{margin-left:auto;background:#242422;border-color:#2c2c2a}
 .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}.card{background:#242422;border:1px solid transparent;border-radius:19px;padding:11px 10px 14px;min-height:134px;box-shadow:0 4px 8px #0003}.card:hover{transform:none;border-color:#3378ff}.card.selected{border:1px solid #3378ff;box-shadow:0 0 0 1px #3378ff,0 5px 14px #0004}.preview{height:91px;background:transparent;margin:0 0 4px;border-radius:10px}.preview img{width:48px;height:48px;filter:none}.filename{text-align:center;font-size:13px;font-weight:500;color:#aaa9a2;padding:0 4px}.meta{display:none}.star{top:7px;right:9px;bottom:auto;opacity:0}.card:hover .star,.star.on{opacity:1}
 #icons.list .card{min-height:0;border-radius:12px}.empty{background:#242422;border-color:#3a3a38}
-.inspector{background:#0e0e0e;border-left:1px solid #2c2c2a;min-width:0;overflow:auto;padding:20px 18px 18px;display:flex;flex-direction:column;gap:13px}.inspector-preview{height:155px;background:#000;border-radius:8px;display:grid;place-items:center;overflow:hidden}.inspector-preview img{width:76px;height:76px;filter:none}.inspector-name{font-size:16px;font-weight:600;margin-top:1px}.inspector-size{font-size:12px;color:#8f8e88;margin-top:-9px}.inspector-section{margin-top:18px}.inspector-section h3{font-size:14px;font-weight:500;margin:0 0 11px}.inspector-row{display:flex;justify-content:space-between;gap:12px;margin:10px 0;color:#8f8e88;min-width:0}.inspector-row span{min-width:0}.inspector-row b{min-width:0;text-align:right;overflow-wrap:anywhere}.inspector-row b{font-weight:500;color:#f2f2ef}.inspector-actions{display:flex;gap:0;margin-top:auto;padding-top:20px}.inspector-actions .btn{height:45px;border-radius:8px 0 0 8px;flex:1}.inspector-actions .more{flex:0 0 54px;border-radius:0 8px 8px 0}.inspector-actions .primary{background:#3378ff;border-color:#3378ff}
+.inspector{background:#0e0e0e;border-left:1px solid #2c2c2a;min-width:0;overflow:auto;padding:20px 18px 18px;display:flex;flex-direction:column;gap:13px}.inspector-preview{height:155px;min-height:155px;flex:0 0 155px;background:#000;border-radius:8px;display:grid;place-items:center;overflow:hidden}.inspector-preview img{width:76px;height:76px;filter:none}.inspector-name{font-size:16px;font-weight:600;margin-top:1px}.inspector-size{font-size:12px;color:#8f8e88;margin-top:-9px}.inspector-section{margin-top:18px}.inspector-section h3{font-size:14px;font-weight:500;margin:0 0 11px}.inspector-row{display:flex;justify-content:space-between;gap:12px;margin:10px 0;color:#8f8e88;min-width:0}.inspector-row span{min-width:0}.inspector-row b{min-width:0;text-align:right;overflow-wrap:anywhere}.inspector-row b{font-weight:500;color:#f2f2ef}.inspector-actions{display:flex;gap:0;margin-top:auto;padding-top:20px}.inspector-actions .btn{height:45px;border-radius:8px 0 0 8px;flex:1}.inspector-actions .more{flex:0 0 54px;border-radius:0 8px 8px 0}.inspector-actions .primary{background:#3378ff;border-color:#3378ff}
 .inspector-actions .more.danger{display:grid;place-items:center;padding:0}
 .bin-symbol{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .inspector-actions .more.danger:hover{color:#ff7886;border-color:#ff7886}
@@ -1681,7 +1681,7 @@ button,.card,.chip,.collection,.star{touch-action:manipulation}
 /* Inspector preview uses the same background as the Preview window stage */
 .inspector-preview,:root.light .inspector-preview{background:var(--surface2)!important}
 .inspector-preview{position:relative}
-.inspector-qr{width:139px;height:139px;padding:3px;box-sizing:border-box;background:#fff;border-radius:8px;display:grid;place-items:center}.inspector-qr[hidden],.inspector-preview img[hidden],.qr-switch[hidden]{display:none!important}.inspector-qr svg{display:block;width:100%;height:100%}.qr-fail{font-size:11px;color:#555;text-align:center;padding:6px}
+.inspector-qr{width:116px;height:116px;max-width:100%;max-height:100%;padding:3px;box-sizing:border-box;background:#fff;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}.inspector-qr[hidden],.inspector-preview img[hidden],.qr-switch[hidden]{display:none!important}.inspector-qr svg{display:block;width:100%;height:100%}.qr-fail{font-size:11px;color:#555;text-align:center;padding:6px}
 .qr-switch{position:absolute;top:6px;right:6px;left:auto;bottom:auto;width:auto;height:auto;display:inline-flex!important;flex-direction:column!important;flex-wrap:nowrap;align-items:center;gap:2px;padding:2px;border-radius:9px;background:var(--surface);border:1px solid var(--line);z-index:2}.qr-switch button{flex:0 0 30px;width:30px!important;min-width:0;height:26px!important;margin:0;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.qr-switch button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.qr-switch button:hover{color:var(--text)}.qr-switch button[aria-pressed="true"]{background:var(--accent);color:#fff}
 /* Colour override buttons: one row, equal width and height, small gaps and side margins */
 .color-mode-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;flex-wrap:nowrap;margin:0 2px}
@@ -2071,7 +2071,7 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 .inspector-preview img{width:76px;height:76px}
 
 /* v1.2.3: expand button bottom-right; small gap between colour buttons and preview window */
-.preview-expand{top:auto;left:auto;bottom:6px;right:6px}
+.preview-expand{top:auto;left:auto;bottom:6px;right:6px;width:36px}
 .inspector-colorbar{margin:0 0 -1px!important}
 
 /* v1.2.4: Smart button same height as Rename / Paste SVG (38px) */
@@ -2217,6 +2217,37 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 }
 </style>
 
+
+<style id="inspector-preview-full-width-70-height">
+/* Full-width preview stage using 70% of the right panel height; no square constraint. */
+#inspector .inspector-preview{
+  box-sizing:border-box!important;
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  height:200px!important;
+  min-height:200px!important;
+  max-height:200px!important;
+  flex:0 0 200px!important;
+  aspect-ratio:auto!important;
+  align-self:stretch!important;
+}
+#inspector .inspector-preview>img{
+  width:112px!important;
+  height:112px!important;
+  max-width:calc(100% - 24px)!important;
+  max-height:calc(100% - 24px)!important;
+  object-fit:contain!important;
+}
+#inspector .inspector-preview>.inspector-qr{
+  width:112px!important;
+  height:112px!important;
+  max-width:calc(100% - 24px)!important;
+  max-height:calc(100% - 24px)!important;
+  flex:0 0 112px!important;
+}
+</style>
+
 </body>
 </html>
 
@@ -2229,7 +2260,6 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 @media(max-width:700px){#dialog .bigpreview>.preview-transform-group{margin-top:8px}#dialog .bigpreview>.preview-transform-group .icon-transform-btn{width:34px;height:34px;min-width:34px}#dialog .bigpreview img{padding:58px 16px 16px}}
 </style>
 
-/* Keep square directly after Crop to artwork, without auto-pushing it to the far edge */
 <style>
 .edit-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
 .edit-actions .crop-sq{margin-left:0!important;padding-left:4px!important;flex:0 0 auto!important}
@@ -2316,5 +2346,67 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 }
 @media(max-width:700px){
   #detail .edit-actions{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
+<style id="inspector-qr-equal-size-and-compact-spacing">
+/* Keep the icon and QR preview the same size and reclaim vertical space in the right panel. */
+#inspector .inspector-preview{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+}
+#inspector .inspector-preview>img{
+  width:112px!important;height:112px!important;
+  max-width:calc(100% - 24px)!important;
+  max-height:calc(100% - 24px)!important;
+  object-fit:contain!important;
+}
+#inspector .inspector-preview>.inspector-qr{
+  box-sizing:border-box!important;
+  width:112px!important;height:112px!important;
+  max-width:calc(100% - 24px)!important;
+  max-height:calc(100% - 24px)!important;
+  flex:0 0 112px!important;
+}
+#inspector .inspector-preview>.preview-expand{
+  width:30px!important;height:30px!important;
+  min-width:30px!important;min-height:30px!important;
+}
+#inspector .inspector-copygraphic{
+  margin-top:8px!important;
+  padding-top:0!important;
+  gap:6px!important;
+}
+#inspector .inspector-copygraphic + .inspector-clip-row{
+  margin-top:0!important;padding-top:0!important;
+}
+#inspector.inspector{gap:7px!important;padding-top:12px!important;padding-bottom:12px!important}
+</style>
+
+
+<style id="inspector-bottom-align-copy-to-download">
+/* Keep the complete Copy graphics-to-Download control group together at the bottom. */
+#inspector .inspector-copygraphic{
+  margin-top:auto!important;
+}
+#inspector .inspector-copygraphic + .inspector-clip-row{
+  margin-top:0!important;
+}
+#inspector .inspector-clip-row{
+  margin-top:0!important;
+}
+#inspector .inspector-share-row{
+  margin-top:0!important;
+}
+#inspector .inspector-share-row + .inspector-actions{
+  margin-top:0!important;
+}
+#inspector .inspector-actions{
+  margin-top:0!important;
 }
 </style>
