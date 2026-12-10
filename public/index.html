@@ -95,8 +95,36 @@ dialog .modalhead .btn{flex:0 0 auto}
 .topbar-row #settingsBtn,.topbar-row #themeBtn{flex:0 0 auto;width:43px;height:43px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:26px;line-height:1}
 @media(max-width:500px){.topbar-row #settingsBtn,.topbar-row #themeBtn{width:40px;height:40px;font-size:24px}}
 #refreshBtn.spinning svg{animation:refreshspin .8s linear infinite}@keyframes refreshspin{to{transform:rotate(360deg)}}
-.bin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:4px}.bin-item{border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;background:rgba(128,128,128,.08);min-width:0;outline:none}.bin-item:hover,.bin-item:focus-visible{background:rgba(128,128,128,.16)}.bin-item.on{border-color:#3378ff;box-shadow:0 0 0 1px #3378ff inset;background:rgba(51,120,255,.14)}.bin-thumb{position:relative;height:110px;display:grid;place-items:center;border-radius:7px;background:rgba(128,128,128,.12);overflow:hidden}.bin-thumb img{position:relative;max-width:88px;max-height:88px;width:88px;height:88px;object-fit:contain}.bin-name{margin-top:7px;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bin-meta{font-size:11px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bin-empty{grid-column:1/-1;padding:28px 0;text-align:center}#binDialog[open]{width:min(600px,calc(100% - 32px));height:fit-content;min-height:min(420px,92vh);max-height:92vh;max-height:92dvh}#binDialog .modalbody{flex:0 1 auto}
-</style></head>
+.bin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:4px}.bin-item{position:relative;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;background:rgba(128,128,128,.08);min-width:0;outline:none}.bin-item:hover,.bin-item:focus-visible{background:rgba(128,128,128,.16)}.bin-item.on{border-color:#3378ff;box-shadow:0 0 0 1px #3378ff inset;background:rgba(51,120,255,.14)}.bin-thumb{position:relative;height:110px;display:grid;place-items:center;border-radius:7px;background:rgba(128,128,128,.12);overflow:hidden}.bin-thumb img{position:relative;max-width:88px;max-height:88px;width:88px;height:88px;object-fit:contain}.bin-name{margin-top:7px;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bin-meta{font-size:11px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bin-empty{grid-column:1/-1;padding:28px 0;text-align:center}.bin-item .pick{position:absolute;left:13px;top:13px;width:21.5px;height:21.5px;border-radius:50%;border:2px solid var(--muted);background:var(--surface);z-index:3;box-sizing:border-box;display:grid;place-items:center;pointer-events:none;transition:background .12s,border-color .12s}
+.bin-item .pick::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.bin-item.on .pick{background:var(--accent);border-color:var(--accent)}.bin-item.on .pick::after{opacity:1}
+:root.light .bin-item.on{border-color:#0057ff;box-shadow:0 0 0 1px #0057ff inset;background:#e5eeff}:root.light .bin-item.on .pick{background:#0057ff;border-color:#0057ff}
+.bin-item{user-select:none;-webkit-user-select:none}
+#binDialog[open]{width:min(600px,calc(100% - 32px));height:fit-content;min-height:min(420px,92vh);max-height:92vh;max-height:92dvh}#binDialog .modalbody{flex:0 1 auto}
+
+.icon-websites-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.icon-websites-grid .btn{box-sizing:border-box;width:100%;height:40px;min-height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;line-height:1.15}
+@media(max-width:520px){.icon-websites-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .icon-transform-group{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}.preview-transform-group{margin:0 8px 0 0;gap:5px}.preview-transform-group .icon-transform-btn{width:34px;min-width:34px;height:34px}.icon-transform-group .icon-transform-btn{width:38px;min-width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}.icon-transform-group .icon-transform-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-manage-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;margin-top:6px}.icon-manage-actions>.btn{width:100%;min-width:0;justify-content:center;white-space:nowrap;padding-left:6px;padding-right:6px}
+</style>
+<style>
+/* Icon edit window: keep both action rows exactly the same button height. */
+#dialog .detail>:last-child>.actions:not(.icon-manage-actions)>.btn,
+#dialog .detail>:last-child>.icon-manage-actions>.btn{
+  box-sizing:border-box!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+}
+
+/* Transform controls are part of the icon editor's left preview section. */
+#dialog .detail-left>.icon-transform-group{justify-content:flex-start;margin:0 0 2px;gap:7px}
+#dialog .detail-left>.icon-transform-group .icon-transform-btn{width:38px;height:38px;min-width:38px}
+</style>
+</head>
 <body>
 <div id="mobileBackdrop" aria-hidden="true"></div>
 <div class="shell">
@@ -116,7 +144,7 @@ dialog .modalhead .btn{flex:0 0 auto}
   <header class="topbar">
     <div class="topbar-row">
       <button class="btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" title="Library &amp; collections" data-i18n-attr="title:toolbar.libraryCollections;aria-label:toolbar.openMenu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="searchwrap"><span class="searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input id="search" type="text" inputmode="search" enterkeyhint="search" placeholder="Search your icon library…" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:toolbar.searchYourIconLibrary"><span class="shortcut">/</span><button id="searchClear" class="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden data-i18n-attr="title:toolbar.clearSearch;aria-label:toolbar.clearSearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="searchwrap"><span class="searchicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><input id="search" name="icon-shelf-search-field" type="search" inputmode="search" readonly enterkeyhint="search" placeholder="Search your icon library…" value="" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-i18n-attr="placeholder:toolbar.searchYourIconLibrary"><span class="shortcut">/</span><button id="searchClear" class="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden data-i18n-attr="title:toolbar.clearSearch;aria-label:toolbar.clearSearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="spacer"></div><span class="ro-badge" title="This account can only view icons" data-i18n-attr="title:toolbar.thisAccountCanOnlyView" data-i18n="common.readOnly">Read only</span><button class="btn primary" id="uploadMain">＋ &nbsp; <span data-i18n="toolbar.addIcon">Add icon</span></button><button class="btn" id="themeBtn" type="button" title="Switch appearance" aria-label="Switch appearance" data-i18n-attr="title:toolbar.switchAppearance;aria-label:toolbar.switchAppearance"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button><button class="btn" id="settingsBtn" type="button" title="Settings and clipboard" aria-label="Settings" data-i18n-attr="title:toolbar.settingsAndClipboard;aria-label:common.settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="toolbar"><div class="cat-group"><span class="toolbar-label" data-i18n="toolbar.category">Category</span><div id="categories" style="display:flex;gap:6px;flex-wrap:wrap"></div></div><div class="view-controls"><button class="btn" id="selectModeBtn" type="button" title="Select several icons (Shift/Ctrl-click also works)" aria-pressed="false" aria-label="Select several icons" data-i18n-attr="title:toolbar.selectSeveralIconsShiftCtrl;aria-label:toolbar.selectSeveralIcons"><svg class="vc-ico" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect x="28.29" y="73.65" width="90.95" height="90.95" rx="7.76" ry="7.76"/><path d="M49.69,51.36h93.63v93.63"/><path d="M70.2,28.18h94.52v94.52"/></svg></button><button class="btn" id="gridBtn" type="button" title="Grid view (G)" aria-label="Grid view" data-i18n-attr="title:toolbar.gridViewG;aria-label:toolbar.gridView"><svg class="vc-ico" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><path d="M27.79,33.55c0-3.18,2.58-5.76,5.76-5.76h124.9c3.18,0,5.76,2.58,5.76,5.76v124.9c0,3.18-2.58,5.76-5.76,5.76H33.55c-3.18,0-5.76-2.58-5.76-5.76V33.55ZM96,27.79v136.43M164.21,96H27.79"/></svg></button><button class="btn" id="listBtn" type="button" title="List view (L)" aria-label="List view" data-i18n-attr="title:toolbar.listViewL;aria-label:toolbar.listView"><svg class="vc-ico" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><path class="vc-dots" d="M29.27,28.64h.01M29.27,96h.01M29.27,163.36h.01"/><path d="M61.69,28.64h101.04M61.69,96h101.04M61.69,163.36h101.04"/></svg></button><button class="btn" id="refreshBtn" type="button" title="Refresh library (R)" aria-label="Refresh library" data-i18n-attr="title:toolbar.refreshLibraryR;aria-label:toolbar.refreshLibrary"><svg class="vc-ico" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><path d="M28.38,96c-.33-37.35,29.68-67.88,67.03-68.21,24.61-.21,47.4,12.96,59.49,34.4M154.9,30.56v31.63h-31.63"/><path d="M163.62,96c.33,37.35-29.68,67.88-67.03,68.21-24.61.21-47.4-12.96-59.49-34.4M37.1,161.44v-31.63h31.63"/></svg></button><button class="btn" id="renameFromTitles" type="button" title="Rename filenames using SVG &lt;title&gt;" aria-label="Rename filenames using SVG titles" data-i18n-attr="title:toolbar.renameFilenamesUsingSvg;aria-label:toolbar.renameFilenamesUsingSvgTitles"><svg class="vc-ico" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><path d="M22,57.05c0-8.5,5.37-15.39,12-15.39h124c6.63,0,12,6.89,12,15.39v79.52c0,8.5-5.37,15.39-12,15.39H34c-6.63,0-12-6.89-12-15.39V57.05Z"/><path d="M101,84v13.27M101,97.27l12-4.1M101,97.27l7.42,10.73M101,97.27l-7.42,10.73M101,97.27l-12-4.1"/><path d="M125,169.32h20M125,24.04h20M135,24.04v145.28"/><path d="M58.42,99.36l14.58,19.64M58.42,99.36c14.17-3.27,13.33-24.17,0-26.36h-12.24l-.17,46M58.42,99.36l-12.34.06"/></svg></button><button class="btn title-toggle" id="showTitlesToggle" type="button" role="switch" aria-checked="false" aria-label="SVG titles" title="Display SVG &lt;title&gt; text instead of filenames" data-i18n-attr="title:toolbar.displaySvgTextInsteadOf;aria-label:toolbar.svgTitles"><span class="title-glyph" aria-hidden="true" data-i18n="toolbar.name">Name</span><span class="switch-track" aria-hidden="true"></span></button><select id="collectionFilter" class="sort" aria-label="Filter by collection" title="Filter by collection" data-i18n-attr="title:toolbar.filterByCollection;aria-label:toolbar.filterByCollection"></select><select id="sort" class="sort" aria-label="Sort icons" data-i18n-attr="aria-label:toolbar.sortIcons"><option value="name" data-i18n="toolbar.nameAZ">Name A–Z</option><option value="nameDesc" data-i18n="toolbar.nameZA">Name Z–A</option><option value="recent" data-i18n="toolbar.recentlyAdded">Recently added</option><option value="modified" data-i18n="toolbar.recentlyModified">Recently modified</option><option value="sizeDesc" data-i18n="toolbar.sizeLargestFirst">Size (largest first)</option><option value="format" data-i18n="common.format">Format</option><option value="favs" data-i18n="toolbar.favouritesFirst">Favourites first</option></select></div><div class="cat-group fmt-group"><span class="toolbar-label" data-i18n="common.format">Format</span><div id="formats" style="display:flex;gap:6px;flex-wrap:wrap"></div></div></div>
@@ -136,9 +164,9 @@ dialog .modalhead .btn{flex:0 0 auto}
 <dialog id="previewDialog" aria-labelledby="previewTitle"><div class="modalhead"><h2 id="previewTitle" data-i18n="preview.iconPreview">Icon preview</h2><div class="spacer"></div><button class="btn" id="closePreview" type="button" data-i18n="common.close">Close</button></div><div class="preview-window-body"><div class="preview-toolbar"><button class="btn" id="zoomOut" type="button" aria-label="Zoom out" data-i18n-attr="aria-label:preview.zoomOut">−</button><span class="zoom-level" id="zoomLevel">100%</span><button class="btn" id="zoomIn" type="button" aria-label="Zoom in" data-i18n-attr="aria-label:preview.zoomIn">＋</button><button class="btn" id="zoomReset" type="button" data-i18n="preview.resetZoom">Reset zoom</button><span class="zoom-presets"><button class="btn zoom-preset" type="button" data-zoom="150">150%</button><button class="btn zoom-preset" type="button" data-zoom="200">200%</button><button class="btn zoom-preset" type="button" data-zoom="250">250%</button><button class="btn zoom-preset" type="button" data-zoom="500">500%</button><button class="btn zoom-preset" type="button" data-zoom="750">750%</button><button class="btn zoom-preset" type="button" data-zoom="1000">1000%</button></span></div><div class="preview-stage" id="previewStage"><img id="previewImage" alt="Enlarged icon preview" data-i18n-attr="alt:preview.enlargedIconPreview"><div class="preview-hint" data-i18n="preview.useTheControlsOrMouse">Use the controls or mouse wheel to zoom · drag to move when zoomed in</div></div></div></dialog>
 <dialog id="shortcutsDialog" class="doc-dialog" aria-labelledby="shortcutsTitle"><div class="modalhead"><h2 id="shortcutsTitle" data-i18n="docs.keyboardShortcuts">Keyboard shortcuts</h2><div class="spacer"></div><button class="btn" id="closeShortcuts" type="button" data-i18n="common.close">Close</button></div><div class="modalbody doc-body" data-doc="shortcuts"></div></dialog>
 <dialog id="guideDialog" class="doc-dialog" aria-labelledby="guideTitle"><div class="modalhead"><h2 id="guideTitle" data-i18n="docs.userGuide">User guide</h2><div class="spacer"></div><button class="btn" id="closeGuide" type="button" data-i18n="common.close">Close</button></div><div class="modalbody doc-body" data-doc="guide"></div></dialog>
-<dialog id="pasteDialog"><div class="modalhead"><h2 data-i18n="common.pasteSvg">Paste SVG</h2><div class="spacer"></div><button class="btn" id="pasteSvgCancel" type="button" data-i18n="common.cancel">Cancel</button></div><div class="modalbody"><p class="hint" data-i18n="paste.clickInTheBoxThen">Click in the box, then press Ctrl/Cmd+V to paste the SVG markup.</p><textarea id="pasteSvgText" class="source" spellcheck="false" aria-label="SVG markup to add" placeholder="&lt;svg …&gt;…&lt;/svg&gt;" data-i18n-attr="aria-label:paste.svgMarkupToAdd"></textarea><div class="actions" style="margin:12px 0 0"><button class="btn primary" id="pasteSvgAdd" type="button" data-i18n="paste.addToLibrary">Add to library</button></div></div></dialog>
-<dialog id="settingsDialog"><div class="modalhead"><h2 data-i18n="common.settings">Settings</h2><div class="spacer"></div><button class="btn" id="closeSettings" data-i18n="common.close">Close</button></div><div class="modalbody"><h3 data-i18n="settings.display">Display</h3><div class="setting-row"><div class="setting-text"><b data-i18n="settings.language">Language</b><div class="hint" data-i18n="settings.languageHint">Automatic follows your browser’s language. Missing translations fall back to English.</div></div><select id="languageSelect" class="sort" data-i18n-attr="aria-label:settings.language"></select></div><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b data-i18n="settings.gridIconSize">Grid icon size</b><div class="hint" data-i18n="settings.chooseHowLargeTheCards">Choose how large the cards appear in grid view.</div></div><div class="seg" id="gridSizeSeg" role="radiogroup" aria-label="Grid icon size" data-i18n-attr="aria-label:settings.gridIconSize"><button type="button" role="radio" data-size="compact" aria-checked="false" data-i18n="settings.compact">Compact</button><button type="button" role="radio" data-size="default" aria-checked="false" data-i18n="common.default">Default</button></div></div><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b data-i18n="settings.iconSize">Icon size</b><div class="hint" data-i18n="settings.makeTheIconItselfLarger">Make the icon itself larger inside its tile (the area that turns blue when selected).</div></div><div class="seg" id="iconSizeSeg" role="radiogroup" aria-label="Icon size" data-i18n-attr="aria-label:settings.iconSize"><button type="button" role="radio" data-isize="default" aria-checked="false" data-i18n="common.default">Default</button><button type="button" role="radio" data-isize="large" aria-checked="false" data-i18n="settings.large">Large</button><button type="button" role="radio" data-isize="xlarge" aria-checked="false" data-i18n="settings.extraLarge">Extra large</button></div></div><div class="setting-row"><div class="setting-text"><b data-i18n="settings.twoColumnsInListView">Two columns in list view</b><div class="hint" data-i18n="settings.showListViewInTwo">Show list view in two columns on wider screens.</div></div><button class="switch" id="listTwoColToggle" type="button" role="switch" aria-checked="false" aria-label="Two columns in list view" data-i18n-attr="aria-label:settings.twoColumnsInListView"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="setting-row"><div class="setting-text"><b data-i18n="settings.nativeJpegXlSupport">Native JPEG XL support</b><div class="hint" data-i18n="settings.showJpegXlImagesDirectly">Show JPEG XL images directly in the browser instead of converting them on the server. Works in browsers that can display JPEG XL (for example recent Chrome). If an image fails to decode, Icon Shelf falls back to the server preview automatically.</div><div class="hint" id="jxlStatus" role="status" aria-live="polite"></div></div><button class="switch" id="nativeJxlToggle" type="button" role="switch" aria-checked="false" aria-label="Native JPEG XL support" data-i18n-attr="aria-label:settings.nativeJpegXlSupport"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="admin-only"><div class="setting-row"><div class="setting-text"><b data-i18n="settings.bin">Bin</b><div class="hint" data-i18n="settings.binHint">Deleted icons go to the bin first. Choose how long they stay before they are deleted automatically.</div></div><select id="binDaysSelect" class="sort" data-i18n-attr="aria-label:settings.bin" aria-label="Bin"></select></div></div><h3 style="margin-top:24px" data-i18n="settings.clipboard">Clipboard</h3><div class="hint" id="clipboardStatus" role="status" aria-live="polite" hidden></div><div class="setting-row" style="margin-top:14px"><div class="setting-text"><b data-i18n="settings.httpClipboardSupport">HTTP clipboard support</b><div class="hint" data-i18n="settings.letsCopyAndPasteWork">Lets copy and paste work when Icon Shelf is opened over plain HTTP (for example a LAN address). Pasting opens a box where you press Ctrl/Cmd+V.</div></div><button class="switch" id="httpClipboardToggle" type="button" role="switch" aria-checked="false" aria-label="HTTP clipboard support" data-i18n-attr="aria-label:settings.httpClipboardSupport"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="admin-only"><h3 style="margin-top:24px" data-i18n="settings.twoFactorAuthentication">Two-factor authentication</h3><p class="hint" id="twofaStatus" data-i18n="settings.checkingStatus">Checking status…</p><div id="twofaBox"></div><h3 style="margin-top:24px" data-i18n="settings.access">Access</h3><div class="setting-row"><div class="setting-text"><b data-i18n="settings.noLoginOnLocalNetwork">No login on local network</b><div class="hint" id="lanHint" data-i18n="settings.devicesOnYourHomeNetwork">Devices on your home network (private IP addresses) can open Icon Shelf without a username or password. Anyone else, including visitors coming through a reverse proxy or the internet, still has to sign in. Leave this off if Icon Shelf is reachable from outside your network.</div></div><button class="switch" id="lanNoLoginToggle" type="button" role="switch" aria-checked="false" aria-label="No login on local network" data-i18n-attr="aria-label:settings.noLoginOnLocalNetwork"><span class="switch-knob" aria-hidden="true"></span></button></div></div><h3 style="margin-top:24px" data-i18n="settings.account">Account</h3><p class="hint" id="accountInfo"></p><div class="actions" style="margin-top:10px"><button class="btn" id="signOutBtn" type="button" data-i18n="settings.signOut">Sign out</button></div><div class="admin-only"><h3 style="margin-top:24px" data-i18n="settings.users">Users</h3><p class="hint" data-i18n-html="settings.createAccountsForOtherPeople">Create accounts for other people. <b>Read only</b> accounts can browse, search, preview, copy and download icons, but cannot add, change, move, delete or share anything. You can also limit a read-only account to chosen collections. Other accounts can manage icons and collections, but not users, two-factor sign-in, access settings or backups. Two-factor sign-in applies to the administrator account only.</p><div class="sharerow"><input class="field" id="usersAdminPw" type="password" autocomplete="current-password" placeholder="Your administrator password (needed for every change)" data-i18n-attr="placeholder:settings.yourAdministratorPasswordNeededFor"></div><div id="usersList"></div><div class="sharebox" id="userForm"><div class="hint"><b data-i18n="settings.newAccount">New account</b></div><div class="sharerow"><input class="field" id="newUserName" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Username" data-i18n-attr="placeholder:common.username"><input class="field" id="newUserPw" type="password" autocomplete="new-password" placeholder="Password (12+ characters)" data-i18n-attr="placeholder:settings.password12Characters"></div><div class="sharerow"><label class="crop-sq"><input type="checkbox" id="newUserRO" checked> <span data-i18n="users.readOnlyViewOnly">Read only (view icons only)</span></label></div><div id="newUserAccess"><label class="crop-sq"><input type="checkbox" id="newUserLimit"> <span data-i18n="users.limitToCollections">Only let this account see selected collections</span></label><div class="col-picker" id="newUserCols" hidden></div></div><div class="sharerow"><button class="btn primary" id="createUser" type="button" data-i18n="settings.createAccount">Create account</button></div></div><h3 style="margin-top:24px" data-i18n="settings.backup">Backup</h3><p class="hint" data-i18n-html="settings.fullBackupZipContainsEvery"><b>Full backup (.zip)</b> contains every icon file and empty collection, plus your settings and shared-icon links. <b>Settings backup (.json)</b> is a small file with only the settings and share links. Passwords and two-factor secrets are never included. Restore accepts either file.</p><div class="actions" style="margin-top:10px"><button class="btn" id="backupFullDownload" type="button" data-i18n="settings.downloadFullBackupZip">Download full backup (.zip)</button><button class="btn" id="backupDownload" type="button" data-i18n="settings.downloadSettingsBackupJson">Download settings backup (.json)</button><button class="btn" id="backupRestore" type="button" data-i18n="settings.restoreFromBackup">Restore from backup…</button><input id="backupFile" type="file" accept="application/json,.json,application/zip,.zip" hidden></div><div class="hint" id="backupStatus" role="status" aria-live="polite" hidden></div></div><h3 style="margin-top:24px" data-i18n="settings.information">Information</h3><div class="actions" style="margin-top:10px"><button class="btn" id="openShortcuts" type="button" data-i18n="settings.shortcuts">Shortcuts</button><button class="btn" id="openGuide" type="button" data-i18n="settings.userGuide">User Guide</button></div><p class="hint" id="appVersion" style="margin-top:12px"><span data-i18n="settings.version">Version</span> 1.1.0</p><h3 style="margin-top:24px" data-i18n="settings.support">Support</h3><p class="hint" data-i18n="settings.ifIconShelfIsUseful">If Icon Shelf is useful to you, you can support its development.</p><div class="actions" style="margin-top:10px"><a class="btn" id="buyCoffee" href="https://buymeacoffee.com/billyj" target="_blank" rel="noopener noreferrer">☕ <span data-i18n="settings.buyMeACoffee">Buy me a coffee</span></a></div></div></dialog>
-<dialog id="binDialog"><div class="modalhead"><h2 data-i18n="bin.title">Bin</h2><div class="spacer"></div><button class="btn" id="closeBin" data-i18n="common.close">Close</button></div><div class="modalbody"><p class="hint" id="binHint"></p><div class="actions"><button class="btn primary" id="binRestore" type="button" data-i18n="bin.restore" disabled>Restore</button><button class="btn danger" id="binDeleteForever" type="button" data-i18n="bin.deleteForever" disabled>Delete forever</button><button class="btn" id="binSelectAll" type="button"></button><div class="spacer"></div><button class="btn danger" id="binEmpty" type="button" data-i18n="bin.emptyBin" disabled>Empty bin</button></div><div id="binList" class="bin-grid"></div></div></dialog>
+<dialog id="importIconDialog"><div class="modalhead"><h2 data-i18n="importIcon.title">Import Icon</h2><div class="spacer"></div><button class="btn" id="importIconCancel" type="button" data-i18n="common.cancel">Cancel</button></div><div class="modalbody"><p class="hint" data-i18n="importIcon.help">Paste SVG markup, Base64 text, or a complete data URI. The format is detected automatically.</p><textarea id="importIconText" class="source" spellcheck="false" aria-label="SVG or Base64 icon data" placeholder="&lt;svg …&gt;…&lt;/svg&gt; or data:image/png;base64,..." data-i18n-attr="aria-label:importIcon.inputLabel"></textarea><div class="actions" style="margin:12px 0 0"><button class="btn" id="importIconPaste" type="button" data-i18n="common.pasteSvg">Paste SVG</button><button class="btn primary" id="importIconAdd" type="button" data-i18n="importIcon.action">Import Icon</button></div></div></dialog>
+<dialog id="settingsDialog"><div class="modalhead"><h2 data-i18n="common.settings">Settings</h2><div class="spacer"></div><button class="btn" id="closeSettings" data-i18n="common.close">Close</button></div><div class="modalbody"><h3 data-i18n="settings.display">Display</h3><div class="setting-row"><div class="setting-text"><b data-i18n="settings.language">Language</b><div class="hint" data-i18n="settings.languageHint">Automatic follows your browser’s language. Missing translations fall back to English.</div></div><select id="languageSelect" class="sort" data-i18n-attr="aria-label:settings.language"></select></div><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b data-i18n="settings.gridIconSize">Grid icon size</b><div class="hint" data-i18n="settings.chooseHowLargeTheCards">Choose how large the cards appear in grid view.</div></div><div class="seg" id="gridSizeSeg" role="radiogroup" aria-label="Grid icon size" data-i18n-attr="aria-label:settings.gridIconSize"><button type="button" role="radio" data-size="compact" aria-checked="false" data-i18n="settings.compact">Compact</button><button type="button" role="radio" data-size="default" aria-checked="false" data-i18n="common.default">Default</button></div></div><div class="setting-row" style="flex-wrap:wrap"><div class="setting-text"><b data-i18n="settings.iconSize">Icon size</b><div class="hint" data-i18n="settings.makeTheIconItselfLarger">Make the icon itself larger inside its tile (the area that turns blue when selected).</div></div><div class="seg" id="iconSizeSeg" role="radiogroup" aria-label="Icon size" data-i18n-attr="aria-label:settings.iconSize"><button type="button" role="radio" data-isize="default" aria-checked="false" data-i18n="common.default">Default</button><button type="button" role="radio" data-isize="large" aria-checked="false" data-i18n="settings.large">Large</button><button type="button" role="radio" data-isize="xlarge" aria-checked="false" data-i18n="settings.extraLarge">Extra large</button></div></div><div class="setting-row"><div class="setting-text"><b data-i18n="settings.twoColumnsInListView">Two columns in list view</b><div class="hint" data-i18n="settings.showListViewInTwo">Show list view in two columns on wider screens.</div></div><button class="switch" id="listTwoColToggle" type="button" role="switch" aria-checked="false" aria-label="Two columns in list view" data-i18n-attr="aria-label:settings.twoColumnsInListView"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="setting-row"><div class="setting-text"><b data-i18n="settings.nativeJpegXlSupport">Native JPEG XL support</b><div class="hint" data-i18n="settings.showJpegXlImagesDirectly">Show JPEG XL images directly in the browser instead of converting them on the server. Works in browsers that can display JPEG XL (for example recent Chrome). If an image fails to decode, Icon Shelf falls back to the server preview automatically.</div><div class="hint" id="jxlStatus" role="status" aria-live="polite"></div></div><button class="switch" id="nativeJxlToggle" type="button" role="switch" aria-checked="false" aria-label="Native JPEG XL support" data-i18n-attr="aria-label:settings.nativeJpegXlSupport"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="admin-only"><div class="setting-row"><div class="setting-text"><b data-i18n="settings.bin">Bin</b><div class="hint" data-i18n="settings.binHint">Deleted icons go to the bin first. Choose how long they stay before they are deleted automatically.</div></div><select id="binDaysSelect" class="sort" data-i18n-attr="aria-label:settings.bin" aria-label="Bin"></select></div></div><h3 style="margin-top:24px" data-i18n="settings.clipboard">Clipboard</h3><div class="hint" id="clipboardStatus" role="status" aria-live="polite" hidden></div><div class="setting-row" style="margin-top:14px"><div class="setting-text"><b data-i18n="settings.httpClipboardSupport">HTTP clipboard support</b><div class="hint" data-i18n="settings.letsCopyAndPasteWork">Lets copy and paste work when Icon Shelf is opened over plain HTTP (for example a LAN address). Pasting opens a box where you press Ctrl/Cmd+V.</div></div><button class="switch" id="httpClipboardToggle" type="button" role="switch" aria-checked="false" aria-label="HTTP clipboard support" data-i18n-attr="aria-label:settings.httpClipboardSupport"><span class="switch-knob" aria-hidden="true"></span></button></div><div class="admin-only"><h3 style="margin-top:24px" data-i18n="settings.twoFactorAuthentication">Two-factor authentication</h3><p class="hint" id="twofaStatus" data-i18n="settings.checkingStatus">Checking status…</p><div id="twofaBox"></div><h3 style="margin-top:24px" data-i18n="settings.access">Access</h3><div class="setting-row"><div class="setting-text"><b data-i18n="settings.noLoginOnLocalNetwork">No login on local network</b><div class="hint" id="lanHint" data-i18n="settings.devicesOnYourHomeNetwork">Devices on your home network (private IP addresses) can open Icon Shelf without a username or password. Anyone else, including visitors coming through a reverse proxy or the internet, still has to sign in. Leave this off if Icon Shelf is reachable from outside your network.</div></div><button class="switch" id="lanNoLoginToggle" type="button" role="switch" aria-checked="false" aria-label="No login on local network" data-i18n-attr="aria-label:settings.noLoginOnLocalNetwork"><span class="switch-knob" aria-hidden="true"></span></button></div></div><h3 style="margin-top:24px" data-i18n="settings.account">Account</h3><p class="hint" id="accountInfo"></p><div class="actions" style="margin-top:10px"><button class="btn" id="signOutBtn" type="button" data-i18n="settings.signOut">Sign out</button></div><div class="admin-only"><h3 style="margin-top:24px" data-i18n="settings.users">Users</h3><p class="hint" data-i18n-html="settings.createAccountsForOtherPeople">Create accounts for other people. <b>Read only</b> accounts can browse, search, preview, copy and download icons, but cannot add, change, move, delete or share anything. You can also limit a read-only account to chosen collections. Other accounts can manage icons and collections, but not users, two-factor sign-in, access settings or backups. Two-factor sign-in applies to the administrator account only.</p><div class="sharerow"><input class="field" id="usersAdminPw" type="password" autocomplete="current-password" placeholder="Your administrator password (needed for every change)" data-i18n-attr="placeholder:settings.yourAdministratorPasswordNeededFor"></div><div id="usersList"></div><div class="sharebox" id="userForm"><div class="hint"><b data-i18n="settings.newAccount">New account</b></div><div class="sharerow"><input class="field" id="newUserName" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Username" data-i18n-attr="placeholder:common.username"><input class="field" id="newUserPw" type="password" autocomplete="new-password" placeholder="Password (12+ characters)" data-i18n-attr="placeholder:settings.password12Characters"></div><div class="sharerow"><label class="crop-sq"><input type="checkbox" id="newUserRO" checked> <span data-i18n="users.readOnlyViewOnly">Read only (view icons only)</span></label></div><div id="newUserAccess"><label class="crop-sq"><input type="checkbox" id="newUserLimit"> <span data-i18n="users.limitToCollections">Only let this account see selected collections</span></label><div class="col-picker" id="newUserCols" hidden></div></div><div class="sharerow"><button class="btn primary" id="createUser" type="button" data-i18n="settings.createAccount">Create account</button></div></div><h3 style="margin-top:24px" data-i18n="settings.backup">Backup</h3><p class="hint" data-i18n-html="settings.fullBackupZipContainsEvery"><b>Full backup (.zip)</b> contains every icon file and empty collection, plus your settings and shared-icon links. <b>Settings backup (.json)</b> is a small file with only the settings and share links. Passwords and two-factor secrets are never included. Restore accepts either file.</p><div class="actions" style="margin-top:10px"><button class="btn" id="backupFullDownload" type="button" data-i18n="settings.downloadFullBackupZip">Download full backup (.zip)</button><button class="btn" id="backupDownload" type="button" data-i18n="settings.downloadSettingsBackupJson">Download settings backup (.json)</button><button class="btn" id="backupRestore" type="button" data-i18n="settings.restoreFromBackup">Restore from backup…</button><input id="backupFile" type="file" accept="application/json,.json,application/zip,.zip" hidden></div><div class="hint" id="backupStatus" role="status" aria-live="polite" hidden></div></div><h3 style="margin-top:24px" data-i18n="settings.information">Information</h3><div class="actions" style="margin-top:10px"><button class="btn" id="openShortcuts" type="button" data-i18n="settings.shortcuts">Shortcuts</button><button class="btn" id="openGuide" type="button" data-i18n="settings.userGuide">User Guide</button></div><div style="margin-top:16px"><b>Icons Websites:</b><div class="icon-websites-grid" style="margin-top:8px"><a class="btn" href="https://iconshelf.com/" target="_blank" rel="noopener noreferrer">Icon Shelf</a><a class="btn" href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer">SVG Repo</a><a class="btn" href="https://iconscout.com/" target="_blank" rel="noopener noreferrer">Iconscout</a><a class="btn" href="https://thenounproject.com/" target="_blank" rel="noopener noreferrer">The Noun Project</a><a class="btn" href="https://icon-sets.iconify.design/" target="_blank" rel="noopener noreferrer">Iconify</a><a class="btn" href="https://fonts.google.com/icons" target="_blank" rel="noopener noreferrer">Google Fonts Icons</a></div></div><p class="hint" id="appVersion" style="margin-top:12px"><span data-i18n="settings.version">Version</span> 1.2.0</p><h3 style="margin-top:24px" data-i18n="settings.support">Support</h3><p class="hint" data-i18n="settings.ifIconShelfIsUseful">If Icon Shelf is useful to you, you can support its development.</p><div class="actions" style="margin-top:10px"><a class="btn" id="buyCoffee" href="https://buymeacoffee.com/billyj" target="_blank" rel="noopener noreferrer">☕ <span data-i18n="settings.buyMeACoffee">Buy me a coffee</span></a></div></div></dialog>
+<dialog id="binDialog"><div class="modalhead"><h2 data-i18n="bin.title">Bin</h2><div class="spacer"></div><button class="btn" id="closeBin" data-i18n="common.close">Close</button></div><div class="modalbody"><p class="hint" id="binHint"></p><div class="actions"><button class="btn primary" id="binRestore" type="button" disabled>Restore</button><button class="btn danger" id="binDeleteForever" type="button" disabled>Delete forever</button><button class="btn" id="binSelectAll" type="button"></button><div class="spacer"></div><button class="btn danger" id="binEmpty" type="button" data-i18n="bin.emptyBin" disabled>Empty bin</button></div><div id="binList" class="bin-grid"></div></div></dialog>
 <dialog id="bundleDialog"><div class="modalhead"><h2 id="bundleTitle" data-i18n="bundle.bundle">Bundle</h2><div class="spacer"></div><button class="btn" id="renameBundle" type="button" data-i18n="common.rename">Rename</button><button class="btn" id="closeBundle" data-i18n="common.close">Close</button></div><div class="modalbody" id="bundleBody"></div></dialog>
 <dialog id="sharedDialog"><div class="modalhead"><h2 data-i18n="common.manageShared">Manage shared</h2><div class="spacer"></div><button class="btn" id="closeShared" data-i18n="common.close">Close</button></div><div class="modalbody"><div class="actions"><button class="btn danger with-icon" id="stopAllShares"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span data-i18n="shared.stopAll">Stop all</span></button></div><div id="sharedManager"></div><p class="hint" data-i18n="shared.anyoneWithALinkCan">Anyone with a link can view or use that icon without signing in. Only the shared icon is exposed. Stopping sharing disables its link immediately.</p></div></dialog>
 <dialog id="moveDialog"><div class="modalhead"><h2 id="moveTitle" data-i18n="move.moveIcons">Move icons</h2><div class="spacer"></div><button class="btn" id="closeMove" type="button" data-i18n="common.cancel">Cancel</button></div><div class="modalbody"><p class="hint" style="margin-top:0" data-i18n="move.chooseWhereToPutThem">Choose where to put them. Icons keep their filenames; any that would overwrite a file with the same name are skipped.</p><div id="moveList"></div></div></dialog>
@@ -390,8 +418,8 @@ function paintInspector(n,info,svg){
  const dimensions=svg?((svg.svg.match(/\bwidth=["\']([^"\']+)/i)||svg.svg.match(/\bviewBox=["\'][^"\']+/i)||[])[1]||"—"):(info&&info.width?`${info.width} × ${info.height}`:info||ext!=="svg"?"—":"…");
  const colorControls=ext==="svg"?`<div class="inspector-colorbar" title="${Ta("inspector.colorOverrideHint")}"><button class="btn smart-btn" data-icon-color="smart" type="button" title="${Ta("inspector.smartHint")}">✦ ${Th("inspector.smart")}</button><div class="color-mode-group" role="group" aria-label="${Ta("inspector.iconColour")}"><button class="btn" data-icon-color="original" type="button">${Th("inspector.original")}</button><button class="btn" data-icon-color="white" type="button">${Th("inspector.forceWhite")}</button><button class="btn" data-icon-color="black" type="button">${Th("inspector.forceBlack")}</button></div></div>`:"";
  const more=ext==="svg"?`<button class="btn more" id="inspectorMore">•••</button>`:`<button class="btn more danger" id="inspectorDelete" type="button" title="${Ta("inspector.deleteNamed",{name:label(n)})}" aria-label="${Ta("inspector.deleteIcon")}"><svg class="bin-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L18 7M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7"/></svg></button>`;
- $("#inspector").innerHTML=`${SHEET_BAR}${colorControls}<div class="inspector-preview" id="inspectorPreview"><img src="${previewSrc}" alt=""><div class="inspector-qr" hidden role="img" aria-label="${Ta("inspector.qrOfLink")}"></div><div class="qr-switch" role="group" aria-label="${Ta("inspector.qrSwitch")}" hidden><button type="button" data-qr-mode="0" title="${Ta("inspector.showIcon")}" aria-label="${Ta("inspector.showIcon")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-5 3.5 3.5L15 13l5 5"/></svg></button><button type="button" data-qr-mode="1" title="${Ta("inspector.showQrTitle")}" aria-label="${Ta("inspector.showQr")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2M20 14v2M14 19v1"/></svg></button></div></div><button class="btn inspector-open-preview" id="openPreview" type="button">${Th("inspector.openPreview")}</button>${ext==="xml"&&!READONLY?`<button class="btn inspector-open-preview" id="convertXml" type="button">${Th("inspector.convertToSvg")}</button>`:""}<div class="inspector-name">${esc(label(n))}</div><div class="inspector-size">${Th("inspector.bytes",{bytes})}</div><div class="inspector-section"><h3>${Th("common.details")}</h3><div class="inspector-row"><span>${Th("common.format")}</span><b>${info?info.format:ext.toUpperCase()}</b></div><div class="inspector-row"><span>${Th("inspector.dimensions")}</span><b>${esc(dimensions)}</b></div>${detailRows}<div class="inspector-row"><span>${Th("inspector.updated")}</span><b>${updated}</b></div><div class="inspector-row"><span>${Th("inspector.collection")}</span><b title="${esc(n)}">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):T("common.unsorted"))}</b></div></div><div class="inspector-clip-row"><button class="btn" id="inspectorPaste" type="button" title="${Ta("inspector.pasteHint")}">${Th("common.pasteSvg")}</button><button class="btn" id="inspectorCopySvg" data-kind="${ext==="svg"?"copy":"rename"}" type="button" title="${ext==="svg"?Th("inspector.copySelectedSvg"):Th("inspector.renameThisFile")}">${ext==="svg"?Th("common.copySvg"):Th("common.rename")}</button></div><div class="inspector-share-row"><button class="btn ${shareMap[n]?"danger":""}" id="inspectorShare" type="button" title="${shareMap[n]?Ta("share.stopHint"):Th("share.createHint")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>${shareMap[n]?Th("share.stop"):Th("common.share")}</span></button><button class="btn" id="inspectorCopyLink" type="button" title="${Ta("share.copySharedLink")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>${Th("common.copyLink")}</span></button></div><div class="inspector-actions"><button class="btn primary" id="inspectorDownload"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg><span id="inspectorDownloadLabel">${Th("common.download")}</span></button>${more}</div>`;
- $("#inspectorPaste").onclick=pasteSvgFromClipboard;$("#inspectorCopySvg").onclick=ext==="svg"?copySelectedSvg:renameIcon;$("#inspectorDownload").onclick=()=>picked.size>1?downloadZip([...picked]):downloadSelectedIcon(n);$("#inspectorCopyLink").onclick=()=>shareFromInspector(n);$("#inspectorShare").onclick=()=>picked.size>1?shareSelectedZip():shareMap[n]?stopFromInspector(n):shareIconNative(n);$("#openPreview").onclick=()=>openPreview(n);if(ext==="xml"&&!READONLY)$("#convertXml").onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;try{const r=await api("/api/icons-convert-xml",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n})});await load();selectIcon(r.name);toast(T("inspector.convertedToSvg",{name:r.name.split("/").pop()}))}catch(err){toast(err.message);btn.disabled=false}};
+ $("#inspector").innerHTML=`${SHEET_BAR}${colorControls}<div class="inspector-preview" id="inspectorPreview"><img src="${previewSrc}" alt=""><div class="inspector-qr" hidden role="img" aria-label="${Ta("inspector.qrOfLink")}"></div><button class="preview-expand" id="openPreview" type="button" title="${Ta("inspector.openPreview")}" aria-label="${Ta("inspector.openPreview")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><div class="qr-switch" role="group" aria-label="${Ta("inspector.qrSwitch")}" hidden><button type="button" data-qr-mode="0" title="${Ta("inspector.showIcon")}" aria-label="${Ta("inspector.showIcon")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-5 3.5 3.5L15 13l5 5"/></svg></button><button type="button" data-qr-mode="1" title="${Ta("inspector.showQrTitle")}" aria-label="${Ta("inspector.showQr")}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2M20 14v2M14 19v1"/></svg></button></div></div>${ext==="xml"&&!READONLY?`<button class="btn inspector-open-preview" id="convertXml" type="button">${Th("inspector.convertToSvg")}</button>`:""}<div class="inspector-name">${esc(label(n))}</div><div class="inspector-size">${Th("inspector.bytes",{bytes})}</div><div class="inspector-section"><h3>${Th("common.details")}</h3><div class="inspector-row"><span>${Th("common.format")}</span><b>${info?info.format:ext.toUpperCase()}</b></div><div class="inspector-row"><span>${Th("inspector.dimensions")}</span><b>${esc(dimensions)}</b></div>${detailRows}<div class="inspector-row"><span>${Th("inspector.updated")}</span><b>${updated}</b></div><div class="inspector-row"><span>${Th("inspector.collection")}</span><b title="${esc(n)}">${esc(n.includes("/")?n.slice(0,n.lastIndexOf("/")):T("common.unsorted"))}</b></div></div><div class="inspector-copygraphic"><button class="btn primary cg-btn" id="inspectorCopyGraphic" type="button" title="${Ta("graphic.dragHint")}"><svg class="cg-symbol" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.2"/><path d="M16 8V6.2A2.2 2.2 0 0 0 13.8 4H6.2A2.2 2.2 0 0 0 4 6.2v7.6A2.2 2.2 0 0 0 6.2 16H8"/></svg><span class="cg-text"><b>${Th("graphic.copyGraphic")}</b><small id="cgSub"></small></span></button><div class="cg-mode" role="group" aria-label="${Ta("graphic.format")}"><button type="button" class="btn" data-cg-mode="vector"${ext==="svg"?"":" disabled"}>${Th("graphic.vector")}</button><button type="button" class="btn" data-cg-mode="bitmap">${Th("graphic.bitmap")}</button></div></div><div class="inspector-clip-row">${READONLY?"":`<button class="btn" id="inspectorImportIcon" type="button">${Th("importIcon.title")}</button>`}<button class="btn" id="inspectorCopySvg" data-kind="rename" type="button" title="${Th("inspector.renameThisFile")}">${Th("common.rename")}</button></div><div class="inspector-share-row"><button class="btn ${shareMap[n]?"danger":""}" id="inspectorShare" type="button" title="${shareMap[n]?Ta("share.stopHint"):Th("share.createHint")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>${shareMap[n]?Th("share.stop"):Th("common.share")}</span></button><button class="btn" id="inspectorCopyLink" type="button" title="${Ta("share.copySharedLink")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>${Th("common.copyLink")}</span></button></div><div class="inspector-actions"><button class="btn primary" id="inspectorDownload"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg><span id="inspectorDownloadLabel">${Th("common.download")}</span></button>${more}</div>`;
+ const importIconBtn=$("#inspectorImportIcon");if(importIconBtn)importIconBtn.onclick=openImportIconDialog;initCopyGraphic(n,ext);$("#inspectorCopySvg").onclick=renameIcon;$("#inspectorDownload").onclick=()=>picked.size>1?downloadZip([...picked]):downloadSelectedIcon(n);$("#inspectorCopyLink").onclick=()=>shareFromInspector(n);$("#inspectorShare").onclick=()=>picked.size>1?shareSelectedZip():shareMap[n]?stopFromInspector(n):shareIconNative(n);$("#openPreview").onclick=()=>openPreview(n);if(ext==="xml"&&!READONLY)$("#convertXml").onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;try{const r=await api("/api/icons-convert-xml",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:n})});await load();selectIcon(r.name);toast(T("inspector.convertedToSvg",{name:r.name.split("/").pop()}))}catch(err){toast(err.message);btn.disabled=false}};
  if(ext!=="svg")$("#inspectorDelete").onclick=()=>deleteIcon(true);
  if(ext==="svg"){$("#inspectorMore").onclick=()=>openIcon(n);document.querySelectorAll("[data-icon-color]").forEach(b=>b.onclick=()=>setIconColorMode(b.dataset.iconColor))}
  applyIconColorMode();syncInspectorBulk();
@@ -542,7 +570,27 @@ function initColorEdit(){
 }
 function fitIconDialog(){const dlg=document.getElementById("dialog");if(!dlg||!dlg.open)return;dlg.style.width="";if(window.innerWidth<=700)return;const act=document.querySelector("#detail .detail>:last-child>.actions");if(!act)return;const kids=[...act.children].filter(k=>k.offsetWidth),gap=parseFloat(getComputedStyle(act).columnGap)||7,need=kids.reduce((a,k)=>a+k.offsetWidth,0)+gap*Math.max(0,kids.length-1)-act.clientWidth;if(need>0)dlg.style.width=Math.min(dlg.offsetWidth+Math.ceil(need)+2,window.innerWidth-32)+"px"}
 window.addEventListener("resize",()=>{try{fitIconDialog()}catch{}});
-async function openIcon(n){try{selected=n;remember(n);loadShares().then(()=>{if(dialog.open&&selected===n)renderShareBox()});const d=(await fetchIconData(n))[1];selectedSvg=d.svg;$("#modalTitle").textContent=n;$("#detail").innerHTML=`<div class="detail">${!/\.svg$/i.test(n)?"":COLOR_POP_HTML}<div class="detail-left"><div class="bigpreview"><img src="${iconUrl(n)}" alt=""></div>${!/\.svg$/i.test(n)?"":COLOR_BAR_HTML}</div><div><div class="actions"><button class="btn primary" id="copySvg">${Th("common.copySvg")}</button><button class="btn with-icon" id="share" type="button" title="${Ta("share.createHint")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>${Th("common.share")}</span></button><button class="btn" id="download"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> ${Th("common.download")}</button><button class="btn" id="rename">${Th("common.rename")}</button><button class="btn danger" id="delete"><svg class="bin-symbol btn-bin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L18 7M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7"/></svg><span>${Th("common.delete")}</span></button></div><div class="sharebox" id="shareBox" hidden></div><textarea id="source" class="source" spellcheck="false" aria-label="${Ta("edit.svgSource")}"></textarea><div class="hint">${Th("edit.sourceHint")}</div><div class="actions edit-actions"><button class="btn primary" id="save">${Th("edit.saveChanges")}</button><button class="btn" id="optimize">${Th("edit.trimWhitespace")}</button><button class="btn" id="cropArt" type="button" title="${Ta("edit.cropHint")}">${Th("edit.cropToArtwork")}</button><label class="crop-sq"><input type="checkbox" id="cropSquare" checked> ${Th("edit.keepSquare")}</label></div></div></div>`;$("#source").value=selectedSvg;if(READONLY)$("#source").readOnly=true;applyIconColorMode();initColorEdit();if(READONLY){const h=document.querySelector("#colorEdit .color-hint span");if(h)h.textContent=T("color.previewOnly");}$("#copySvg").onclick=()=>copy(selectedSvg);$("#download").onclick=()=>{const a=document.createElement("a");a.href=`/api/icons/${encode(selected)}`;a.download=selected.split("/").pop();a.click()};$("#source").oninput=e=>selectedSvg=e.target.value;$("#save").onclick=saveSource;$("#cropArt").onclick=cropToArtwork;$("#optimize").onclick=()=>{$("#source").value=$("#source").value.trim();selectedSvg=$("#source").value;toast(T("edit.trimmed"))};$("#share").onclick=async()=>{await shareIconNative(selected);renderShareBox()};renderShareBox();$("#rename").onclick=renameIcon;$("#delete").onclick=deleteIcon;dialog.showModal();fitIconDialog();const dt0=document.querySelector("#detail .detail");if(dt0)new MutationObserver(fitIconDialog).observe(dt0,{attributes:true,attributeFilter:["class"]})}catch(e){toast(e.message)}}
+function transformSelectedSvg(kind){
+ const ta=$("#source");if(!ta||!selected.toLowerCase().endsWith(".svg")){toast("Transform controls are available for SVG icons.");return}
+ const doc=new DOMParser().parseFromString(ta.value,"image/svg+xml"),root=doc.documentElement;
+ if(!root||root.nodeName.toLowerCase()!=="svg"||doc.querySelector("parsererror")){toast(T("edit.invalidXml"));return}
+ let vb=(root.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);
+ if(vb.length!==4||vb.some(v=>!Number.isFinite(v))||vb[2]<=0||vb[3]<=0){
+  const w=parseFloat(root.getAttribute("width")),h=parseFloat(root.getAttribute("height"));
+  if(!(w>0&&h>0)){toast(T("edit.noViewBox"));return}vb=[0,0,w,h];root.setAttribute("viewBox",vb.join(" "));
+ }
+ const [x,y,w,h]=vb,cx=x+w/2,cy=y+h/2;
+ const transforms={rotate:`translate(${x+h} ${y}) rotate(90) translate(${-x} ${-y})`,horizontal:`translate(${2*cx} 0) scale(-1 1)`,vertical:`translate(0 ${2*cy}) scale(1 -1)`};
+ if(kind==="rotate")root.setAttribute("viewBox",[x,y,h,w].join(" "));
+ const g=doc.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("transform",transforms[kind]);
+ const keep=new Set(["defs","style","title","desc","metadata","script"]);
+ const move=[...root.childNodes].filter(node=>node.nodeType!==1||!keep.has(node.localName?.toLowerCase()));
+ if(!move.length){toast(T("edit.invalidXml"));return}
+ move.forEach(node=>g.appendChild(node));root.appendChild(g);
+ const output=new XMLSerializer().serializeToString(doc);ta.value=output;selectedSvg=output;applyIconColorMode();
+ const preview=document.querySelector("#detail .bigpreview img");if(preview){const url=URL.createObjectURL(new Blob([output],{type:"image/svg+xml"}));preview.src=url;preview.onload=()=>URL.revokeObjectURL(url)}
+}
+async function openIcon(n){try{selected=n;remember(n);loadShares().then(()=>{if(dialog.open&&selected===n)renderShareBox()});const d=(await fetchIconData(n))[1];selectedSvg=d.svg;$("#modalTitle").textContent=n;$("#detail").innerHTML=`<div class="detail">${!/\.svg$/i.test(n)?"":COLOR_POP_HTML}<div class="detail-left"><div class="bigpreview"><div class="icon-transform-group preview-transform-group"><button class="btn icon-transform-btn" id="previewRotateIcon" type="button" title="Rotate 90° clockwise" aria-label="Rotate 90° clockwise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7v6h-6M21 13a9 9 0 1 0-2.64 6.36"/></svg></button><button class="btn icon-transform-btn" id="previewFlipHorizontal" type="button" title="Flip horizontal" aria-label="Flip horizontal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h5v10H4zM15 7h5v10h-5z"/></svg></button><button class="btn icon-transform-btn" id="previewFlipVertical" type="button" title="Flip vertical" aria-label="Flip vertical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 4v5h10V4zM7 15v5h10v-5z"/></svg></button></div><img src="${iconUrl(n)}" alt=""></div>${!/\.svg$/i.test(n)?"":COLOR_BAR_HTML}</div><div><div class="actions"><button class="btn primary" id="copySvg">${Th("common.copySvg")}</button>${!/\.svg$/i.test(n)?"":`<button class="btn" id="copyBase64" type="button">${Th("base64.copy")}</button><button class="btn" id="copyDataUri" type="button">${Th("base64.copyDataUri")}</button><button class="btn" id="exportBase64" type="button">${Th("base64.export")}</button>`}</div><div class="actions icon-manage-actions"><button class="btn with-icon" id="share" type="button" title="${Ta("share.createHint")}"><svg class="share-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg><span>${Th("common.share")}</span></button><button class="btn" id="download"><svg class="download-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> ${Th("common.download")}</button><button class="btn" id="rename">${Th("common.rename")}</button><button class="btn danger" id="delete"><svg class="bin-symbol btn-bin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.2A1.8 1.8 0 0 0 8.8 21h6.4a1.8 1.8 0 0 0 1.8-1.8L18 7M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7"/></svg><span>${Th("common.delete")}</span></button></div><div class="sharebox" id="shareBox" hidden></div><textarea id="source" class="source" spellcheck="false" aria-label="${Ta("edit.svgSource")}"></textarea><div class="source-note-row"><div class="hint">${Th("edit.sourceHint")}</div><label class="crop-sq"><input type="checkbox" id="cropSquare" checked> ${Th("edit.keepSquare")}</label></div><div class="actions edit-actions"><button class="btn primary" id="save">${Th("edit.saveChanges")}</button><button class="btn" id="optimize">${Th("edit.trimWhitespace")}</button><button class="btn" id="cropArt" type="button" title="${Ta("edit.cropHint")}">${Th("edit.cropToArtwork")}</button></div></div></div>`;$("#source").value=selectedSvg;if(READONLY)$("#source").readOnly=true;applyIconColorMode();initColorEdit();if(READONLY){const h=document.querySelector("#colorEdit .color-hint span");if(h)h.textContent=T("color.previewOnly");}$("#copySvg").onclick=()=>{const current=$("#source")?.value??selectedSvg;selectedSvg=current;return copy(current)};const b64Source=()=>$("#source")?.value??selectedSvg;const copyB64=$("#copyBase64"),copyUri=$("#copyDataUri"),exportB64=$("#exportBase64");if(copyB64)copyB64.onclick=()=>copy(svgToBase64(b64Source()));if(copyUri)copyUri.onclick=()=>copy(svgToDataUri(b64Source()));if(exportB64)exportB64.onclick=()=>downloadSvgBase64(b64Source(),selected);$("#download").onclick=()=>{const a=document.createElement("a");a.href=`/api/icons/${encode(selected)}`;a.download=selected.split("/").pop();a.click()};$("#source").oninput=e=>selectedSvg=e.target.value;$("#save").onclick=saveSource;$("#cropArt").onclick=cropToArtwork;$("#optimize").onclick=()=>{$("#source").value=$("#source").value.trim();selectedSvg=$("#source").value;toast(T("edit.trimmed"))};$("#share").onclick=async()=>{await shareIconNative(selected);renderShareBox()};$("#previewRotateIcon").onclick=()=>transformSelectedSvg("rotate");$("#previewFlipHorizontal").onclick=()=>transformSelectedSvg("horizontal");$("#previewFlipVertical").onclick=()=>transformSelectedSvg("vertical");if(!/\.svg$/i.test(n)){["#previewRotateIcon","#previewFlipHorizontal","#previewFlipVertical"].forEach(id=>{const b=$(id);if(b){b.disabled=true;b.title="Available for SVG icons"}})}renderShareBox();$("#rename").onclick=renameIcon;$("#delete").onclick=deleteIcon;dialog.showModal();fitIconDialog();const dt0=document.querySelector("#detail .detail");if(dt0)new MutationObserver(fitIconDialog).observe(dt0,{attributes:true,attributeFilter:["class"]})}catch(e){toast(e.message)}}
 function label(n){return n.split("/").pop().replace(/\.(svg|png|ico|eps|ai|psd|webp|jpe?g|jxl|xml)$/i,"")}function component(n){return label(n).split(/[^a-z0-9]+/i).filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join("")||"Icon"}
 async function saveSource(){try{await api("/api/icons",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:selected,svg:$("#source").value})});selectedSvg=$("#source").value;colorOriginal=null;ccMarkActive("");toast(T("edit.saved"));await load()}catch(e){toast(e.message)}}
 function updateTitleToggle(){const b=$("#showTitlesToggle");b.setAttribute("aria-checked",String(showSvgTitles));b.classList.toggle("active",showSvgTitles);b.title=showSvgTitles?T("titles.showingHint"):T("toolbar.displaySvgTextInsteadOf");}
@@ -771,12 +819,122 @@ const _hc=localStorage.getItem("httpClipboard");let httpClipboard=_hc===null?!wi
 function applyHttpClipboard(){const b=$("#httpClipboardToggle");if(b)b.setAttribute("aria-checked",String(httpClipboard))}
 function legacyCopy(value){const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body,t=document.createElement("textarea");t.value=value;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";host.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand("copy")}catch{}t.remove();return ok}
 async function copy(value){const status=$("#clipboardStatus");let ok=false;if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(value);ok=true}catch{}}if(!ok&&httpClipboard)ok=legacyCopy(value);if(ok){toast(T("clipboard.copied"));if(status)status.textContent=T("clipboard.svgCopied")}else{toast(T("clipboard.unavailable"));if(status)status.textContent=window.isSecureContext?T("clipboard.blocked"):T("clipboard.blockedHttp")}}
+/* ---- Copy graphic: put the artwork on the clipboard for design apps ----
+   Vector = SVG markup as text (Illustrator pastes it as editable vector art).
+   Bitmap = transparent PNG image (Photoshop, InDesign, Affinity, Figma ...).
+   Browsers cannot place a real file on the clipboard, so these are the two formats apps actually read.
+   Dragging the button out of the window drops the original file (Chrome / Edge). */
+let cgMode=(()=>{try{return localStorage.getItem("copyGraphicMode")==="bitmap"?"bitmap":"vector"}catch{return"vector"}})();
+const CG_MAX=2048;
+const CG_MIME={svg:"image/svg+xml",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",avif:"image/avif",pdf:"application/pdf",eps:"application/postscript",ai:"application/illustrator",psd:"image/vnd.adobe.photoshop"};
+function cgEffectiveMode(ext){return ext==="svg"?cgMode:"bitmap"}
+function cgRefresh(ext){const m=cgEffectiveMode(ext),sub=$("#cgSub");if(sub)sub.textContent=m==="vector"?T("graphic.subVector"):T("graphic.subBitmap");document.querySelectorAll("[data-cg-mode]").forEach(b=>b.classList.toggle("active",b.dataset.cgMode===m));const cb=$("#inspectorCopyGraphic");if(cb)cb.title=T("graphic.copyGraphic")}
+function svgSizeFromMarkup(text){
+ const doc=new DOMParser().parseFromString(text,"image/svg+xml"),root=doc.documentElement;
+ if(!root||root.nodeName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))throw Error(T("clipboard.notSvg"));
+ const num=v=>{const m=/^\s*([\d.]+)\s*(px)?\s*$/i.exec(v||"");return m?parseFloat(m[1]):null};
+ let w=num(root.getAttribute("width")),h=num(root.getAttribute("height"));
+ const vb=(root.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);
+ if((!w||!h)&&vb.length===4&&vb[2]>0&&vb[3]>0){const r=vb[2]/vb[3];if(w&&!h)h=w/r;else if(h&&!w)w=h*r;else{w=vb[2];h=vb[3]}}
+ if(!w||!h){w=h=256}
+ return{doc,root,w,h};
+}
+function loadImage(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(Error(T("graphic.failed")));im.src=src})}
+async function renderGraphicPng(n){
+ const isSvg=/\.svg$/i.test(n);let src,w,h,revoke=null;
+ if(isSvg){
+  const svg=(await fetchIconData(n))[1].svg,{doc,root,w:sw,h:sh}=svgSizeFromMarkup(svg);
+  const k=CG_MAX/Math.max(sw,sh);w=Math.max(1,Math.round(sw*k));h=Math.max(1,Math.round(sh*k));
+  root.setAttribute("width",w);root.setAttribute("height",h);
+  if(!root.getAttribute("xmlns"))root.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  src=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)],{type:"image/svg+xml"}));revoke=src;
+ }else{
+  const r=await fetch(previewUrl(n));if(!r.ok)throw Error(T("graphic.failed"));
+  src=URL.createObjectURL(await r.blob());revoke=src;
+ }
+ try{
+  const im=await loadImage(src);
+  if(!isSvg){w=im.naturalWidth;h=im.naturalHeight;const k=Math.min(1,4096/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k)}
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  const ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";ctx.drawImage(im,0,0,w,h);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error(T("graphic.failed"))),"image/png"));
+ }finally{if(revoke)URL.revokeObjectURL(revoke)}
+}
+/* HTTP fallback. Plain-HTTP pages have no async clipboard API (navigator.clipboard / ClipboardItem), so the graphic
+   is copied the old way: select it inside an off-screen editable box and run execCommand("copy"). That only works
+   synchronously inside the click, so the PNG (or SVG text) is prepared ahead of time by cgWarm() and the click
+   handler does no awaiting. Needs "HTTP clipboard support" in Settings (on by default over HTTP). */
+const cgCanAsyncImage=()=>!!(window.ClipboardItem&&navigator.clipboard?.write);
+let cgPre={n:null,img:null,svg:null,promise:null};
+function blobToDataUrl(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(Error(T("graphic.failed")));r.readAsDataURL(b)})}
+function cgWarm(n,ext){
+ const state=cgPre={n,img:null,svg:null,promise:null};
+ if(cgCanAsyncImage()||!httpClipboard)return null;
+ if(cgEffectiveMode(ext)==="bitmap"){
+  state.promise=renderGraphicPng(n).then(blobToDataUrl).then(async url=>{const im=new Image();im.alt="";im.src=url;try{await im.decode()}catch{}if(cgPre===state)state.img=im;return im});
+ }else{
+  state.promise=fetchIconData(n).then(d=>{if(cgPre===state)state.svg=d[1].svg;return d[1].svg});
+ }
+ state.promise.catch(()=>{});
+ return state.promise;
+}
+function legacyCopyImage(im){
+ const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body,box=document.createElement("div");
+ box.contentEditable="true";box.setAttribute("aria-hidden","true");
+ box.style.cssText="position:fixed;top:0;left:-100000px;opacity:0;pointer-events:none";
+ box.appendChild(im.cloneNode(true));host.appendChild(box);
+ let ok=false;const sel=getSelection();
+ try{const r=document.createRange();r.selectNodeContents(box);sel.removeAllRanges();sel.addRange(r);ok=document.execCommand("copy")}catch{}
+ try{sel.removeAllRanges()}catch{}box.remove();return ok;
+}
+async function copyGraphic(n,ext){
+ const mode=cgEffectiveMode(ext),status=$("#clipboardStatus");let ok=false,err=null,httpBitmap=false;
+ try{
+  if(mode==="vector"){
+   const svg=cgPre.n===n&&cgPre.svg!=null?cgPre.svg:(await fetchIconData(n))[1].svg;
+   if(window.ClipboardItem&&navigator.clipboard?.write){try{await navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([svg],{type:"text/plain"})})]);ok=true}catch{}}
+   if(!ok)ok=await copyText(svg);
+  }else if(cgCanAsyncImage()){
+   // Pass the promise itself so Safari keeps the user gesture while the PNG renders.
+   await navigator.clipboard.write([new ClipboardItem({"image/png":renderGraphicPng(n)})]);ok=true;
+  }else{
+   // Plain HTTP (no async clipboard API): copy the pre-rendered image with execCommand.
+   if(!httpClipboard)throw Error(window.isSecureContext?T("graphic.noImageClipboard"):T("clipboard.blockedHttp"));
+   // execCommand("copy") must run synchronously in the original user gesture.
+   // Waiting for cgWarm() here loses Chrome's transient activation, so prepare
+   // the image before the click and ask the user to retry if it is not ready.
+   const im=cgPre.n===n?cgPre.img:null;
+   if(!im){
+    if(cgPre.n!==n||!cgPre.promise)cgWarm(n,ext);
+    throw Error(T("graphic.retry"));
+   }
+   ok=legacyCopyImage(im);
+   if(!ok)throw Error(T("clipboard.blockedHttp"));
+   httpBitmap=true;
+  }
+ }catch(e){err=e}
+ if(ok){const msg=mode==="vector"?T("graphic.copiedVector"):httpBitmap?T("graphic.copiedBitmapHttp"):T("graphic.copiedBitmap");toast(msg);if(status)status.textContent=msg}
+ else{toast(err&&err.message&&err.name!=="NotAllowedError"?err.message:T("clipboard.unavailable"));if(status)status.textContent=window.isSecureContext?T("clipboard.blocked"):T("clipboard.blockedHttp")}
+}
+function initCopyGraphic(n,ext){
+ const b=$("#inspectorCopyGraphic");if(!b)return;
+ cgRefresh(ext);cgWarm(n,ext);
+ b.onclick=()=>copyGraphic(n,ext);
+ document.querySelectorAll("[data-cg-mode]").forEach(m=>m.onclick=()=>{if(m.disabled)return;cgMode=m.dataset.cgMode;try{localStorage.setItem("copyGraphicMode",cgMode)}catch{}cgRefresh(ext);cgWarm(n,ext)});
+
+}
+function svgToBase64(svg){const bytes=new TextEncoder().encode(String(svg));let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
+function svgToDataUri(svg){return `data:image/svg+xml;base64,${svgToBase64(svg)}`}
+function decodeSvgBase64(raw){let value=String(raw||"").trim();const uri=value.match(/^data:image\/svg\+xml(?:;charset=[^;,]+)?;base64,([\s\S]*)$/i);if(uri)value=uri[1];value=value.replace(/\s+/g,"");if(!value||!/^[A-Za-z0-9+/]*={0,2}$/.test(value)||value.length%4===1)throw Error(T("base64.invalid"));let binary;try{binary=atob(value)}catch{throw Error(T("base64.invalid"))}const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));let svg;try{svg=new TextDecoder("utf-8",{fatal:true}).decode(bytes)}catch{throw Error(T("base64.invalid"))}const doc=new DOMParser().parseFromString(svg,"image/svg+xml");if(!doc.documentElement||doc.documentElement.nodeName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))throw Error(T("clipboard.notSvg"));return svg}
+function downloadSvgBase64(svg,name){try{const data=svgToBase64(svg),blob=new Blob([data],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(name||"icon.svg").replace(/\.svg$/i,"")+".base64.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(T("base64.exported"))}catch(e){toast(e.message||T("base64.invalid"))}}
+function openImportIconDialog(){const d=$("#importIconDialog"),t=$("#importIconText");if(!d||READONLY)return;t.value="";if(!d.open)d.showModal();t.focus()}
+async function importIconData(){try{const raw=String($("#importIconText").value||"").trim();if(!raw)throw Error(T("base64.invalid"));if(/<svg\b[\s>]/i.test(raw)&&/<\/svg\s*>/i.test(raw)){if(await addSvgText(raw))$("#importIconDialog").close();return}const uri=raw.match(/^data:(image\/(?:svg\+xml|png|jpeg|webp|vnd\.microsoft\.icon));base64,([\s\S]*)$/i);if(uri&&uri[1].toLowerCase()==="image/svg+xml"){if(await addSvgText(decodeSvgBase64(raw)))$("#importIconDialog").close();return}let encoded=uri?uri[2]:raw;encoded=encoded.replace(/\s+/g,"");if(!encoded||!/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)||encoded.length%4===1)throw Error(T("base64.invalid"));let binary;try{binary=atob(encoded)}catch{throw Error(T("base64.invalid"))}const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));const head=[...bytes.slice(0,12)];let ext="",mime="";if(head[0]===0x89&&head[1]===0x50&&head[2]===0x4e&&head[3]===0x47){ext="png";mime="image/png"}else if(head[0]===0xff&&head[1]===0xd8){ext="jpg";mime="image/jpeg"}else if(String.fromCharCode(...head.slice(0,4))==="RIFF"&&String.fromCharCode(...head.slice(8,12))==="WEBP"){ext="webp";mime="image/webp"}else if(bytes[0]===0&&bytes[1]===0&&bytes[2]===1&&bytes[3]===0){ext="ico";mime="image/x-icon"}else if(bytes[0]===0xff&&bytes[1]===0x0a){ext="jxl";mime="image/jxl"}else{let textData;try{textData=new TextDecoder("utf-8",{fatal:true}).decode(bytes)}catch{}if(textData&&/<svg\b[\s>]/i.test(textData)){if(await addSvgText(textData))$("#importIconDialog").close();return}throw Error(T("base64.invalid"))}if(uri&&uri[1].toLowerCase()!==mime&&!(ext==="jpg"&&uri[1].toLowerCase()==="image/jpeg"))throw Error(T("base64.invalid"));const suggested="pasted-image."+ext;let filename=await uiPrompt(T("base64.filenamePrompt"),{title:T("base64.saveTitle"),value:suggested,ok:T("common.save")});filename=(filename||"").trim();if(!filename)return;if(!filename.toLowerCase().endsWith("."+ext))filename+="."+ext;const prefix=mode==="collection"&&collection&&collection!=="Unsorted"?collection+"/":"";let binaryData="";for(let i=0;i<bytes.length;i+=0x8000)binaryData+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));const result=await api("/api/icons-upload",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({files:[{name:prefix+filename,data:btoa(binaryData)}]})});patchAdded(result.entries||(result.added||[]).map(name=>({name,version:Date.now()})));toast(T("base64.imported"));$("#importIconDialog").close()}catch(e){toast(e.message||T("base64.invalid"))}}
+$("#importIconPaste").onclick=async()=>{const t=$("#importIconText");try{if(!navigator.clipboard?.readText)throw Error(T("clipboard.readUnavailable"));const value=await navigator.clipboard.readText();if(!value){toast(T("clipboard.empty"));return}t.value=value;t.focus();toast(T("clipboard.pastedIntoImport"))}catch(e){toast(e.message||T("clipboard.readBlocked"));t.focus()}};$("#importIconAdd").onclick=importIconData;$("#importIconCancel").onclick=()=>$("#importIconDialog").close();
 async function copySelectedSvg(){if(!selectedSvg){toast(T("clipboard.selectFirst"));return}await copy(selectedSvg)}
 async function addSvgText(raw){const status=$("#clipboardStatus");try{const svg=String(raw||"").trim();if(!svg){toast(T("clipboard.empty"));return false}if(!/<svg\b[\s>]/i.test(svg)||!/<\/svg\s*>/i.test(svg)){toast(T("clipboard.notSvg"));return false}const suggested=(svg.match(/<svg[^>]*\bid=["']([^"']+)/i)||[])[1]||"pasted-icon";let filename=await uiPrompt(T("clipboard.filenamePrompt"),{title:T("clipboard.saveTitle"),value:suggested.toLowerCase().replace(/[^a-z0-9_-]+/g,"-")+".svg",ok:T("common.save")});filename=(filename||"").trim();if(!filename)return false;if(!filename.toLowerCase().endsWith(".svg"))filename+=".svg";const name=(mode==="collection"&&collection&&collection!=="Unsorted"?collection+"/":"")+filename;await api("/api/icons",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name,svg})});await load();renderCollectionManager();toast(T("clipboard.added"));if(status)status.textContent=T("clipboard.addedNamed",{name:filename});return true}catch(e){toast(e.message||T("clipboard.addFailed"));return false}}
-function openPasteDialog(){const d=$("#pasteDialog"),t=$("#pasteSvgText");t.value="";if(!d.open)d.showModal();t.focus()}
-async function pasteSvgFromClipboard(){const status=$("#clipboardStatus");let text=null;if(navigator.clipboard?.readText){try{text=await navigator.clipboard.readText()}catch{}}if(text===null){if(httpClipboard){openPasteDialog();return}toast(T("clipboard.readUnavailable"));if(status)status.textContent=window.isSecureContext?T("clipboard.readBlocked"):T("clipboard.readBlockedHttp");return}await addSvgText(text)}
+async function pasteSvgFromClipboard(){const status=$("#clipboardStatus");let text=null;if(navigator.clipboard?.readText){try{text=await navigator.clipboard.readText()}catch{}}if(text===null){if(httpClipboard){openImportIconDialog();return}toast(T("clipboard.readUnavailable"));if(status)status.textContent=window.isSecureContext?T("clipboard.readBlocked"):T("clipboard.readBlockedHttp");return}openImportIconDialog();$("#importIconText").value=text}
 $("#httpClipboardToggle").onclick=()=>{httpClipboard=!httpClipboard;localStorage.setItem("httpClipboard",String(httpClipboard));applyHttpClipboard()};applyHttpClipboard();
-$("#pasteSvgAdd").onclick=async()=>{if(await addSvgText($("#pasteSvgText").value))$("#pasteDialog").close()};$("#pasteSvgCancel").onclick=()=>$("#pasteDialog").close();
+
 async function openDoc(dlg,name){const d=$(dlg),body=d.querySelector("[data-doc]");if(!body.dataset.loaded){body.textContent=T("docs.loading");try{const r=await fetch(I18N.docUrl(name));if(!r.ok)throw Error(r.statusText);body.innerHTML=await r.text();body.dataset.loaded="1"}catch(e){body.textContent=T("docs.loadFailed")}}d.showModal()}
 (()=>{const sel=$("#languageSelect");if(!sel)return;const cur=I18N.chosenLanguage();
  sel.innerHTML=`<option value="">${Ta("settings.languageAuto")}</option>`+[...I18N.languages].sort((a,b)=>a.name.localeCompare(b.name)).map(l=>`<option value="${esc(l.code)}">${esc(l.name)}</option>`).join("");
@@ -828,7 +986,7 @@ $("#nativeJxlToggle").onclick=()=>{nativeJxl=!nativeJxl;localStorage.setItem("na
 applyNativeJxl();
 {const t=new Image();t.onload=()=>{jxlSupported=t.naturalWidth>0;applyNativeJxl()};t.onerror=()=>{jxlSupported=false;applyNativeJxl()};t.src=JXL_TEST}
 /* ---- Backup / restore ---- */
-const BACKUP_KEYS=["theme","view","gridSize","iconSize","sort","listTwoColumns","showSvgTitles","httpClipboard","iconColorMode","nativeJxl","favs","expandedCollections","collectionsCollapsed"];
+const BACKUP_KEYS=["theme","view","gridSize","iconSize","sort","listTwoColumns","showSvgTitles","httpClipboard","copyGraphicMode","iconColorMode","nativeJxl","favs","expandedCollections","collectionsCollapsed"];
 $("#backupDownload").onclick=async()=>{try{const server=await api("/api/backup");const prefs={};for(const k of BACKUP_KEYS){const v=localStorage.getItem(k);if(v!==null)prefs[k]=v}const blob=new Blob([JSON.stringify({...server,prefs},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`icon-shelf-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(T("backup.downloaded"))}catch(e){toast(e.message||T("backup.createFailed"))}};
 $("#backupRestore").onclick=()=>$("#backupFile").click();
 function backupPrefs(){const prefs={};for(const k of BACKUP_KEYS){const v=localStorage.getItem(k);if(v!==null)prefs[k]=v}return prefs}
@@ -911,20 +1069,30 @@ $("#createUser").onclick=async()=>{
 let binDays=30,binItems=[],binPick=new Set();
 const binOn=()=>binDays!==0;
 async function refreshBin(){if(READONLY)return;try{const d=await api("/api/bin");binDays=d.days;binItems=d.items;binPick=new Set([...binPick].filter(id=>binItems.some(i=>i.id===id)));const c=$("#binCount");if(c)c.textContent=binItems.length||"";if($("#binDialog").open)renderBin()}catch(e){}}
+// Match Bin columns to the main grid: a hidden probe reads the real card width, also in list view.
+function sizeBin(){const d=$("#binDialog"),list=$("#binList");if(!d.open)return;
+ const p=document.createElement("div");p.className="grid";p.style.visibility="hidden";$("#icons").parentNode.appendChild(p);
+ const cs=getComputedStyle(p),tracks=cs.gridTemplateColumns.split(" ").map(parseFloat),gap=parseFloat(cs.columnGap)||0,w=tracks[0];p.remove();
+ d.style.width=d.style.maxWidth="";list.style.gridTemplateColumns="";list.style.gap=gap+"px";if(!w)return;
+ if(matchMedia("(max-width:700px)").matches){list.style.gridTemplateColumns=`repeat(${tracks.length},minmax(0,1fr))`;return}
+ d.style.maxWidth="calc(100% - 32px)";const pad=d.offsetWidth-list.clientWidth;
+ d.style.width=Math.ceil(4*w+3*gap+pad)+"px";list.style.gridTemplateColumns=`repeat(4,minmax(0,${w}px))`;list.style.justifyContent="center"}
+addEventListener("resize",sizeBin);
 function renderBin(){
  $("#binHint").textContent=binDays>0?T("bin.hintDays",{days:binDays}):binDays<0?T("bin.hintKeep"):T("bin.hintOff");
  $("#binList").innerHTML=binItems.length?binItems.map(i=>{const left=i.expires?Math.max(0,Math.ceil((Date.parse(i.expires)-Date.now())/864e5)):null,on=binPick.has(i.id);
-  return `<div class="bin-item ${on?"on":""}" data-bin="${i.id}" role="checkbox" aria-checked="${on}" tabindex="0"><div class="bin-thumb" data-ext="${esc(i.name.split(".").pop().toUpperCase())}"><img loading="lazy" src="/api/bin/file/${i.id}" alt=""></div><div class="bin-name" title="${esc(i.name)}">${esc(label(i.name))}</div><div class="bin-meta">${esc(i.name.includes("/")?i.name.slice(0,i.name.lastIndexOf("/")):T("common.unsorted"))}</div><div class="bin-meta">${left===null?"":esc(T("bin.daysLeft",{count:left}))}</div></div>`}).join(""):`<div class="hint bin-empty">${Th("bin.empty")}</div>`;
- const n=binPick.size;$("#binRestore").disabled=!n;$("#binDeleteForever").disabled=!n;$("#binEmpty").disabled=!binItems.length;
+  return `<div class="bin-item ${on?"on":""}" data-bin="${i.id}" role="checkbox" aria-checked="${on}" tabindex="0"><span class="pick" aria-hidden="true"></span><div class="bin-thumb" data-ext="${esc(i.name.split(".").pop().toUpperCase())}"><img loading="lazy" src="/api/bin/file/${i.id}" alt=""></div><div class="bin-name" title="${esc(i.name)}">${esc(label(i.name))}</div><div class="bin-meta">${esc(i.name.includes("/")?i.name.slice(0,i.name.lastIndexOf("/")):T("common.unsorted"))}</div><div class="bin-meta">${left===null?"":esc(T("bin.daysLeft",{count:left}))}</div></div>`}).join(""):`<div class="hint bin-empty">${Th("bin.empty")}</div>`;
+ const n=binPick.size;$("#binRestore").disabled=!n;$("#binDeleteForever").disabled=!n;$("#binRestore").textContent=n?T("bin.restoreCount",{count:n}):T("bin.restore");$("#binDeleteForever").textContent=n?T("bin.deleteForeverCount",{count:n}):T("bin.deleteForever");$("#binEmpty").disabled=!binItems.length;
  $("#binSelectAll").textContent=n&&n===binItems.length?T("bin.selectNone"):T("bin.selectAll");$("#binSelectAll").disabled=!binItems.length;
  applyIconColorMode();
 }
 document.addEventListener("error",e=>{const im=e.target;if(im&&im.tagName==="IMG"&&im.closest&&im.closest(".bin-thumb"))im.remove()},true);
-function binToggle(it){const id=it.dataset.bin;binPick.has(id)?binPick.delete(id):binPick.add(id);renderBin()}
-$("#binList").onclick=e=>{const it=e.target.closest("[data-bin]");if(it)binToggle(it)};
-$("#binList").onkeydown=e=>{const it=e.target.closest&&e.target.closest("[data-bin]");if(it&&(e.key===" "||e.key==="Enter")){e.preventDefault();binToggle(it);const again=document.querySelector(`[data-bin="${it.dataset.bin}"]`);if(again)again.focus()}};
+let binLastPick="";
+function binToggle(it,shift){const id=it.dataset.bin;if(shift&&binLastPick&&binLastPick!==id){const ids=binItems.map(i=>i.id),a=ids.indexOf(binLastPick),b=ids.indexOf(id);if(a>-1&&b>-1){const on=!binPick.has(id);for(const x of ids.slice(Math.min(a,b),Math.max(a,b)+1))on?binPick.add(x):binPick.delete(x);binLastPick=id;renderBin();return}}binPick.has(id)?binPick.delete(id):binPick.add(id);binLastPick=id;renderBin()}
+$("#binList").onclick=e=>{const it=e.target.closest("[data-bin]");if(it)binToggle(it,e.shiftKey)};
+$("#binList").onkeydown=e=>{const it=e.target.closest&&e.target.closest("[data-bin]");if(it&&(e.key===" "||e.key==="Enter")){e.preventDefault();binToggle(it,e.shiftKey);const again=document.querySelector(`[data-bin="${it.dataset.bin}"]`);if(again)again.focus()}};
 $("#binSelectAll").onclick=()=>{binPick=binPick.size===binItems.length?new Set():new Set(binItems.map(i=>i.id));renderBin()};
-$("#binNav").onclick=async()=>{binPick=new Set();renderBin();$("#binDialog").showModal();await refreshBin();renderBin()};
+$("#binNav").onclick=async()=>{binPick=new Set();binLastPick="";renderBin();$("#binDialog").showModal();sizeBin();await refreshBin();renderBin()};
 $("#closeBin").onclick=()=>$("#binDialog").close();
 const binPost=(url,body)=>api(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
 /* Send a long list of bin ids to a bin endpoint in batches so progress can be shown (at most ~50 requests). */
@@ -1157,8 +1325,8 @@ async function moveIcons(names,dest){
   if(r.conflicts.length)await uiAlert(T("move.conflicts",{count:r.conflicts.length,where}),{title:T("common.someSkipped"),list:`${r.conflicts.slice(0,12).join("\n")}${r.conflicts.length>12?"\n…":""}`});
  }catch(e){toast(e.message)}
 }
-async function deletePicked(){
- const names=[...picked];if(!names.length)return false;
+async function deletePicked(namesOverride=null){
+ const names=namesOverride?[...namesOverride]:[...picked];if(!names.length)return false;
  if(!await uiConfirm(binOn()?T("bulk.deleteMessageBin"):T("bulk.deleteMessage"),{title:T("bulk.deleteTitle",{count:names.length}),ok:T("common.delete"),danger:true}))return false;
  const prog=uiProgress(T("bulk.deleting",{count:names.length}),names.length,{cancellable:true});
  const r={deleted:[],failed:[]};let batchErr=null;
@@ -1252,6 +1420,18 @@ $("#icons").addEventListener("dragstart",e=>{
 $("#icons").addEventListener("dragend",()=>{stopDragGhost();document.body.classList.remove("dragging-icons");document.querySelectorAll(".drop-target").forEach(x=>x.classList.remove("drop-target"));dropHot=null});
 const isIconDrag=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("application/x-icon-shelf");
 let dropHot=null;
+const binDropTarget=$("#binNav");
+if(binDropTarget&&!READONLY){
+ binDropTarget.addEventListener("dragover",e=>{if(!isIconDrag(e))return;e.preventDefault();e.dataTransfer.dropEffect="move";binDropTarget.classList.add("drop-target")});
+ binDropTarget.addEventListener("dragleave",e=>{if(!binDropTarget.contains(e.relatedTarget))binDropTarget.classList.remove("drop-target")});
+ binDropTarget.addEventListener("drop",async e=>{
+  if(!isIconDrag(e))return;
+  e.preventDefault();e.stopPropagation();binDropTarget.classList.remove("drop-target");document.body.classList.remove("dragging-icons");stopDragGhost();
+  let names=[];try{names=JSON.parse(e.dataTransfer.getData("application/x-icon-shelf"))}catch{}
+  names=[...new Set(names)].filter(n=>typeof n==="string"&&n);
+  if(names.length)await deletePicked(names);
+ });
+}
 $("#collections").addEventListener("dragover",e=>{if(!isIconDrag(e))return;const b=e.target.closest("[data-collection]");if(!b)return;e.preventDefault();e.dataTransfer.dropEffect="move";if(b===dropHot)return;if(dropHot)dropHot.classList.remove("drop-target");dropHot=b;b.classList.add("drop-target")});
 $("#collections").addEventListener("dragleave",e=>{const b=e.target.closest("[data-collection]");if(b&&!b.contains(e.relatedTarget)){b.classList.remove("drop-target");if(dropHot===b)dropHot=null}});
 $("#collections").addEventListener("drop",e=>{
@@ -1262,7 +1442,7 @@ $("#collections").addEventListener("drop",e=>{
  if(names.length)moveIcons(names,dest).finally(()=>{if(selectMode)exitSelectMode()});
 });
 
-(()=>{try{const v=localStorage.getItem("sort"),sel=$("#sort");if(v&&[...sel.options].some(o=>o.value===v))sel.value=v}catch{}})();load(true);loadShares().then(syncInspectorShare);refreshBin();
+(()=>{try{const v=localStorage.getItem("sort"),sel=$("#sort");if(v&&[...sel.options].some(o=>o.value===v))sel.value=v}catch{}})();(()=>{const s=$("#search");s.value="";s.addEventListener("focus",()=>s.removeAttribute("readonly"),{once:true});window.addEventListener("pageshow",()=>{if(document.activeElement!==s){s.value="";const c=$("#searchClear");if(c)c.hidden=true}})})();load(true);loadShares().then(syncInspectorShare);refreshBin();
 </script>
 <style>
 /* UI repair: centre the search glyph against the input at every toolbar size. */
@@ -1284,7 +1464,7 @@ $("#collections").addEventListener("drop",e=>{
 .switch .switch-knob{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
 .switch[aria-checked="true"]{background:var(--accent)}.switch[aria-checked="true"] .switch-knob{transform:translateX(18px)}
 .switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#pasteDialog[open]{width:min(560px,calc(100% - 28px));height:fit-content;max-height:80vh;max-height:80dvh}#pasteDialog .source{min-height:180px}#pasteDialog .modalbody{flex:0 1 auto}
+#importIconDialog[open]{width:min(560px,calc(100% - 28px));height:fit-content;max-height:80vh;max-height:80dvh}#importIconDialog .source{min-height:180px}#importIconDialog .modalbody{flex:0 1 auto}
 .download-symbol{width:17px;height:17px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
@@ -1527,6 +1707,12 @@ button,.card,.chip,.collection,.star{touch-action:manipulation}
 </style>
 <style>
 /* Inspector: Share + Copy link sit on one line above Download */
+.inspector-copygraphic{margin-top:auto;padding-top:20px;display:grid;gap:8px}.inspector-copygraphic + .inspector-clip-row{margin-top:0;padding-top:8px}
+.cg-btn{width:100%;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;cursor:grab;text-align:left}.cg-btn:active{cursor:grabbing}
+.cg-symbol{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cg-text{display:grid;gap:2px;min-width:0}.cg-text b{font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.1}.cg-text small{font-size:11px;opacity:.85;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cg-mode .btn{height:32px;padding:0 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-mode .btn[disabled]{opacity:.4}
+.cg-mode .btn.active{border-color:#3378ff;background:#1e2a42;color:#fff}:root.light .cg-mode .btn.active{background:#e5eeff;border-color:#0057ff;color:#0057ff}
 .inspector-clip-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:20px}.inspector-clip-row .btn[disabled]{opacity:.45}.inspector-share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;padding-top:8px}
 .inspector-share-row .btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;white-space:nowrap}
 .inspector-share-row .btn span{overflow:hidden;text-overflow:ellipsis}
@@ -1572,6 +1758,7 @@ body.select-mode #icons.list .card{padding-left:42px}
 body.select-mode #icons .card{user-select:none;-webkit-user-select:none}
 #icons .card[draggable="true"] img{-webkit-user-drag:none}
 .collection.drop-target{background:var(--accent-soft)!important;color:var(--accent)!important;outline:2px dashed var(--accent);outline-offset:-2px}
+#binNav.drop-target{background:color-mix(in srgb,var(--danger) 12%,var(--surface))!important;color:var(--danger)!important;outline:2px dashed var(--danger);outline-offset:-2px}
 body.dragging-icons #collections .collection{cursor:copy}
 #moveDialog[open]{width:min(460px,calc(100% - 28px));max-height:80vh;max-height:80dvh;display:flex;flex-direction:column}
 #moveDialog .modalbody{overflow-y:auto}
@@ -1731,7 +1918,7 @@ html[lang^="pl"] .selectbar .spacer{flex:1 1 0;min-width:0}
 .btn.danger:hover:not([disabled]),.btn.more.danger:hover,.inspector-actions .more.danger:hover{background:#bf2434!important;border-color:#bf2434!important;color:#fff!important}
 .btn.danger[disabled]{opacity:.45}
 .btn.danger:has(.btn-bin),.btn.danger:has(.btn-ico){display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.crop-sq{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:0 4px;white-space:nowrap}.crop-sq input{accent-color:var(--accent)}
+.crop-sq{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:0 4px 0 10px;white-space:nowrap;margin-left:auto}.crop-sq input{accent-color:var(--accent)}
 .btn-bin{width:16px;height:16px;flex:0 0 auto}.btn-ico{display:inline-flex}
 
 /* Icon detail dialog: preview fills the whole left column, icon scales to fit */
@@ -1800,7 +1987,7 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 /* Edit icon colour: Custom / Black / White sit under the preview; the colour wheel opens as its own full-height column to the left of the preview */
 .detail.cc-open{grid-template-columns:250px 280px minmax(0,1fr)}
 #dialog[open]:has(.detail.cc-open){width:min(1140px,calc(100% - 32px))}
-.detail-left{display:flex;flex-direction:column;gap:12px;min-width:0}#dialog .detail>:last-child>.actions:first-child .btn{white-space:nowrap}
+.detail-left{display:flex;flex-direction:column;gap:12px;min-width:0}#dialog .detail>:last-child>.actions:first-child .btn{white-space:nowrap}#dialog .detail>:last-child>.icon-manage-actions{margin-top:-5px;padding-top:2px;border-top:1px solid var(--line)}
 #dialog .detail-left .bigpreview{flex:1 1 auto;align-self:auto}
 .color-edit{display:grid;gap:8px}
 .color-edit .color-hint{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;line-height:1.3;color:var(--muted);padding:0 4px}
@@ -1852,6 +2039,282 @@ body.role-viewer #detail .source{opacity:.9;cursor:text}
 @keyframes searchPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent),0 0 6px 0 color-mix(in srgb,var(--accent) 35%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent),0 0 16px 2px color-mix(in srgb,var(--accent) 55%,transparent)}}
 .topbar #search:focus,.topbar-row #search:focus{border-color:var(--accent);outline:0;animation:searchPulse 1.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.topbar #search:focus,.topbar-row #search:focus{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}}
+
+/* v1.2.1: compact inspector – whole icon visible in preview, slimmer Copy graphic, tighter gaps */
+.inspector{gap:9px}
+.inspector-preview{flex:0 0 auto;height:140px;min-height:140px}
+.inspector-preview img{width:84px;height:84px;object-fit:contain;max-width:calc(100% - 24px);max-height:calc(100% - 24px)}
+.inspector-open-preview{margin-top:-1px}
+.inspector-size{margin-top:-5px}
+.inspector-section{margin-top:8px}
+.inspector-section h3{margin-bottom:6px}
+.inspector-row{margin:7px 0}
+.inspector-copygraphic{padding-top:10px;gap:6px}
+.cg-btn{height:46px;gap:10px;padding:0 12px}
+.cg-symbol{width:20px;height:20px}
+.cg-text b{font-size:14px}
+.cg-text small{font-size:10px}
+.cg-mode .btn{height:28px;font-size:11.5px}
+.inspector-copygraphic + .inspector-clip-row{padding-top:0}
+.inspector-clip-row{padding-top:10px;gap:6px}
+.inspector-clip-row .btn,.inspector-share-row .btn{height:38px}
+.inspector-share-row{margin-top:-1px!important;gap:6px}
+.inspector-share-row + .inspector-actions{margin-top:-1px!important}
+.inspector-actions .btn{height:42px}
+
+/* v1.2.2: colour buttons match Vector/Bitmap height; Open preview lives inside the preview window */
+.inspector-colorbar .smart-btn,.color-mode-group .btn{height:28px!important;min-height:28px!important;font-size:11.5px!important}
+.preview-expand{position:absolute;top:6px;left:6px;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:9px;background:var(--surface);border:1px solid var(--line);color:var(--muted);cursor:pointer;z-index:2}
+.preview-expand:hover{color:var(--text)}
+.preview-expand svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inspector-preview{height:128px;min-height:128px}
+.inspector-preview img{width:76px;height:76px}
+
+/* v1.2.3: expand button bottom-right; small gap between colour buttons and preview window */
+.preview-expand{top:auto;left:auto;bottom:6px;right:6px}
+.inspector-colorbar{margin:0 0 -1px!important}
+
+/* v1.2.4: Smart button same height as Rename / Paste SVG (38px) */
+.inspector-colorbar .smart-btn{height:38px!important;min-height:38px!important;font-size:13px!important}
+
+/* v1.2.5: Bin cards look like the main-screen cards, 4 per row */
+#binDialog[open]{width:min(780px,calc(100% - 32px))}
+.bin-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.bin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+.bin-item{background:#242422;border:1px solid transparent;border-radius:19px;padding:11px 10px 14px;box-shadow:0 4px 8px #0003;transition:none}
+.bin-item:hover,.bin-item:focus-visible{background:#242422;border-color:#3378ff}
+.bin-item.on{background:#1f2a3d;border-color:#3378ff;box-shadow:0 0 0 1px #3378ff,0 5px 14px #0004}
+.bin-thumb{height:120px;margin:0 0 4px;border-radius:10px;background:#272727}
+.bin-item.on .bin-thumb{background:#2c2c2a}
+.bin-thumb img{width:64px;height:64px;max-width:64px;max-height:64px}
+.bin-name{margin-top:0;text-align:center;font-size:13px;font-weight:500;color:#aaa9a2;padding:0 4px}
+.bin-meta{text-align:center;padding:0 4px}
+.bin-item .pick{left:9.25px;top:9.25px}
+:root.light .bin-item{background:#fff;border-color:#e3e3e1;box-shadow:none}
+:root.light .bin-item:hover,:root.light .bin-item:focus-visible{background:#fff;border-color:#b3ccff}
+:root.light .bin-item.on{background:#e5eeff;border-color:#0057ff;box-shadow:0 0 0 1px #0057ff,0 5px 14px #0003}
+:root.light .bin-thumb{background:#f0f0ef}
+:root.light .bin-item.on .bin-thumb{background:#eaf1ff}
+:root.light .bin-name{color:#2c2c2a}
+/* Stronger 2px hover outline on main-screen and Bin cards (outline only, same weight as a ticked Bin card) */
+@media(hover:hover){
+#icons .card:not(.selected):hover{border-color:transparent;box-shadow:0 4px 8px #0003}
+:root.light #icons .card:not(.selected):hover{border-color:transparent;box-shadow:0 4px 8px #0003}
+.bin-item:not(.on):hover{border-color:#3378ff;box-shadow:0 0 0 1px #3378ff,0 4px 8px #0003}
+:root.light .bin-item:not(.on):hover{border-color:#0057ff;box-shadow:0 0 0 1px #0057ff,0 4px 8px #0003}
+}
+.bin-item:not(.on):focus-visible{border-color:#3378ff;box-shadow:0 0 0 1px #3378ff}
+:root.light .bin-item:not(.on):focus-visible{border-color:#0057ff;box-shadow:0 0 0 1px #0057ff}
+/* Main-screen cards: 2px blue outline like the Bin, for hover, open and ticked cards.
+   Drawn with outline inside the card edge, because content-visibility clips ::after overlays. */
+#icons .card.selected,#icons .card.picked{outline:2px solid #3378ff!important;outline-offset:-2px;border-color:transparent!important}
+#icons .card.selected::after,#icons .card.picked::after{display:none}
+:root.light #icons .card.selected,:root.light #icons .card.picked{outline-color:#0057ff!important}
+@media(hover:hover){
+#icons .card:hover{outline:2px solid #3378ff;outline-offset:-2px}
+:root.light #icons .card:hover{outline-color:#0057ff}
+}
+/* Bin cards follow the main grid: card width (set by sizeBin), tile height and Settings icon size */
+.bin-grid .bin-thumb{height:120px}
+.bin-grid .bin-thumb img{width:48px;height:48px;max-width:none;max-height:none;object-fit:contain}
+:root.compact-cards .bin-grid .bin-thumb{height:91px}
+@media(max-width:700px){.bin-grid .bin-thumb{height:72px}.bin-grid .bin-thumb img{width:39px;height:39px}:root:not(.compact-cards) .bin-grid .bin-thumb{height:120px}}
+:root[data-icon-size="large"] .bin-grid .bin-thumb img{width:calc(var(--pv)*.62);height:calc(var(--pv)*.62)}
+:root[data-icon-size="xlarge"] .bin-grid .bin-thumb img{width:calc(var(--pv)*.8);height:calc(var(--pv)*.8)}
 </style>
+
+<style>
+/* Icon edit window: make both action rows use identical fixed-width buttons. */
+#dialog .detail>:last-child>.actions:not(.icon-manage-actions),
+#dialog .detail>:last-child>.icon-manage-actions{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+}
+#dialog .detail>:last-child>.actions:not(.icon-manage-actions)>.btn,
+#dialog .detail>:last-child>.icon-manage-actions>.btn{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+  white-space:nowrap!important;
+}
+</style>
+
+
+<style id="edit-source-buttons-visible-fix">
+/* Keep all three source-edit actions fully visible without overlap. */
+#detail .edit-actions{
+  display:grid!important;
+  grid-template-columns:202px minmax(250px,1fr) 202px!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin-top:22px!important;
+}
+#detail .edit-actions>.btn{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  padding-left:8px!important;
+  padding-right:8px!important;
+}
+#detail .edit-actions>#optimize{
+  flex:none!important; width:100%!important; min-width:0!important;
+}
+#detail .edit-actions>#cropArt{
+  margin:0!important; flex:none!important; width:100%!important;
+}
+@media(max-width:700px){
+  #detail .edit-actions{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  #detail .edit-actions>.btn{width:100%!important}
+}
+</style>
+
+<style id="edit-source-buttons-left-right-alignment">
+/* Keep Save changes on the left and align Trim / Crop together on the right. */
+#detail .edit-actions{
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr) max-content max-content!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin-top:18px!important;
+}
+#detail .edit-actions>.btn{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+#detail .edit-actions>#save{grid-column:1;justify-self:start!important}
+#detail .edit-actions>#optimize{grid-column:3;justify-self:end!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+#detail .edit-actions>#cropArt{grid-column:4;justify-self:end!important}
+@media(max-width:700px){
+  #detail .edit-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+  #detail .edit-actions>#save{grid-column:1;justify-self:start!important}
+  #detail .edit-actions>#optimize{grid-column:1;justify-self:stretch!important;width:100%!important}
+  #detail .edit-actions>#cropArt{grid-column:2;grid-row:2;justify-self:stretch!important;width:100%!important}
+}
+</style>
+
 </body>
 </html>
+
+<style id="transform-controls-in-preview-field-fix">
+#dialog .detail-left>.bigpreview{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+#dialog .bigpreview>.preview-transform-group{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:7px;margin:10px auto 0;width:100%;flex:0 0 auto}
+#dialog .bigpreview>.preview-transform-group .icon-transform-btn{width:38px;height:38px;min-width:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#dialog .bigpreview>.preview-transform-group .icon-transform-btn svg{width:19px;height:19px}
+#dialog .bigpreview img{z-index:1;padding:68px 24px 24px}
+@media(max-width:700px){#dialog .bigpreview>.preview-transform-group{margin-top:8px}#dialog .bigpreview>.preview-transform-group .icon-transform-btn{width:34px;height:34px;min-width:34px}#dialog .bigpreview img{padding:58px 16px 16px}}
+</style>
+
+/* Keep square directly after Crop to artwork, without auto-pushing it to the far edge */
+<style>
+.edit-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+.edit-actions .crop-sq{margin-left:0!important;padding-left:4px!important;flex:0 0 auto!important}
+.edit-actions>.btn{flex:0 0 auto!important}
+@media(max-width:700px){.edit-actions{flex-wrap:wrap!important}}
+</style>
+
+<style id="source-hint-keep-square-same-line">
+#detail .source-note-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-top:5px}
+#detail .source-note-row>.hint{margin:0;min-width:0;flex:1 1 auto}
+#detail .source-note-row>.crop-sq{margin:0!important;padding:0 4px!important;flex:0 0 auto;white-space:nowrap}
+#detail .edit-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;margin-top:18px!important}
+#detail .edit-actions>#optimize{flex:0 0 230px!important;width:230px!important;min-width:230px!important;white-space:nowrap!important}
+#detail .edit-actions>#cropArt{margin-left:auto!important;flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:700px){#detail .edit-actions>#optimize{flex:1 1 230px!important;width:auto!important;min-width:0!important}}
+@media(max-width:520px){#detail .source-note-row{gap:6px}#detail .source-note-row>.hint{font-size:11px}#detail .source-note-row>.crop-sq{font-size:11px}}
+</style>
+
+<style id="edit-source-buttons-match-color-controls">
+/* Match Save, Trim and Crop button height to the Custom / Black / White controls. */
+#detail .edit-actions>.btn{
+  box-sizing:border-box!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+}
+</style>
+
+<style id="edit-source-buttons-final-layout-fix">
+/* Final override: prevent Trim and Crop from overlapping and keep all three controls the same height as the colour buttons. */
+#detail .edit-actions{
+  display:grid!important;
+  grid-template-columns:minmax(180px,1fr) minmax(230px,1.2fr) minmax(180px,1fr)!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin-top:18px!important;
+  flex-wrap:initial!important;
+}
+#detail .edit-actions>.btn{
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  margin:0!important;
+  padding:0 8px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+}
+#detail .edit-actions>#optimize,#detail .edit-actions>#cropArt{
+  width:100%!important;min-width:0!important;max-width:none!important;flex:none!important;margin:0!important;
+}
+@media(max-width:700px){
+  #detail .edit-actions{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+}
+</style>
+
+<style id="trim-outer-whitespace-match-crop">
+/* Match Trim outer whitespace to Crop to artwork in both width and height. */
+#detail .edit-actions{
+  grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) minmax(180px,1fr)!important;
+}
+#detail .edit-actions>#optimize{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+}
+@media(max-width:700px){
+  #detail .edit-actions{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>

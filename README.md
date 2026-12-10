@@ -7,6 +7,49 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, P
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
+# What's new in 1.2.0
+
+## Library and Bin
+- **Drag icons to Bin:** Drag an icon onto **Bin** in the sidebar to delete it. If the icon belongs to the current multi-selection, the entire selection is moved after confirmation.
+- **Bin drop target styling:** Bin uses a red dashed drop outline, matching the Collections drop-target style.
+- **Bin selection:** Every item in Bin has a selection circle in its top-left corner. **Shift+Click** selects or deselects a range. Action buttons show the number of selected icons, for example **Restore (3)** and **Delete forever (3)**.
+- **Bin card design:** Cards in the Bin window match the main icon grid in style, width and preview area, in both themes. They are slightly taller to show the collection and the number of days remaining.
+- **Bin display settings:** **Grid icon size** and **Icon size** under **Settings → Display** now also apply to Bin.
+- **Four cards per row:** The Bin window widens to fit four cards per row. On screens 700 px wide or less, it uses the same number of columns as the main screen.
+
+## Copying icons
+- **Copy graphic:** The right-hand panel has a large button for copying artwork to the clipboard. The **Vector (SVG)** / **Bitmap (PNG)** toggle selects the format:
+  - **Vector** copies SVG markup as text, which can be pasted into Illustrator as editable vector artwork.
+  - **Bitmap** copies a transparent PNG. For SVG icons, it is rendered at up to 2048 px on its longest side. Non-SVG icons always use Bitmap.
+  - Copy graphic also works over plain HTTP, for example through a LAN address. Vector copies as SVG text; Bitmap copies as an embedded image. Clipboard image support depends on the browser and secure-context support; the HTTP clipboard option may help when using plain HTTP.
+  - Dragging the button to another app is not supported.
+  - InDesign does not accept pasted SVG text. Download the SVG and use **File → Place** to insert vector artwork.
+  - The colour override (**Smart**, **Force white**, **Force black**) affects the preview only. The copied graphic always uses the original artwork.
+  - Your Vector / Bitmap choice is remembered and included in the settings backup.
+- **SVG copy and Base64 tools:** The ••• icon window includes **Copy SVG**, **Copy Base64**, **Copy Data URI** and **Export Base64**. These use the current SVG source, including unsaved colour changes and source edits. You no longer need to save first to copy or export; use **Save changes** only when you want edits permanently written to the icon file. Export Base64 creates a `.base64.txt` file.
+
+## Importing icons
+- **Import icons:** The right-hand panel's **Import Icon** button opens a single window for importing SVG markup, SVG Base64, supported raster-image Base64 and complete image data URIs such as `data:image/...;base64,...`. The format is detected automatically. Use the window's **Paste SVG** button to read clipboard text into the input field; it supports SVG and supported Base64/data-URI text. Review or edit the content before pressing **Import Icon**. Supported image formats are SVG, PNG, JPEG, WebP, ICO and JPEG XL. A filename is requested before an image is added.
+
+## Editing icons
+- **SVG transform controls:** The ••• window includes icon-only controls for **Rotate 90° clockwise**, **Flip horizontal** and **Flip vertical**. They update the SVG source and preview immediately. Press **Save changes** to keep the transformation. These controls are available for SVG icons. Rotation adjusts the viewBox dimensions to avoid cropping non-square artwork.
+- **Edit-window action layout:** **Share**, **Download**, **Rename** and **Delete** are grouped in one four-button row, below the SVG copy/Base64 and transform controls. Delete stays on the same row rather than wrapping onto a third line.
+- **SVG source editing layout:** The source-editing hint and **Keep square** checkbox share one line. **Save changes**, **Trim outer whitespace** and **Crop to artwork** are on a separate row, with enough spacing to keep labels visible and prevent overlap. These buttons have the same 38 px height as **Custom**, **Black** and **White**.
+- **Transform controls in the preview:** **Rotate 90° clockwise**, **Flip horizontal** and **Flip vertical** are centred inside the darker preview field, above the icon. They are not shown in the enlarged Preview window toolbar.
+
+## Right-hand panel and appearance
+- **Compact right-hand panel:** The **Copy graphic** button is slimmer, the gaps between panel buttons are tighter, and the preview window has a fixed height so the whole icon remains visible.
+- **Open preview button:** The open-preview control is now a small expand icon in the bottom-right corner of the preview window. The QR / icon switch remains in the top-right corner. This removes the separate row previously used by the preview button.
+- **Matching button heights:** **Original**, **Force white** and **Force black** are the same height as the **Vector (SVG)** / **Bitmap (PNG)** buttons. **✦ Smart** is the same height as **Rename** and **Paste SVG**. A small gap separates the colour buttons from the preview window.
+- **Rename replaces Copy SVG:** The button next to **Paste SVG** is now **Rename** for every icon. **Copy SVG** was a duplicate of **Copy graphic → Vector (SVG)** and remains available in the ••• icon window. Read-only accounts do not see this row.
+- **Clearer blue outline:** Hovered, open and selected cards on the main screen, as well as hovered and selected cards in Bin, have a 2 px blue outline. Touch screens do not show a hover outline.
+
+## Settings and documentation
+- **Updated User guide:** The User guide has been updated to reflect the latest features and interface changes.
+- **Shortcuts in Settings:** The keyboard shortcuts reference is now accessible from **Settings**.
+- **Settings information links:** **Settings → Information** includes six icon-resource websites, arranged in two rows with equal-height buttons.
+- **Search field fix:** The Search field stays empty after sign-in and after a page refresh. Browser autofill is discouraged so the logged-in username is not inserted into Search.
+
 What's new in 1.1.0
 - **Language support:** the whole interface, including the user guide and shortcuts pages, can be shown in another language. Choose one under **Settings → Display → Language**, or leave it on **Automatic** to follow the browser. Polish is included, and anything not yet translated falls back to English. Each language is a folder in `public/locales/`, so more can be added (see `public/locales/TRANSLATING.md`).
 - **Bin with auto-delete:** deleting an icon now moves it to a bin instead of removing it. Open **Bin** in the sidebar (it shows how many icons are in it) to select icons and **Restore** them, **Delete forever**, or **Empty bin**. Each icon shows how many days it has left. Restored icons go back to their original collection, with " (2)" added if the name is taken. The administrator chooses what happens under **Settings → Bin**: delete after 7, 14, 30 (default), 60 or 90 days, keep until the bin is emptied by hand, or turn the bin off so deleting removes icons at once. Expired icons are removed automatically (checked hourly and at start-up). Read-only accounts cannot see the bin. Binned files are kept in a hidden `icons/.icon-shelf-bin` folder and are not part of the library, share links or full backups. Rebuild the container after updating.
@@ -164,11 +207,27 @@ icons/
 
 ## Work with icons
 
-**Download, rename, favorite, copy SVG, delete** from the right-hand panel or the ••• window.
+**Download, rename, favorite, delete** from the right-hand panel or the ••• window. **Copy SVG** is in the ••• window; in the right-hand panel use **Copy graphic** → **Vector (SVG)**.
 
-In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). Press **Save changes** to keep either edit.
+In the ••• window you can also edit the SVG source. **Trim outer whitespace** removes blank space around the markup, and **Crop to artwork** shrinks the viewBox to the visible artwork (tick **Keep square** to keep a square canvas). The **Rotate 90° clockwise**, **Flip horizontal** and **Flip vertical** icon buttons transform SVG artwork and update the source and preview immediately. Press **Save changes** to keep a transformation or other source edit.
+
+The top action row contains **Copy SVG**, **Copy Base64**, **Copy Data URI** and **Export Base64** (the Base64 actions are for SVG icons). These copy or export the current source, including colour changes that have not yet been saved. The management row keeps **Share**, **Download**, **Rename** and **Delete** together on one line.
+
+To add an icon from text, choose **Import Icon** in the right-hand panel. In the single import window, paste SVG markup, Base64 text or a complete supported image data URI. Use **Paste SVG** to fill the box from the clipboard, then press **Import Icon**. Supported Base64 image formats include SVG, PNG, JPEG, WebP, ICO and JPEG XL.
 
 Colour changes are covered in **Change icon colour** below.
+
+### Copy graphic (clipboard)
+
+The **Copy graphic** button copies artwork to the clipboard. The **Vector (SVG)** / **Bitmap (PNG)** toggle chooses the format.
+
+- **Vector (SVG):** copies SVG markup as text; Illustrator can paste it as editable vector art.
+- **Bitmap (PNG):** copies a transparent PNG, rendered at up to 2048 px on its longest side for SVG icons.
+- **Other formats:** non-SVG icons always use **Bitmap**.
+- **HTTP:** the **HTTP clipboard support** setting enables the supported clipboard workflow over plain HTTP, though some desktop apps may still reject copied images.
+- **InDesign:** SVG text cannot be pasted as vector artwork. Drag-and-drop from Icon Shelf and SVG-to-PDF conversion are not supported. Download the SVG and use **File → Place** for vector artwork, or use a PNG for raster artwork.
+
+The colour override (Smart, Force white, Force black) is preview only, so the copied graphic is always the original. Your Vector / Bitmap choice is remembered and included in the settings backup.
 
 ## Change icon colour
 
@@ -185,7 +244,7 @@ In the right-hand panel, the buttons above the preview change only how the icon 
 
 ### Recolour the SVG file
 
-Open the ••• window. Under the large preview, **Custom**, **Black** and **White** rewrite the colours in the SVG source. The preview and the source update straight away (the preview ignores the main window's Force white / Force black setting), and nothing is stored until you press **Save changes**.
+Open the ••• window. Under the large preview, **Custom**, **Black** and **White** rewrite the colours in the SVG source. The preview and the source update straight away (the preview ignores the main window's Force white / Force black setting), and nothing is stored until you press **Save changes**. **Copy SVG**, **Copy Base64** and **Copy Data URI** use this current source, so you can copy the recoloured icon without saving it first. **Download** still downloads the original file until the changes are saved.
 
 - **Black** and **White** apply `#000000` or `#ffffff` at once and close the colour panel.
 - **Custom** opens the colour panel to the left of the preview (the window widens). Click **Custom** again to close it. The swatch on the button shows the current colour.
@@ -216,6 +275,18 @@ All of these show the same colour. Change one and the others update. Values outs
 2. Shift+Click picks a range; `Ctrl/Cmd+A` selects everything shown.
 3. Use the bar to **move, delete, share or stop sharing** the selection. In **Favorites**, the bar shows **Unfavourite** instead of share and stop sharing. Delete and move ask you to confirm first, and long jobs show a progress bar with **Cancel**.
 4. Press `Esc` to leave select mode.
+
+## Bin
+
+Deleting an icon moves it to the bin instead of removing it. Open **Bin** in the sidebar (it shows how many icons are in it).
+
+- Each icon has a selection circle in its top-left corner, like the main icon list. Click an icon, or focus it and press `Space` or `Enter`, to tick it: the circle fills with the accent colour and a tick, and the card is highlighted. **Shift+Click** ticks or unticks the whole range between the last icon you clicked and this one. **Select all** / **Select none** ticks or clears every icon.
+- The buttons show how many icons are selected, for example **Restore (3)** and **Delete forever (3)**. With nothing selected they read plain **Restore** and **Delete forever** and are disabled. **Select all** and **Empty bin** act on everything, so they show no count.
+- **Restore** puts the selected icons back in their original collection, with " (2)" added if the name is taken.
+- **Delete forever** removes the selected icons, and **Empty bin** removes everything. Both ask you to confirm and cannot be undone.
+- Each icon shows how many days it has left before it is deleted automatically. The administrator chooses the period under **Settings → Bin**, or turns the bin off.
+- Bin cards follow **Grid icon size** and **Icon size** from **Settings → Display**, and are shown four per row (fewer or narrower on small screens).
+- Read-only accounts cannot see the bin.
 
 ## Keyboard shortcuts
 
@@ -250,6 +321,19 @@ All of these show the same colour. Change one and the others update. Values outs
 | `Enter` | Submit the 2FA setup code |
 | `Esc` | Cancel confirm and prompt dialogs (backdrop click does the same) |
 | `Ctrl/Cmd + V` | Paste SVG markup in the "Paste SVG" dialog (native browser paste) |
+
+### Bin window
+
+| Input | Action |
+|---|---|
+| `Tab` / `Shift + Tab` | Move between the icons and buttons |
+| `Space` or `Enter` | Tick or untick the focused icon |
+| Click | Tick or untick an icon |
+| `Shift + Click` | Tick or untick the range between the last icon you clicked and this one |
+| `Shift + Space` or `Shift + Enter` | The same range selection from the keyboard |
+| `Esc` | Close the Bin window (or cancel a confirmation) |
+
+`Ctrl/Cmd + A` does not work here; use the **Select all** button.
 
 ### Mouse and drag
 
@@ -306,7 +390,7 @@ Go to **Settings → Two-factor authentication → Set up 2FA**, scan the QR cod
 
 ## Information and support
 
-**Settings → Information** has a **Shortcuts** button (keyboard shortcuts) and a **User Guide** button, which open inside Icon Shelf. **Settings → Support** has a yellow **Buy me a coffee** button that opens https://buymeacoffee.com/billyj in a new tab.
+**Settings → Information** has **Shortcuts** and **User Guide** buttons, plus six clickable icon-resource websites: Icon Shelf, SVG Repo, Iconscout, The Noun Project, Iconify and Google Fonts Icons. The website links open in a new tab. The buttons are arranged in two rows and have equal height. **Settings → Support** has a yellow **Buy me a coffee** button that opens https://buymeacoffee.com/billyj in a new tab.
 
 ## Performance settings
 

@@ -298,7 +298,7 @@
     "saved": "SVG saved",
     "sourceHint": "Edit the SVG source above, then save your changes.",
     "svgSource": "SVG source",
-    "trimWhitespace": "Trim outer whitespace",
+    "trimWhitespace": "Trim whitespace",
     "trimmed": "Outer whitespace trimmed — SVG content preserved"
   },
   "icon": {
@@ -374,7 +374,8 @@
     "saveTitle": "Save pasted SVG",
     "selectFirst": "Select an icon first",
     "svgCopied": "SVG copied to clipboard.",
-    "unavailable": "Clipboard access unavailable in this browser"
+    "unavailable": "Clipboard access unavailable in this browser",
+    "pastedIntoImport": "Pasted clipboard content into the import box."
   },
   "collections": {
     "created": "Collection created",
@@ -663,6 +664,9 @@
     "upToDate": "Library is up to date"
   },
   "server": {
+    "needRsvg": "PDF drag-out requires rsvg-convert (librsvg), which is not available.",
+    "pdfSvgOnly": "Only SVG icons can be turned into a PDF.",
+    "pdfFailed": "Could not convert this SVG to PDF.",
     "accountGone": "That account no longer exists.",
     "adminOnly": "Only the administrator can do that.",
     "aiNoPreview": "This Illustrator file has no embedded PDF preview. Save it with “Create PDF Compatible File” enabled.",
@@ -778,6 +782,44 @@
       "one": "Deleting {count} icon forever…",
       "other": "Deleting {count} icons forever…"
     },
-    "emptying": "Emptying the bin…"
+    "emptying": "Emptying the bin…",
+    "restoreCount": "Restore ({count})",
+    "deleteForeverCount": "Delete forever ({count})"
+  },
+  "graphic": {
+    "copyGraphic": "Copy graphic",
+    "format": "Format to copy",
+    "vector": "Vector (SVG)",
+    "bitmap": "Bitmap (PNG)",
+    "subVector": "Vector · Illustrator, InDesign",
+    "subBitmap": "Bitmap · Photoshop, InDesign",
+    "copiedVector": "Vector copied – paste into Illustrator",
+    "copiedBitmap": "Bitmap copied – paste into Photoshop or InDesign",
+    "failed": "Could not render the graphic",
+    "noImageClipboard": "This browser cannot copy images to the clipboard",
+    "retry": "The image was still rendering. Click Copy graphic again.",
+    "copiedBitmapHttp": "HTTP copied an embedded image, not a guaranteed PNG clipboard item. InDesign and Photoshop require HTTPS for reliable bitmap paste. Open Icon Shelf over trusted HTTPS, then copy again.",
+    "dragHint": "Click to copy, or drag to your desktop or an app to drop the file",
+    "dragHintPdf": "Click to copy, or drag into InDesign or Illustrator to drop a vector PDF with transparency"
+  },
+  "base64": {
+    "copy": "Copy Base64",
+    "copyDataUri": "Copy Data URI",
+    "export": "Export Base64",
+    "import": "Import Base64",
+    "dialogTitle": "Import Base64 image or SVG",
+    "help": "Paste Base64 text or a data:image/...;base64,... URI. SVG, PNG, JPEG and WebP images can be imported into your library.",
+    "inputLabel": "Base64 image or SVG data",
+    "invalid": "Invalid Base64 data or unsupported image format.",
+    "exported": "Base64 file exported.",
+    "filenamePrompt": "Choose a filename for the imported image.",
+    "saveTitle": "Save imported image",
+    "imported": "Base64 image imported."
+  },
+  "importIcon": {
+    "title": "Import Icon",
+    "help": "Paste SVG markup, Base64 text, or a complete data URI. SVG, PNG, JPEG, WebP and supported icon formats are detected automatically.",
+    "inputLabel": "SVG or Base64 icon data",
+    "action": "Import Icon"
   }
 }

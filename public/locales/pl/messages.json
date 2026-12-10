@@ -336,7 +336,7 @@
     "saved": "Zapisano SVG",
     "sourceHint": "Edytuj powyższy kod źródłowy SVG, a następnie zapisz zmiany.",
     "svgSource": "Źródło SVG",
-    "trimWhitespace": "Przytnij puste miejsce",
+    "trimWhitespace": "Przytnij puste",
     "trimmed": "Przycięto zewnętrzne puste miejsce — zawartość SVG zachowana"
   },
   "icon": {
@@ -416,7 +416,8 @@
     "saveTitle": "Zapisz wklejony SVG",
     "selectFirst": "Najpierw wybierz ikonę",
     "svgCopied": "Skopiowano SVG do schowka.",
-    "unavailable": "Dostęp do schowka jest niedostępny w tej przeglądarce"
+    "unavailable": "Dostęp do schowka jest niedostępny w tej przeglądarce",
+    "pastedIntoImport": "Wklejono zawartość schowka do pola importu."
   },
   "collections": {
     "created": "Utworzono kolekcję",
@@ -737,6 +738,9 @@
     "upToDate": "Biblioteka jest aktualna"
   },
   "server": {
+    "needRsvg": "Przeciąganie jako PDF wymaga rsvg-convert (librsvg), który jest niedostępny.",
+    "pdfSvgOnly": "Tylko ikony SVG można zamienić na PDF.",
+    "pdfFailed": "Nie udało się zamienić tego SVG na PDF.",
     "accountGone": "To konto już nie istnieje.",
     "adminOnly": "Tylko administrator może to zrobić.",
     "aiNoPreview": "Ten plik Illustratora nie ma osadzonego podglądu PDF. Zapisz go z włączoną opcją „Utwórz plik zgodny z PDF”.",
@@ -862,6 +866,44 @@
       "many": "Usuwanie {count} ikon na stałe…",
       "other": "Usuwanie {count} ikony na stałe…"
     },
-    "emptying": "Opróżnianie kosza…"
+    "emptying": "Opróżnianie kosza…",
+    "restoreCount": "Przywróć ({count})",
+    "deleteForeverCount": "Usuń na stałe ({count})"
+  },
+  "graphic": {
+    "copyGraphic": "Kopiuj grafikę",
+    "format": "Format do skopiowania",
+    "vector": "Wektor (SVG)",
+    "bitmap": "Bitmapa (PNG)",
+    "subVector": "Wektor · Illustrator, InDesign",
+    "subBitmap": "Bitmapa · Photoshop, InDesign",
+    "copiedVector": "Skopiowano wektor – wklej w Illustratorze",
+    "copiedBitmap": "Skopiowano bitmapę – wklej w Photoshopie lub InDesignie",
+    "failed": "Nie udało się wyrenderować grafiki",
+    "noImageClipboard": "Ta przeglądarka nie może kopiować obrazów do schowka",
+    "retry": "Obraz był jeszcze renderowany. Kliknij ponownie „Kopiuj grafikę”.",
+    "copiedBitmapHttp": "Skopiowano obraz osadzony w HTML, ale nie gwarantowany element PNG schowka. InDesign i Photoshop wymagają HTTPS, aby niezawodnie wklejać bitmapy. Otwórz Icon Shelf przez zaufane HTTPS i skopiuj ponownie.",
+    "dragHint": "Kliknij, aby skopiować, lub przeciągnij na pulpit albo do aplikacji, aby upuścić plik",
+    "dragHintPdf": "Kliknij, aby skopiować, lub przeciągnij do InDesigna albo Illustratora, aby upuścić wektorowy PDF z przezroczystością"
+  },
+  "base64": {
+    "copy": "Kopiuj Base64",
+    "copyDataUri": "Kopiuj Data URI",
+    "export": "Eksportuj Base64",
+    "import": "Importuj Base64",
+    "dialogTitle": "Importuj obraz lub SVG z Base64",
+    "help": "Wklej tekst Base64 lub URI data:image/...;base64,... Możesz importować SVG, PNG, JPEG i WebP.",
+    "inputLabel": "Dane obrazu lub SVG Base64",
+    "invalid": "Nieprawidłowe dane Base64 lub nieobsługiwany format obrazu.",
+    "exported": "Wyeksportowano plik Base64.",
+    "filenamePrompt": "Wybierz nazwę importowanego obrazu.",
+    "saveTitle": "Zapisz importowany obraz",
+    "imported": "Zaimportowano obraz Base64."
+  },
+  "importIcon": {
+    "title": "Importuj ikonę",
+    "help": "Wklej kod SVG, tekst Base64 lub pełny adres Data URI. Format SVG, PNG, JPEG, WebP i obsługiwane formaty ikon zostaną wykryte automatycznie.",
+    "inputLabel": "Dane ikony SVG lub Base64",
+    "action": "Importuj ikonę"
   }
 }

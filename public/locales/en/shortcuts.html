@@ -108,8 +108,8 @@ same)</td>
 </tr>
 <tr class="even">
 <td><code>Ctrl/Cmd + V</code></td>
-<td>Paste SVG markup in the “Paste SVG” dialog (native browser
-paste)</td>
+<td>Paste SVG markup, Base64 text or a data URI into the Import Icon
+window using Ctrl/Cmd + V.</td>
 </tr>
 </tbody>
 </table>
@@ -134,7 +134,10 @@ ZIP or stop sharing</td>
 </tbody>
 </table>
 <h2>Bin window</h2>
-<p>Open <strong>Bin</strong> in the sidebar. Icons there are focusable cards that act as checkboxes. <code>Ctrl/Cmd + A</code> does not work here; use the <strong>Select all</strong> button.</p>
+<p>Open <strong>Bin</strong> in the sidebar. Icons there are focusable
+cards that act as checkboxes, each with a selection circle in its
+top-left corner. <code>Ctrl/Cmd + A</code> does not work here; use the
+<strong>Select all</strong> button.</p>
 <table>
 <thead>
 <tr class="header">
@@ -156,6 +159,15 @@ ZIP or stop sharing</td>
 <td>Tick or untick an icon</td>
 </tr>
 <tr class="even">
+<td><code>Shift + Click</code></td>
+<td>Tick or untick the range between the last icon you clicked and this
+one</td>
+</tr>
+<tr class="odd">
+<td><code>Shift + Space</code> or <code>Shift + Enter</code></td>
+<td>The same range selection from the keyboard</td>
+</tr>
+<tr class="even">
 <td><code>Esc</code></td>
 <td>Close the Bin window (or cancel a confirmation)</td>
 </tr>
@@ -163,10 +175,36 @@ ZIP or stop sharing</td>
 </table>
 <h2>Icon colour editing</h2>
 <p>In the ••• window for SVG icons. There are no dedicated shortcuts: use the wheel, the <strong>Brightness</strong> slider (arrow keys when focused), the <strong>R G B</strong>, <strong>C M Y K</strong> and <strong>HEX</strong> boxes (arrow keys step the number boxes), <strong>Tab</strong> to move between them, and <strong>Reset</strong> to undo. <strong>Esc</strong> closes the window and discards unsaved colour changes. Press <strong>Save changes</strong> to keep an edit.</p>
+<h2>Copy graphic</h2>
+<p>Select an icon in the right-hand panel. There are no dedicated key
+shortcuts, but the <strong>Copy graphic</strong> button and the
+<strong>Vector (SVG)</strong> / <strong>Bitmap (PNG)</strong> toggle are
+ordinary buttons, so they work from the keyboard.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Tab</code> / <code>Shift + Tab</code></td>
+<td>Move to the <strong>Copy graphic</strong> button and the toggle
+(<strong>Vector</strong> is skipped for non-SVG icons)</td>
+</tr>
+<tr class="even">
+<td><code>Enter</code> or <code>Space</code></td>
+<td>Copy the graphic in the chosen format, or pick that format on the
+toggle</td>
+</tr>
+</tbody>
+</table>
 <h2>Mouse and drag</h2>
 <ul>
 <li>Drag files anywhere on the page to upload them.</li>
 <li>Drag icons onto a collection in the sidebar to move them.</li>
+<li>Drag an icon onto <strong>Bin</strong> in the sidebar to delete it. The normal confirmation appears; if the dragged icon belongs to the current selection, the whole selection is moved.</li>
 <li>Mouse wheel over the preview window zooms in and out (up to
 1000%).</li>
 <li>When the icon is larger than the preview window, drag it with the
