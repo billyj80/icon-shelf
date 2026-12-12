@@ -1,0 +1,36 @@
+<h2>Paste SVG icons into InDesign</h2>
+<p>InDesign cannot paste SVG text from the clipboard. The <code>PasteRawSVG.jsx</code> script works around this: it reads the copied SVG markup, places it on the active page and embeds it, so the document has no missing link later.</p>
+<p><a class="btn primary" href="/downloads/PasteRawSVG.jsx" download="PasteRawSVG.jsx">⬇ Download PasteRawSVG.jsx</a></p>
+
+<h2>1. Install the script</h2>
+<ol>
+<li>Download <code>PasteRawSVG.jsx</code> with the button above. Make sure the file name does not end in <code>.txt</code>.</li>
+<li>In InDesign open <strong>Window → Utilities → Scripts</strong>.</li>
+<li>In the Scripts panel, right-click the <strong>User</strong> folder and choose <strong>Reveal in Explorer</strong> (Windows) or <strong>Reveal in Finder</strong> (Mac).</li>
+<li>Open the <strong>Scripts Panel</strong> folder that appears and drop <code>PasteRawSVG.jsx</code> into it. It shows up in the Scripts panel straight away.</li>
+</ol>
+
+<h2>2. Use it</h2>
+<ol>
+<li>In Icon Shelf, select an SVG icon and set the <strong>Copy graphic</strong> toggle to <strong>Vector</strong>.</li>
+<li>Press <strong>Copy graphic</strong>.</li>
+<li>Open your InDesign document and go to the page where the icon should go.</li>
+<li>In the Scripts panel, under <strong>User</strong>, double-click <code>PasteRawSVG.jsx</code>.</li>
+</ol>
+<p>The icon is placed on the active page as an embedded vector graphic and its frame is selected, ready to move or resize.</p>
+
+<h2>3. Add a keyboard shortcut (optional)</h2>
+<ol>
+<li>Go to <strong>Edit → Keyboard Shortcuts</strong>.</li>
+<li>Set <strong>Product Area</strong> to <strong>Scripts</strong>.</li>
+<li>Select <strong>User:PasteRawSVG.jsx</strong>.</li>
+<li>Click <strong>New Shortcut</strong>, press a key combination (for example <code>Ctrl+Shift+Alt+V</code> or <code>Cmd+Shift+Option+V</code>) and click <strong>Assign</strong>.</li>
+</ol>
+
+<h2>Good to know</h2>
+<ul>
+<li>The clipboard must contain SVG text (<code>&lt;svg&gt;…&lt;/svg&gt;</code>). If it holds an image or other text, the script shows a message and does nothing.</li>
+<li>Copy with the <strong>Vector</strong> option. <strong>Bitmap</strong> copies a PNG image, which this script cannot use.</li>
+<li>The script places the icon temporarily from a file in your system temp folder, embeds it and then deletes that file.</li>
+<li>If you prefer no script, download the SVG from Icon Shelf and use <strong>File → Place</strong> in InDesign.</li>
+</ul>

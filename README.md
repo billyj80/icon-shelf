@@ -7,6 +7,19 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, P
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
+# What's new in 1.3.0
+## InDesign
+- **InDesign button in Settings:** **Settings → Information** has a new **InDesign** button. It opens a window with a download link for the `PasteRawSVG.jsx` script and step-by-step instructions, in English and Polish.
+- **Paste SVG into InDesign:** InDesign cannot paste SVG text, so the script reads the SVG markup you copied with **Copy graphic → Vector**, places it on the active page and embeds it. The document gets no missing link, because the temporary file is deleted after embedding.
+- **Setup:** install the script from **Window → Utilities → Scripts** (right-click **User → Reveal in Explorer/Finder**, drop the file into the **Scripts Panel** folder) and double-click it whenever SVG code is on the clipboard. An optional keyboard shortcut can be assigned under **Edit → Keyboard Shortcuts → Scripts**.
+- **Download location:** the script is served from `/downloads/PasteRawSVG.jsx` (the `public/downloads/` folder), so it is included when you rebuild the container.
+
+## Settings and documentation
+- **Copy as React replaced by Download:** the unused, disabled **Copy as React** button in the empty right-hand panel now shows a disabled **Download** button, matching the panel for a selected icon. The old translations were removed.
+- **Version number:** **Settings → Information** now shows version 1.3.0.
+- **Updated guide:** the **Copy graphic** section of the User guide points to the new InDesign window.
+- **Translations:** `indesign.html` is a new translatable page next to `guide.html` and `shortcuts.html` (see `public/locales/TRANSLATING.md`).
+
 # What's new in 1.2.0
 ## Library and Bin
 - **Drag icons to Bin:** Drag an icon onto **Bin** in the sidebar to delete it. If the icon belongs to the current multi-selection, the entire selection is moved after confirmation.
@@ -22,7 +35,7 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, P
   - **Bitmap** copies a transparent PNG. For SVG icons, it is rendered at up to 2048 px on its longest side. Non-SVG icons always use Bitmap.
   - Copy graphic also works over plain HTTP, for example through a LAN address. Vector copies as SVG text; Bitmap copies as an embedded image. Clipboard image support depends on the browser and secure-context support; the HTTP clipboard option may help when using plain HTTP.
   - Dragging the button to another app is not supported.
-  - InDesign does not accept pasted SVG text. Download the SVG and use **File → Place** to insert vector artwork.
+  - InDesign does not accept pasted SVG text. Use the **PasteRawSVG.jsx** script instead: **Settings → Information → InDesign** has the download and the setup steps. Alternatively, download the SVG and use **File → Place**.
   - The colour override (**Smart**, **Force white**, **Force black**) affects the preview only. The copied graphic always uses the original artwork.
   - Your Vector / Bitmap choice is remembered and included in the settings backup.
 - **SVG copy and Base64 tools:** The ••• icon window includes **Copy SVG**, **Copy Base64**, **Copy Data URI** and **Export Base64**. These use the current SVG source, including unsaved colour changes and source edits. You no longer need to save first to copy or export; use **Save changes** only when you want edits permanently written to the icon file. Export Base64 creates a `.base64.txt` file.

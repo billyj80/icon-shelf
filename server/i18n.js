@@ -1,6 +1,6 @@
 // Server side of Icon Shelf's translations.
 //
-// Every language is one folder: public/locales/<code>/messages.json (+ optional guide.html, shortcuts.html).
+// Every language is one folder: public/locales/<code>/messages.json (+ optional guide.html, shortcuts.html, indesign.html).
 // The same messages.json holds the browser strings and, under "server" and "login", the strings sent by
 // this server. Files are re-read when they change, so translators can edit them without a restart.
 import fsSync from "node:fs";
@@ -9,7 +9,7 @@ import path from "node:path";
 export const LOCALES_DIR = path.resolve("public", "locales");
 export const DEFAULT_LANG = "en";
 export const LANG_COOKIE = "icon_shelf_lang";
-const DOC_NAMES = ["guide", "shortcuts"];
+const DOC_NAMES = ["guide", "shortcuts", "indesign"];
 const CODE_RE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
 const cache = new Map(); // code -> { mtime, messages }

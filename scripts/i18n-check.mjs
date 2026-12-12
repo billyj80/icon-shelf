@@ -4,7 +4,7 @@
 //  * every key used in the code exists in English (public/locales/en/messages.json)
 //  * for each other language: keys still missing (shown in English at runtime), keys that no
 //    longer exist, and translations whose {placeholders} differ from English
-//  * whether the help pages (guide.html, shortcuts.html) have been translated
+//  * whether the help pages (guide.html, shortcuts.html, indesign.html) have been translated
 // Exits with status 1 if the code uses a key that English does not define.
 import fs from "node:fs";
 import path from "node:path";
@@ -67,6 +67,6 @@ for (const lang of langs) {
   if (extra.length) console.log(`  not in English any more:\n    ${extra.join("\n    ")}`);
   if (badVars.length) console.log(`  {placeholders} differ from English:\n    ${badVars.join("\n    ")}`);
   if (badTags.length) console.log(`  HTML tags differ from English (check these):\n    ${badTags.join("\n    ")}`);
-  for (const doc of ["guide", "shortcuts"]) if (!fs.existsSync(path.join(localesDir, lang, `${doc}.html`))) console.log(`  ${doc}.html not translated (English is shown)`);
+  for (const doc of ["guide", "shortcuts", "indesign"]) if (!fs.existsSync(path.join(localesDir, lang, `${doc}.html`))) console.log(`  ${doc}.html not translated (English is shown)`);
 }
 process.exit(failed ? 1 : 0);

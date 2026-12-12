@@ -279,7 +279,6 @@
     "color": "Kolor",
     "colorMode": "Tryb koloru",
     "colorOverrideHint": "Nadpisanie koloru wpływa tylko na podgląd; plik SVG pozostaje bez zmian.",
-    "copyAsReact": "Kopiuj jako React",
     "copySelectedSvg": "Kopiuj zaznaczone SVG",
     "customization": "Dostosowanie",
     "deleteIcon": "Usuń ikonę",
@@ -551,6 +550,7 @@
     "renamed": "Zmieniono nazwę paczki"
   },
   "docs": {
+    "indesign": "Ikony w InDesign",
     "keyboardShortcuts": "Skróty klawiszowe",
     "loadFailed": "Nie udało się załadować tej strony.",
     "loading": "Ładowanie…",
@@ -593,6 +593,7 @@
     "noLoginOnLocalNetwork": "Brak logowania w sieci lokalnej",
     "password12Characters": "Hasło (min. 12 znaków)",
     "restoreFromBackup": "Przywróć z kopii…",
+    "indesign": "InDesign",
     "shortcuts": "Skróty",
     "showJpegXlImagesDirectly": "Wyświetlaj obrazy JPEG XL bezpośrednio w przeglądarce zamiast konwertować je na serwerze. Działa w przeglądarkach obsługujących JPEG XL (np. nowszy Chrome). Jeśli dekodowanie obrazu nie powiedzie się, Icon Shelf automatycznie użyje podglądu z serwera.",
     "showListViewInTwo": "Wyświetlaj widok listy w dwóch kolumnach na szerszych ekranach.",

@@ -241,7 +241,6 @@
     "color": "Color",
     "colorMode": "Color mode",
     "colorOverrideHint": "Colour override affects previews only; the SVG file is unchanged.",
-    "copyAsReact": "Copy as React",
     "copySelectedSvg": "Copy selected SVG",
     "customization": "Customization",
     "deleteIcon": "Delete icon",
@@ -487,6 +486,7 @@
     "renamed": "Bundle renamed"
   },
   "docs": {
+    "indesign": "Use icons in InDesign",
     "keyboardShortcuts": "Keyboard shortcuts",
     "loadFailed": "Could not load this page.",
     "loading": "Loading…",
@@ -529,6 +529,7 @@
     "noLoginOnLocalNetwork": "No login on local network",
     "password12Characters": "Password (12+ characters)",
     "restoreFromBackup": "Restore from backup…",
+    "indesign": "InDesign",
     "shortcuts": "Shortcuts",
     "showJpegXlImagesDirectly": "Show JPEG XL images directly in the browser instead of converting them on the server. Works in browsers that can display JPEG XL (for example recent Chrome). If an image fails to decode, Icon Shelf falls back to the server preview automatically.",
     "showListViewInTwo": "Show list view in two columns on wider screens.",

@@ -8,6 +8,7 @@ public/locales/
     messages.json      all interface text, server messages and the sign-in page
     guide.html         the User guide dialog
     shortcuts.html     the Keyboard shortcuts dialog
+    indesign.html      the InDesign dialog (Settings → Information → InDesign)
   de/                  your new language (folder name = language code, e.g. de, fr, pt-BR)
 ```
 
@@ -20,7 +21,7 @@ public/locales/
    ```
    `name` is what appears in Settings → Display → Language. Use `"dir": "rtl"` for right-to-left languages.
 3. Translate the **values** (never the keys). Untranslated keys fall back to English, so partial translations work.
-4. Optional: translate `guide.html` and `shortcuts.html`. Missing files fall back to English.
+4. Optional: translate `guide.html`, `shortcuts.html` and `indesign.html`. Missing files fall back to English.
 5. Reload the page. No restart or rebuild is needed; the server re-reads changed files.
    The language is picked from the Language setting (a cookie), otherwise from the browser's language.
 6. Run `node scripts/i18n-check.mjs <code>` to see missing keys, wrong `{placeholders}` and changed HTML tags.

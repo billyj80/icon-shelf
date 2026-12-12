@@ -1,0 +1,36 @@
+<h2>Wklejanie ikon SVG do InDesign</h2>
+<p>InDesign nie potrafi wkleić tekstu SVG ze schowka. Skrypt <code>PasteRawSVG.jsx</code> rozwiązuje ten problem: odczytuje skopiowany kod SVG, umieszcza go na aktywnej stronie i osadza w dokumencie, dzięki czemu później nie pojawia się brakujące łącze.</p>
+<p><a class="btn primary" href="/downloads/PasteRawSVG.jsx" download="PasteRawSVG.jsx">⬇ Pobierz PasteRawSVG.jsx</a></p>
+
+<h2>1. Zainstaluj skrypt</h2>
+<ol>
+<li>Pobierz <code>PasteRawSVG.jsx</code> przyciskiem powyżej. Nazwa pliku nie może kończyć się na <code>.txt</code>.</li>
+<li>W InDesign otwórz <strong>Okno → Narzędzia → Skrypty</strong> (Window → Utilities → Scripts).</li>
+<li>W panelu Skrypty kliknij prawym przyciskiem folder <strong>User</strong> i wybierz <strong>Pokaż w Eksploratorze</strong> (Windows) lub <strong>Pokaż w Finderze</strong> (Mac).</li>
+<li>Otwórz folder <strong>Scripts Panel</strong>, który się pojawi, i przeciągnij do niego <code>PasteRawSVG.jsx</code>. Skrypt od razu pojawi się w panelu Skrypty.</li>
+</ol>
+
+<h2>2. Użycie</h2>
+<ol>
+<li>W Icon Shelf zaznacz ikonę SVG i ustaw przełącznik <strong>Copy graphic</strong> na <strong>Vector</strong>.</li>
+<li>Naciśnij <strong>Copy graphic</strong>.</li>
+<li>Otwórz dokument InDesign i przejdź na stronę, na której ma się znaleźć ikona.</li>
+<li>W panelu Skrypty, w folderze <strong>User</strong>, kliknij dwukrotnie <code>PasteRawSVG.jsx</code>.</li>
+</ol>
+<p>Ikona zostanie umieszczona na aktywnej stronie jako osadzona grafika wektorowa, a jej ramka będzie zaznaczona i gotowa do przesunięcia lub zmiany rozmiaru.</p>
+
+<h2>3. Skrót klawiszowy (opcjonalnie)</h2>
+<ol>
+<li>Przejdź do <strong>Edycja → Skróty klawiszowe</strong>.</li>
+<li>Ustaw <strong>Obszar produktu</strong> na <strong>Skrypty</strong>.</li>
+<li>Wybierz <strong>User:PasteRawSVG.jsx</strong>.</li>
+<li>Kliknij <strong>Nowy skrót</strong>, naciśnij kombinację klawiszy (na przykład <code>Ctrl+Shift+Alt+V</code> lub <code>Cmd+Shift+Option+V</code>) i kliknij <strong>Przypisz</strong>.</li>
+</ol>
+
+<h2>Warto wiedzieć</h2>
+<ul>
+<li>W schowku musi być tekst SVG (<code>&lt;svg&gt;…&lt;/svg&gt;</code>). Jeśli jest tam obraz lub inny tekst, skrypt wyświetli komunikat i nic nie zrobi.</li>
+<li>Kopiuj z opcją <strong>Vector</strong>. <strong>Bitmap</strong> kopiuje obraz PNG, którego ten skrypt nie obsługuje.</li>
+<li>Skrypt tymczasowo umieszcza ikonę z pliku w folderze tymczasowym systemu, osadza ją, a następnie usuwa ten plik.</li>
+<li>Jeśli wolisz obejść się bez skryptu, pobierz SVG z Icon Shelf i użyj w InDesign polecenia <strong>Plik → Umieść</strong>.</li>
+</ul>
