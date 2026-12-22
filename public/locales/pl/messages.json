@@ -8,6 +8,8 @@
     "title": "Icon Shelf — Twoja przestrzeń robocza na ikony"
   },
   "common": {
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
     "allIcons": "Wszystkie ikony",
     "cancel": "Anuluj",
     "cancelled": "Anulowano",
@@ -557,6 +559,8 @@
     "userGuide": "Instrukcja obsługi"
   },
   "settings": {
+    "rememberUsername": "Zapamiętaj nazwę użytkownika",
+    "rememberUsernameHint": "Wpisuje nazwę użytkownika na ekranie logowania w tej przeglądarce.",
     "access": "Dostęp",
     "account": "Konto",
     "backup": "Kopia zapasowa",

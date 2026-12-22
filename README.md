@@ -7,6 +7,12 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, P
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
+# What's new in 1.3.1
+## Signing in
+- **Remember username:** **Settings → Account** has a new switch that fills in your username on the sign-in screen, so you only type your password. It is off by default and applies only to the browser where you turn it on.
+- **Show password:** an eye button shows or hides your password on the sign-in screen and in the form for disabling two-factor authentication.
+- **Version number:** **Settings → Information** now shows version 1.3.1.
+
 # What's new in 1.3.0
 ## InDesign
 - **InDesign button in Settings:** **Settings → Information** has a new **InDesign** button. It opens a window with a download link for the `PasteRawSVG.jsx` script and step-by-step instructions, in English and Polish.

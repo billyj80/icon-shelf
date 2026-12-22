@@ -8,6 +8,8 @@
     "title": "Icon Shelf — Your icon workspace"
   },
   "common": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "allIcons": "All icons",
     "cancel": "Cancel",
     "cancelled": "Cancelled",
@@ -493,6 +495,8 @@
     "userGuide": "User guide"
   },
   "settings": {
+    "rememberUsername": "Remember username",
+    "rememberUsernameHint": "Fills in your username on the sign-in screen in this browser.",
     "access": "Access",
     "account": "Account",
     "backup": "Backup",
