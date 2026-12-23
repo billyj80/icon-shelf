@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Warstwa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+  <!-- Generator: Adobe Illustrator 30.4.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 226)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#Nowa_próbka_gradientu_2);
+      }
+
+      .st1 {
+        fill: #d9a13c;
+      }
+
+      .st2 {
+        fill: url(#Gradient_bez_nazwy);
+      }
+    </style>
+    <linearGradient id="Gradient_bez_nazwy" data-name="Gradient bez nazwy" x1="512" y1="1021.89" x2="512" y2="-2.11" gradientTransform="translate(0 1021.89) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#edf2f7"/>
+    </linearGradient>
+    <linearGradient id="Nowa_próbka_gradientu_2" data-name="Nowa próbka gradientu 2" x1="347.97" y1="512" x2="676.03" y2="512" gradientTransform="translate(512 -212.08) rotate(45)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#edf2f7"/>
+    </linearGradient>
+  </defs>
+  <rect class="st2" y="0" width="1024" height="1024" rx="224" ry="224"/>
+  <rect class="st1" x="209.57" y="209.57" width="604.87" height="604.87" rx="78.2" ry="78.2" transform="translate(-212.08 512) rotate(-45)"/>
+  <rect class="st0" x="377.59" y="377.59" width="268.83" height="268.83" rx="62.92" ry="62.92" transform="translate(-212.08 512) rotate(-45)"/>
+</svg>
