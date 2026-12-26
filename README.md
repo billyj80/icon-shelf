@@ -7,6 +7,11 @@ A docker icon library manager for SVG, PNG, JPEG, WebP, JPEG XL, ICO, EPS, AI, P
 ![Icon Shelf 0.9.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.9.0.png)
 ![Icon Shelf 0.7.0](https://raw.githubusercontent.com/billyj80/icon-shelf/main/0.7.0.png)
 
+# What's new in 1.3.2
+## Button Layout
+- **Stop button: when an icon is shared, the old "Sharing on" button is now a red Stop that turns sharing off. It then goes back to Share.
+- **Link row: only the link field and Copy link are left, and the field stretches over the space the old Stop used.
+
 # What's new in 1.3.1
 ## Signing in
 - **Remember username:** **Settings → Account** has a new switch that fills in your username on the sign-in screen, so you only type your password. It is off by default and applies only to the browser where you turn it on.
